@@ -5,652 +5,539 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#063b43">
-  <meta name="description" content="Katalog hasil perikanan TPI Manggar Baru, Balikpapan.">
-  <title>TPI Manggar Baru | Pasar Ikan Digital</title>
+  <title>Login Pengelola | TPI Manggar Baru</title>
 
-  <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    * { box-sizing: border-box; }
-
     body {
       font-family: Inter, Arial, sans-serif;
-      background: #f5f8f7;
+      background: #f3f7f6;
     }
-
-    .hero {
-      background:
-        radial-gradient(circle at 85% 20%, #168b85 0, transparent 28%),
-        linear-gradient(120deg, #063b43, #08776e);
+    .panel {
+      background: linear-gradient(140deg,#063b43,#08776e);
     }
-
-    .product-card {
-      transition: transform .2s, box-shadow .2s;
-    }
-
-    .product-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 16px 35px #12331a18;
-    }
-
-    .product-image {
-      height: 205px;
-      object-fit: cover;
-      width: 100%;
-      background: #e4efec;
-    }
-
-    input:focus, select:focus {
+    input:focus {
       outline: 2px solid #0d9488;
       border-color: transparent;
-    }
-
-    .filter-control {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid #dce5e2;
-      border-radius: 12px;
-      background: white;
-      font-size: 14px;
     }
   </style>
 </head>
 
-<body class="text-slate-800">
+<body class="min-h-screen flex items-center justify-center p-4">
 
-<!-- HEADER -->
-<header class="bg-white border-b border-slate-100 sticky top-0 z-30">
-  <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
+<div class="w-full max-w-5xl bg-white rounded-3xl shadow-xl overflow-hidden grid md:grid-cols-2">
 
-    <a href="index.html" class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-xl bg-teal-900 text-white flex items-center justify-center text-2xl">
-        🐟
-      </div>
-      <div>
-        <h1 class="font-extrabold text-lg md:text-xl text-teal-950">
-          TPI MANGGAR BARU
-        </h1>
-        <p class="text-xs text-slate-500">
-          Pasar Ikan Digital · Balikpapan
-        </p>
-      </div>
-    </a>
+  <!-- BAGIAN INFORMASI -->
+  <section class="panel text-white p-9 md:p-12 flex flex-col justify-between">
 
-    <a href="login.html"
-       class="text-sm font-semibold bg-teal-900 hover:bg-teal-800 text-white px-4 py-3 rounded-xl">
-      Login Pengelola
-    </a>
-
-  </div>
-</header>
-
-<!-- HERO -->
-<section class="hero text-white overflow-hidden">
-  <div class="max-w-7xl mx-auto px-5 py-16 md:py-24">
-
-    <div class="max-w-3xl">
-      <span class="inline-block bg-white/15 text-teal-100 text-xs font-bold tracking-widest px-4 py-2 rounded-full">
-        PUSAT INFORMASI PRODUK PERIKANAN
-      </span>
-
-      <h2 class="text-4xl md:text-6xl font-extrabold leading-tight mt-6">
-        Hasil Laut Segar,
-        <span class="text-teal-200">Langsung dari Manggar.</span>
-      </h2>
-
-      <p class="text-teal-50 text-base md:text-lg mt-5 leading-relaxed max-w-2xl">
-        Temukan berbagai pilihan hasil perikanan dari pedagang
-        TPI Manggar Baru. Periksa harga, kondisi, ketersediaan
-        stok, dan hubungi pedagang secara langsung.
-      </p>
-
-      <a href="#katalog"
-         class="inline-block mt-8 bg-white text-teal-950 hover:bg-teal-50 px-7 py-4 rounded-xl font-bold">
-        Jelajahi Katalog →
+    <div>
+      <a href="index.html" class="text-teal-100 text-sm hover:text-white">
+        ← Kembali ke katalog
       </a>
+
+      <div class="text-5xl mt-12">🐟</div>
+
+      <h1 class="text-3xl md:text-4xl font-extrabold mt-6 leading-tight">
+        TPI Manggar Baru
+      </h1>
+
+      <p class="text-teal-100 mt-4 leading-relaxed">
+        Portal pengelolaan hasil perikanan dan informasi produk
+        TPI Manggar Baru, Balikpapan.
+      </p>
     </div>
 
-    <div class="grid grid-cols-3 gap-3 max-w-xl mt-12">
-      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-        <div class="text-2xl">🐠</div>
-        <p class="font-bold text-sm mt-2">Produk Ikan</p>
-        <p class="text-xs text-teal-100">Beragam pilihan</p>
-      </div>
-
-      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-        <div class="text-2xl">❄️</div>
-        <p class="font-bold text-sm mt-2">Segar & Beku</p>
-        <p class="text-xs text-teal-100">Pilihan kondisi</p>
-      </div>
-
-      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
-        <div class="text-2xl">📱</div>
-        <p class="font-bold text-sm mt-2">Kontak Langsung</p>
-        <p class="text-xs text-teal-100">WhatsApp pedagang</p>
-      </div>
+    <div class="mt-14 border-t border-white/20 pt-6">
+      <p class="font-bold">Portal Pengelola</p>
+      <p class="text-sm text-teal-100 mt-2">
+        Akses khusus admin, petugas TPI, dan pedagang terdaftar.
+      </p>
     </div>
 
-  </div>
-</section>
+  </section>
 
-<!-- KATALOG -->
-<main id="katalog" class="max-w-7xl mx-auto px-5 py-14">
+  <!-- FORM -->
+  <section class="p-7 md:p-12">
 
-  <div class="mb-8">
-    <p class="text-teal-700 font-bold text-sm tracking-widest">
-      KATALOG PRODUK
-    </p>
+    <div class="flex gap-2 border-b border-slate-200 mb-8">
+      <button id="tabLogin"
+        class="pb-3 px-3 font-bold text-teal-900 border-b-2 border-teal-800">
+        Masuk
+      </button>
 
-    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">
-      Temukan Produk Perikanan
-    </h2>
-
-    <p class="text-slate-500 mt-2">
-      Pilih produk sesuai kebutuhan dan hubungi pedagang secara langsung.
-    </p>
-  </div>
-
-  <!-- FILTER -->
-  <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 md:p-6 mb-8">
-
-    <div class="flex items-center justify-between mb-5">
-      <h3 class="font-bold text-lg">Cari dan Filter Produk</h3>
-      <button id="reset"
-        class="text-sm font-semibold text-teal-800 hover:underline">
-        Reset filter
+      <button id="tabRegister"
+        class="pb-3 px-3 font-semibold text-slate-400">
+        Daftar Pedagang
       </button>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <!-- LOGIN -->
+    <div id="loginForm">
 
-      <div>
-        <label class="text-xs font-bold text-slate-500 mb-2 block">
-          PENCARIAN
-        </label>
-        <input id="cari" type="search"
-          class="filter-control"
-          placeholder="Cari nama ikan atau pedagang...">
-      </div>
+      <h2 class="text-2xl font-extrabold text-slate-900">
+        Selamat Datang
+      </h2>
 
-      <div>
-        <label class="text-xs font-bold text-slate-500 mb-2 block">
-          KATEGORI
-        </label>
-        <select id="kategori" class="filter-control">
-          <option value="">Semua kategori</option>
-        </select>
-      </div>
+      <p class="text-sm text-slate-500 mt-2 mb-7">
+        Masuk menggunakan akun pengelola TPI.
+      </p>
 
-      <div>
-        <label class="text-xs font-bold text-slate-500 mb-2 block">
-          PEDAGANG
-        </label>
-        <select id="pedagang" class="filter-control">
-          <option value="">Semua pedagang</option>
-        </select>
-      </div>
+      <form id="formMasuk" class="space-y-5">
 
-      <div>
-        <label class="text-xs font-bold text-slate-500 mb-2 block">
-          KONDISI PRODUK
-        </label>
-        <select id="kondisi" class="filter-control">
-          <option value="">Semua kondisi</option>
-          <option value="Segar">Segar</option>
-          <option value="Beku">Beku</option>
-        </select>
-      </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            Email Gmail
+          </label>
 
-      <div>
-        <label class="text-xs font-bold text-slate-500 mb-2 block">
-          URUTKAN HARGA
-        </label>
-        <select id="urutHarga" class="filter-control">
-          <option value="">Urutan standar</option>
-          <option value="murah">Harga termurah</option>
-          <option value="mahal">Harga termahal</option>
-        </select>
-      </div>
+          <input id="loginEmail" type="email"
+            placeholder="nama@gmail.com"
+            autocomplete="username"
+            required
+            class="w-full border border-slate-200 rounded-xl p-3.5">
+        </div>
 
-      <div>
-        <label class="text-xs font-bold text-slate-500 mb-2 block">
-          POPULARITAS
-        </label>
-        <select id="popularitas" class="filter-control">
-          <option value="">Standar</option>
-          <option value="terjual">Paling banyak terjual</option>
-          <option value="terbaru">Produk terbaru</option>
-        </select>
-      </div>
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            Password
+          </label>
+
+          <input id="loginPassword" type="password"
+            placeholder="Masukkan password"
+            autocomplete="current-password"
+            required
+            class="w-full border border-slate-200 rounded-xl p-3.5">
+        </div>
+
+        <div class="text-right">
+          <button type="button" id="lupaPassword"
+            class="text-sm text-teal-800 font-semibold hover:underline">
+            Lupa password?
+          </button>
+        </div>
+
+        <button id="btnLogin" type="submit"
+          class="w-full bg-teal-900 hover:bg-teal-800 text-white rounded-xl p-4 font-bold">
+          Masuk ke Dashboard
+        </button>
+
+      </form>
 
     </div>
-  </section>
 
-  <!-- JUMLAH PRODUK -->
-  <div class="flex justify-between items-center mb-5 gap-3">
-    <p id="jumlahProduk" class="font-semibold text-slate-700 text-sm">
-      Menghubungkan ke katalog...
+    <!-- REGISTER -->
+    <div id="registerForm" class="hidden">
+
+      <h2 class="text-2xl font-extrabold text-slate-900">
+        Daftar Pedagang
+      </h2>
+
+      <p class="text-sm text-slate-500 mt-2 mb-7">
+        Buat akun menggunakan Gmail pribadi yang masih bisa kamu akses.
+      </p>
+
+      <form id="formDaftar" class="space-y-4">
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            Nama lengkap
+          </label>
+
+          <input id="nama" type="text"
+            placeholder="Nama lengkap pedagang"
+            required maxlength="100"
+            class="w-full border border-slate-200 rounded-xl p-3.5">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            Alamat Gmail
+          </label>
+
+          <input id="daftarEmail" type="email"
+            placeholder="nama@gmail.com"
+            autocomplete="email"
+            required
+            class="w-full border border-slate-200 rounded-xl p-3.5">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            Nomor WhatsApp
+          </label>
+
+          <input id="whatsapp" type="tel"
+            placeholder="08xxxxxxxxxx"
+            required maxlength="20"
+            class="w-full border border-slate-200 rounded-xl p-3.5">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            Password
+          </label>
+
+          <input id="daftarPassword" type="password"
+            placeholder="Minimal 8 karakter"
+            autocomplete="new-password"
+            minlength="8"
+            required
+            class="w-full border border-slate-200 rounded-xl p-3.5">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            Konfirmasi password
+          </label>
+
+          <input id="konfirmasiPassword" type="password"
+            placeholder="Ulangi password"
+            autocomplete="new-password"
+            required
+            class="w-full border border-slate-200 rounded-xl p-3.5">
+        </div>
+
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
+          <strong>Informasi pendaftaran</strong>
+          <p class="mt-1">
+            Akun pedagang harus disetujui oleh admin sebelum dapat menggunakan dashboard.
+          </p>
+        </div>
+
+        <button id="btnDaftar" type="submit"
+          class="w-full bg-teal-900 hover:bg-teal-800 text-white rounded-xl p-4 font-bold">
+          Daftar sebagai Pedagang
+        </button>
+
+      </form>
+
+    </div>
+
+    <!-- PESAN -->
+    <div id="pesan" class="hidden mt-5 p-4 rounded-xl text-sm"
+      role="status" aria-live="polite"></div>
+
+    <p class="text-xs text-center text-slate-400 mt-8">
+      © 2026 TPI Manggar Baru
     </p>
 
-    <span class="text-xs text-slate-400">
-      TPI Manggar Baru
-    </span>
-  </div>
+  </section>
 
-  <!-- STATUS -->
-  <div id="status" class="text-center py-12 text-slate-500">
-    <div class="text-3xl mb-3">🐟</div>
-    Memuat katalog produk...
-  </div>
-
-  <!-- PRODUK -->
-  <div id="produk"
-       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-  </div>
-
-</main>
-
-<!-- INFORMASI -->
-<section class="bg-teal-950 text-white mt-10">
-  <div class="max-w-7xl mx-auto px-5 py-12">
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-      <div>
-        <p class="text-teal-300 text-xs font-bold tracking-widest">
-          TENTANG KAMI
-        </p>
-
-        <h3 class="text-2xl font-extrabold mt-3">
-          TPI Manggar Baru
-        </h3>
-
-        <p class="text-teal-100 text-sm mt-3 leading-relaxed max-w-md">
-          Platform informasi produk perikanan yang mempertemukan
-          konsumen dengan pedagang di TPI Manggar Baru, Balikpapan.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="font-bold text-lg">Informasi Lokasi</h3>
-
-        <p class="text-teal-200 text-sm mt-3">
-          Manggar Baru, Balikpapan, Kalimantan Timur.
-        </p>
-
-        <p class="text-teal-200 text-sm mt-2">
-          Jelajahi katalog dan hubungi pedagang untuk informasi
-          produk serta ketersediaan stok.
-        </p>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<footer class="bg-slate-950 text-slate-400 text-center text-xs py-6 px-4">
-  © 2026 TPI Manggar Baru. Seluruh hak cipta dilindungi.
-</footer>
+</div>
 
 <script>
-/* ==========================================
-   KONFIGURASI SUPABASE
-========================================== */
+/* ====================================
+   KONEKSI SUPABASE
+==================================== */
 
 const SUPABASE_URL =
   "https://maspqcdmwnaquptndxfs.supabase.co";
 
 const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhbGciOiJIUzI1NiIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
 
-/* ==========================================
-   VARIABEL
-========================================== */
+/* ====================================
+   ELEMEN
+==================================== */
 
-let semuaProduk = [];
+const $ = id => document.getElementById(id);
 
-const el = id => document.getElementById(id);
+function tampilPesan(teks, tipe = "error") {
+  const box = $("pesan");
 
-/* ==========================================
-   FUNGSI BANTU
-========================================== */
+  box.textContent = teks;
+  box.classList.remove("hidden", "bg-red-50", "text-red-800",
+    "bg-green-50", "text-green-800", "bg-amber-50", "text-amber-900");
 
-function aman(teks) {
-  return String(teks ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
+  if (tipe === "success") {
+    box.classList.add("bg-green-50", "text-green-800");
+  } else if (tipe === "warning") {
+    box.classList.add("bg-amber-50", "text-amber-900");
+  } else {
+    box.classList.add("bg-red-50", "text-red-800");
+  }
 }
 
-function rupiah(angka) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0
-  }).format(Number(angka) || 0);
+function sembunyikanPesan() {
+  $("pesan").classList.add("hidden");
 }
 
-function formatAngka(angka) {
-  return Number(angka || 0).toLocaleString("id-ID", {
-    maximumFractionDigits: 2
-  });
+function emailValid(email) {
+  return /^[^@\s]+@gmail\.com$/i.test(email.trim());
 }
 
-function nomorWhatsApp(nomor) {
-  let hasil = String(nomor || "").replace(/\D/g, "");
+function aturLoading(id, loading, teks) {
+  const tombol = $(id);
+  tombol.disabled = loading;
+  tombol.textContent = teks;
+  tombol.style.opacity = loading ? "0.65" : "1";
+}
 
-  if (hasil.startsWith("0")) {
-    hasil = "62" + hasil.slice(1);
+/* ====================================
+   PINDAH TAB
+==================================== */
+
+function bukaTab(tab) {
+  sembunyikanPesan();
+
+  const login = tab === "login";
+
+  $("loginForm").classList.toggle("hidden", !login);
+  $("registerForm").classList.toggle("hidden", login);
+
+  $("tabLogin").className = login
+    ? "pb-3 px-3 font-bold text-teal-900 border-b-2 border-teal-800"
+    : "pb-3 px-3 font-semibold text-slate-400";
+
+  $("tabRegister").className = !login
+    ? "pb-3 px-3 font-bold text-teal-900 border-b-2 border-teal-800"
+    : "pb-3 px-3 font-semibold text-slate-400";
+}
+
+$("tabLogin").addEventListener("click", () => bukaTab("login"));
+$("tabRegister").addEventListener("click", () => bukaTab("register"));
+
+/* ====================================
+   CEK PROFIL DAN HAK AKSES
+==================================== */
+
+async function masukDashboard(user) {
+  const { data: profil, error } = await db
+    .from("profiles")
+    .select("id, full_name, role, is_approved")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error("Gagal membaca profil akun. " + error.message);
   }
 
-  if (hasil.startsWith("8")) {
-    hasil = "62" + hasil;
-  }
-
-  return hasil;
-}
-
-function urlFoto(path) {
-  if (!path) return "";
-
-  const { data } = db.storage
-    .from("foto-hasil-tangkapan")
-    .getPublicUrl(path);
-
-  return data?.publicUrl || "";
-}
-
-/* ==========================================
-   KARTU PRODUK
-========================================== */
-
-function buatKartu(p) {
-  const nomor = nomorWhatsApp(p.seller_whatsapp);
-
-  const pesan = encodeURIComponent(
-    `Halo ${p.seller_name}, saya tertarik dengan produk ${p.fish_name}. Apakah stok ${p.stock_kg} kg masih tersedia?`
-  );
-
-  const linkWA = nomor
-    ? `https://wa.me/${nomor}?text=${pesan}`
-    : "";
-
-  const foto = urlFoto(p.photo_path);
-
-  const gambar = foto
-    ? `<img
-         src="${aman(foto)}"
-         alt="${aman(p.fish_name)}"
-         class="product-image"
-         loading="lazy"
-         onerror="this.onerror=null;this.src='https://placehold.co/600x400/e4efec/17645b?text=Foto+Produk';"
-       >`
-    : `<div class="product-image flex items-center justify-center">
-         <span class="text-7xl">🐟</span>
-       </div>`;
-
-  return `
-    <article class="product-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
-
-      <div class="relative">
-        ${gambar}
-
-        <span class="absolute top-3 left-3 bg-white/95 text-teal-900 text-xs font-bold px-3 py-2 rounded-full shadow-sm">
-          ${aman(p.condition)}
-        </span>
-      </div>
-
-      <div class="p-5">
-
-        <div class="text-xs text-teal-700 font-semibold">
-          ${aman(p.category || "Produk Perikanan")}
-        </div>
-
-        <h3 class="font-extrabold text-xl text-slate-900 mt-2">
-          ${aman(p.fish_name)}
-        </h3>
-
-        <p class="text-sm text-slate-500 mt-1">
-          Pedagang: ${aman(p.seller_name)}
-        </p>
-
-        <div class="mt-5">
-          <p class="text-xs text-slate-400 font-semibold">
-            HARGA PER KILOGRAM
-          </p>
-
-          <p class="text-teal-800 font-extrabold text-2xl mt-1">
-            ${rupiah(p.price_per_kg)}
-          </p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 mt-5 py-4 border-y border-slate-100">
-
-          <div>
-            <p class="text-xs text-slate-400">Stok tersedia</p>
-            <p class="font-bold text-slate-800 mt-1">
-              ${formatAngka(p.stock_kg)} kg
-            </p>
-          </div>
-
-          <div>
-            <p class="text-xs text-slate-400">Jumlah terjual</p>
-            <p class="font-bold text-slate-800 mt-1">
-              ${formatAngka(p.total_sold)} kg
-            </p>
-          </div>
-
-        </div>
-
-        ${
-          linkWA
-          ? `<a href="${linkWA}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="block text-center mt-5 bg-teal-900 hover:bg-teal-800 text-white rounded-xl py-3 font-bold text-sm transition">
-                Hubungi Pedagang ↗
-             </a>`
-          : `<div class="text-center mt-5 bg-slate-100 text-slate-400 rounded-xl py-3 text-sm">
-               Kontak belum tersedia
-             </div>`
-        }
-
-      </div>
-    </article>
-  `;
-}
-
-/* ==========================================
-   FILTER DAN PENGURUTAN
-========================================== */
-
-function tampilkanProduk() {
-
-  const kata = el("cari").value.toLowerCase().trim();
-  const kategori = el("kategori").value;
-  const pedagang = el("pedagang").value;
-  const kondisi = el("kondisi").value;
-  const urutHarga = el("urutHarga").value;
-  const popularitas = el("popularitas").value;
-
-  let data = semuaProduk.filter(p => {
-
-    const cocokKata =
-      String(p.fish_name || "").toLowerCase().includes(kata) ||
-      String(p.seller_name || "").toLowerCase().includes(kata);
-
-    return cocokKata &&
-      (!kategori || p.category === kategori) &&
-      (!pedagang || p.seller_name === pedagang) &&
-      (!kondisi || p.condition === kondisi);
-  });
-
-  if (urutHarga === "murah") {
-    data.sort((a, b) =>
-      Number(a.price_per_kg) - Number(b.price_per_kg)
+  if (!profil) {
+    await db.auth.signOut();
+    throw new Error(
+      "Profil akun belum tersedia. Hubungi administrator TPI."
     );
   }
 
-  if (urutHarga === "mahal") {
-    data.sort((a, b) =>
-      Number(b.price_per_kg) - Number(a.price_per_kg)
-    );
+  if (!["admin", "tpi_staff", "trader"].includes(profil.role)) {
+    await db.auth.signOut();
+    throw new Error("Peran akun tidak dikenali.");
   }
 
-  if (popularitas === "terjual") {
-    data.sort((a, b) =>
-      Number(b.total_sold) - Number(a.total_sold)
+  if (!profil.is_approved) {
+    await db.auth.signOut();
+    tampilPesan(
+      "Pendaftaran berhasil, tetapi akun masih menunggu persetujuan admin TPI.",
+      "warning"
     );
-  }
-
-  if (popularitas === "terbaru") {
-    data.sort((a, b) =>
-      new Date(b.updated_at) - new Date(a.updated_at)
-    );
-  }
-
-  el("jumlahProduk").textContent =
-    `${data.length} produk ditemukan`;
-
-  if (data.length === 0) {
-    el("status").innerHTML = `
-      <div class="text-5xl mb-4">🔎</div>
-      <p class="font-bold text-slate-700">
-        Produk belum ditemukan
-      </p>
-      <p class="text-sm mt-2">
-        Coba ubah kata pencarian atau filter.
-      </p>
-    `;
-
-    el("produk").innerHTML = "";
     return;
   }
 
-  el("status").textContent = "";
-  el("produk").innerHTML = data.map(buatKartu).join("");
+  window.location.replace("dashboard.html");
 }
 
-/* ==========================================
-   MEMUAT DATA SUPABASE
-========================================== */
+/* ====================================
+   LOGIN
+==================================== */
 
-async function muatProduk() {
+$("formMasuk").addEventListener("submit", async e => {
+  e.preventDefault();
+  sembunyikanPesan();
 
-  el("status").textContent = "Menghubungkan ke katalog...";
+  const email = $("loginEmail").value.trim().toLowerCase();
+  const password = $("loginPassword").value;
+
+  if (!emailValid(email)) {
+    tampilPesan("Login hanya menerima alamat email @gmail.com.");
+    return;
+  }
+
+  aturLoading("btnLogin", true, "Sedang masuk...");
 
   try {
-
-    const { data, error } = await db
-      .from("listings_public")
-      .select("*");
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
 
     if (error) throw error;
 
-    semuaProduk = data || [];
-
-    // Filter kategori
-    const kategori = [
-      ...new Set(
-        semuaProduk
-          .map(p => p.category)
-          .filter(Boolean)
-      )
-    ].sort();
-
-    el("kategori").innerHTML =
-      '<option value="">Semua kategori</option>' +
-      kategori.map(k =>
-        `<option value="${aman(k)}">${aman(k)}</option>`
-      ).join("");
-
-    // Filter pedagang
-    const pedagang = [
-      ...new Set(
-        semuaProduk
-          .map(p => p.seller_name)
-          .filter(Boolean)
-      )
-    ].sort();
-
-    el("pedagang").innerHTML =
-      '<option value="">Semua pedagang</option>' +
-      pedagang.map(n =>
-        `<option value="${aman(n)}">${aman(n)}</option>`
-      ).join("");
-
-    tampilkanProduk();
+    await masukDashboard(data.user);
 
   } catch (error) {
-
-    console.error("Supabase error:", error);
-
-    el("jumlahProduk").textContent =
-      "Koneksi katalog belum berhasil";
-
-    el("status").innerHTML = `
-      <div class="text-4xl mb-4">⚠️</div>
-      <p class="font-bold text-slate-700">
-        Katalog belum dapat dimuat
-      </p>
-      <p class="text-sm text-slate-500 mt-2">
-        Silakan coba beberapa saat lagi.
-      </p>
-    `;
-
+    tampilPesan(error.message || "Login gagal.");
+  } finally {
+    aturLoading("btnLogin", false, "Masuk ke Dashboard");
   }
+});
+
+/* ====================================
+   PENDAFTARAN PEDAGANG
+==================================== */
+
+$("formDaftar").addEventListener("submit", async e => {
+  e.preventDefault();
+  sembunyikanPesan();
+
+  const nama = $("nama").value.trim();
+  const email = $("daftarEmail").value.trim().toLowerCase();
+  const whatsapp = $("whatsapp").value.trim();
+  const password = $("daftarPassword").value;
+  const konfirmasi = $("konfirmasiPassword").value;
+
+  if (!nama) {
+    tampilPesan("Nama lengkap wajib diisi.");
+    return;
+  }
+
+  if (!emailValid(email)) {
+    tampilPesan("Pendaftaran hanya menerima email @gmail.com.");
+    return;
+  }
+
+  if (!/^[0-9+\-\s()]{8,20}$/.test(whatsapp)) {
+    tampilPesan("Masukkan nomor WhatsApp yang valid.");
+    return;
+  }
+
+  if (password.length < 8) {
+    tampilPesan("Password minimal 8 karakter.");
+    return;
+  }
+
+  if (password !== konfirmasi) {
+    tampilPesan("Konfirmasi password tidak cocok.");
+    return;
+  }
+
+  aturLoading("btnDaftar", true, "Mendaftarkan akun...");
+
+  try {
+
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: nama,
+          whatsapp: whatsapp
+        },
+        emailRedirectTo: window.location.origin + "/login.html"
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.user && data.session) {
+
+      const { error: profileError } = await db
+        .from("profiles")
+        .update({
+          full_name: nama,
+          whatsapp: whatsapp
+        })
+        .eq("id", data.user.id);
+
+      if (profileError) {
+        console.error("Pembaruan profil:", profileError);
+      }
+
+      await db.auth.signOut();
+
+      tampilPesan(
+        "Pendaftaran berhasil! Silakan tunggu persetujuan admin sebelum login.",
+        "success"
+      );
+
+      $("formDaftar").reset();
+      bukaTab("login");
+
+    } else if (data.user) {
+
+      tampilPesan(
+        "Pendaftaran diterima. Silakan cek Gmail untuk verifikasi akun. Setelah verifikasi, akun akan menunggu persetujuan admin.",
+        "success"
+      );
+
+      $("formDaftar").reset();
+
+    } else {
+      tampilPesan(
+        "Pendaftaran diproses. Jika email sudah terdaftar, silakan login.",
+        "success"
+      );
+    }
+
+  } catch (error) {
+    console.error(error);
+    tampilPesan(error.message || "Pendaftaran gagal.");
+  } finally {
+    aturLoading("btnDaftar", false, "Daftar sebagai Pedagang");
+  }
+});
+
+/* ====================================
+   LUPA PASSWORD
+==================================== */
+
+$("lupaPassword").addEventListener("click", async () => {
+
+  sembunyikanPesan();
+
+  const email = $("loginEmail").value.trim().toLowerCase();
+
+  if (!emailValid(email)) {
+    tampilPesan(
+      "Masukkan alamat Gmail terlebih dahulu pada kolom email.",
+      "warning"
+    );
+    return;
+  }
+
+  try {
+
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/login.html?reset=1"
+    });
+
+    if (error) throw error;
+
+    tampilPesan(
+      "Jika alamat tersebut terdaftar, instruksi pemulihan password akan dikirim ke Gmail.",
+      "success"
+    );
+
+  } catch (error) {
+    tampilPesan(error.message);
+  }
+
+});
+
+/* ====================================
+   CEK SESI YANG SUDAH ADA
+==================================== */
+
+async function periksaSesi() {
+
+  const { data } = await db.auth.getSession();
+
+  if (data.session) {
+    try {
+      await masukDashboard(data.session.user);
+    } catch (error) {
+      tampilPesan(error.message);
+    }
+  }
+
 }
 
-/* ==========================================
-   EVENT FILTER
-========================================== */
-
-[
-  "cari",
-  "kategori",
-  "pedagang",
-  "kondisi",
-  "urutHarga",
-  "popularitas"
-].forEach(id => {
-
-  el(id).addEventListener("input", tampilkanProduk);
-  el(id).addEventListener("change", tampilkanProduk);
-
-});
-
-/* ==========================================
-   RESET FILTER
-========================================== */
-
-el("reset").addEventListener("click", () => {
-
-  el("cari").value = "";
-  el("kategori").value = "";
-  el("pedagang").value = "";
-  el("kondisi").value = "";
-  el("urutHarga").value = "";
-  el("popularitas").value = "";
-
-  tampilkanProduk();
-
-});
-
-/* ==========================================
-   MULAI
-========================================== */
-
-muatProduk();
+periksaSesi();
 
 </script>
 
