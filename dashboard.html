@@ -2,165 +2,192 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard | TPI Manggar Baru</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    body { font-family: Arial, sans-serif; background: #f4f7f6; }
-    .sidebar { background: #073b35; }
-    .menu-btn { width:100%; text-align:left; padding:12px 15px; border-radius:10px; }
-    .menu-btn:hover, .menu-btn.active { background:#155e52; }
-    .panel { background:white; border-radius:16px; padding:22px; box-shadow:0 3px 15px #0000000a; }
-    input, textarea, select {
-      width:100%; border:1px solid #d7e1de; border-radius:9px;
-      padding:11px; margin-top:6px; outline:none;
-    }
-    input:focus, textarea:focus, select:focus { border-color:#0f766e; }
-    .primary { background:#087f70; color:white; padding:11px 18px; border-radius:9px; }
-    .primary:hover { background:#06675c; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | TPI Manggar Baru</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f7f6}
+.sidebar{background:#073b35}
+.menu-btn{width:100%;text-align:left;padding:12px 15px;border-radius:10px}
+.menu-btn:hover,.menu-btn.active{background:#155e52}
+.panel{background:white;border-radius:16px;padding:22px;box-shadow:0 3px 15px #0000000a}
+input,textarea,select{width:100%;border:1px solid #d7e1de;border-radius:9px;padding:11px;margin-top:6px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#0f766e}
+.primary{background:#087f70;color:white;padding:11px 18px;border-radius:9px}
+.primary:hover{background:#06675c}
+.primary:disabled{opacity:.5;cursor:not-allowed}
+</style>
 </head>
 <body>
 <div class="min-h-screen md:flex">
 
-  <aside class="sidebar text-white md:w-64 p-5">
-    <div class="mb-8">
-      <div class="text-2xl font-bold">TPI MANGGAR</div>
-      <div class="text-sm text-emerald-200">Sistem Informasi Perikanan</div>
+<aside class="sidebar text-white md:w-64 p-5">
+  <div class="mb-8">
+    <div class="text-2xl font-bold">TPI MANGGAR</div>
+    <div class="text-sm text-emerald-200">Sistem Informasi Perikanan</div>
+  </div>
+  <div class="mb-6 border-b border-emerald-800 pb-5">
+    <div id="userName" class="font-semibold">Memuat pengguna...</div>
+    <div id="userRole" class="text-sm text-emerald-200 mt-1"></div>
+  </div>
+  <nav id="navigation" class="space-y-2"></nav>
+  <button id="logoutBtn" class="mt-8 w-full text-left p-3 rounded-lg bg-red-900 hover:bg-red-800">Keluar</button>
+</aside>
+
+<main class="flex-1 p-5 md:p-8">
+<header class="mb-7">
+  <h1 id="pageTitle" class="text-2xl font-bold text-slate-800">Dashboard</h1>
+  <p class="text-slate-500 mt-1">Selamat datang di sistem TPI Manggar Baru.</p>
+</header>
+
+<div id="notice" class="hidden mb-5 p-4 rounded-xl"></div>
+
+<section id="homeSection">
+  <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-7">
+    <div class="panel">
+      <p class="text-slate-500 text-sm">Jenis pengguna</p>
+      <h2 id="roleCard" class="text-xl font-bold mt-2">-</h2>
     </div>
-
-    <div class="mb-6 border-b border-emerald-800 pb-5">
-      <div id="userName" class="font-semibold">Memuat pengguna...</div>
-      <div id="userRole" class="text-sm text-emerald-200 mt-1"></div>
+    <div class="panel">
+      <p class="text-slate-500 text-sm">Status akun</p>
+      <h2 class="text-xl font-bold text-emerald-700 mt-2">Aktif</h2>
     </div>
+    <div class="panel">
+      <p class="text-slate-500 text-sm">Tanggal akses</p>
+      <h2 id="today" class="text-xl font-bold mt-2">-</h2>
+    </div>
+  </div>
+  <div class="panel">
+    <h2 class="font-bold text-lg mb-2">Selamat datang!</h2>
+    <p class="text-slate-600">Gunakan menu di sebelah kiri untuk mengakses fitur sesuai hak akses akun Anda.</p>
+  </div>
+</section>
 
-    <nav id="navigation" class="space-y-2"></nav>
-
-    <button id="logoutBtn" class="mt-8 w-full text-left p-3 rounded-lg bg-red-900 hover:bg-red-800">
-      Keluar
-    </button>
-  </aside>
-
-  <main class="flex-1 p-5 md:p-8">
-    <header class="mb-7">
-      <h1 id="pageTitle" class="text-2xl font-bold text-slate-800">Dashboard</h1>
-      <p class="text-slate-500 mt-1">Selamat datang di sistem TPI Manggar Baru.</p>
-    </header>
-
-    <div id="notice" class="hidden mb-5 p-4 rounded-xl"></div>
-
-    <section id="homeSection">
-      <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-7">
-        <div class="panel">
-          <p class="text-slate-500 text-sm">Jenis pengguna</p>
-          <h2 id="roleCard" class="text-xl font-bold mt-2">-</h2>
-        </div>
-        <div class="panel">
-          <p class="text-slate-500 text-sm">Status akun</p>
-          <h2 class="text-xl font-bold text-emerald-700 mt-2">Aktif</h2>
-        </div>
-        <div class="panel">
-          <p class="text-slate-500 text-sm">Tanggal akses</p>
-          <h2 id="today" class="text-xl font-bold mt-2">-</h2>
-        </div>
+<!-- INPUT HASIL TANGKAPAN -->
+<section id="landingSection" class="hidden">
+  <div class="panel max-w-3xl">
+    <h2 class="text-xl font-bold mb-5">Input Hasil Tangkapan</h2>
+    <form id="landingForm" class="space-y-4">
+      <div>
+        <label class="font-medium">Nama kapal / nelayan</label>
+        <input id="boat" required placeholder="Masukkan nama kapal atau nelayan">
       </div>
-      <div class="panel">
-        <h2 class="font-bold text-lg mb-2">Selamat datang!</h2>
-        <p class="text-slate-600">Gunakan menu di sebelah kiri untuk mengakses fitur sesuai dengan hak akses akun Anda.</p>
+      <div>
+        <label class="font-medium">Jenis ikan</label>
+        <input id="fish" required placeholder="Contoh: Ikan Tongkol">
       </div>
-    </section>
-
-    <section id="landingSection" class="hidden">
-      <div class="panel max-w-3xl">
-        <h2 class="text-xl font-bold mb-5">Input Hasil Tangkapan</h2>
-        <form id="landingForm" class="space-y-4">
-          <div>
-            <label class="font-medium">Nama kapal / nelayan</label>
-            <input id="boat" required placeholder="Masukkan nama kapal atau nelayan">
-          </div>
-          <div>
-            <label class="font-medium">Jenis ikan</label>
-            <input id="fish" required placeholder="Contoh: Ikan Tongkol">
-          </div>
-          <div>
-            <label class="font-medium">Berat total (kg)</label>
-            <input id="weight" type="number" min="0.01" step="0.01" required placeholder="Contoh: 500">
-          </div>
-          <div>
-            <label class="font-medium">Tanggal pendaratan</label>
-            <input id="landingDate" type="date" required>
-          </div>
-          <div>
-            <label class="font-medium">Catatan</label>
-            <textarea id="notes" rows="3" placeholder="Catatan tambahan (opsional)"></textarea>
-          </div>
-          <button class="primary" type="submit">Simpan Hasil Tangkapan</button>
-        </form>
+      <div>
+        <label class="font-medium">Berat total (kg)</label>
+        <input id="weight" type="number" min="0.01" step="0.01" required placeholder="Contoh: 500">
       </div>
-    </section>
-
-    <section id="landingsSection" class="hidden">
-      <div class="panel">
-        <div class="flex flex-wrap justify-between gap-3 mb-5">
-          <h2 class="text-xl font-bold">Data Hasil Tangkapan</h2>
-          <button class="primary" onclick="loadLandings()">Muat Ulang</button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-100">
-              <tr>
-                <th class="p-3">Tanggal</th>
-                <th class="p-3">Kapal / Nelayan</th>
-                <th class="p-3">Jenis Ikan</th>
-                <th class="p-3">Berat (kg)</th>
-              </tr>
-            </thead>
-            <tbody id="landingRows">
-              <tr><td colspan="4" class="p-4 text-slate-500">Memuat data...</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div>
+        <label class="font-medium">Tanggal pendaratan</label>
+        <input id="landingDate" type="date" required>
       </div>
-    </section>
-
-    <section id="usersSection" class="hidden">
-      <div class="panel">
-        <div class="flex flex-wrap justify-between gap-3 mb-5">
-          <h2 class="text-xl font-bold">Persetujuan Akun Pedagang</h2>
-          <button class="primary" onclick="loadUsers()">Muat Ulang</button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-sm text-left">
-            <thead class="bg-slate-100">
-              <tr>
-                <th class="p-3">Nama</th>
-                <th class="p-3">Email</th>
-                <th class="p-3">Status</th>
-                <th class="p-3">Tindakan</th>
-              </tr>
-            </thead>
-            <tbody id="userRows"></tbody>
-          </table>
-        </div>
+      <div>
+        <label class="font-medium">Catatan</label>
+        <textarea id="notes" rows="3" placeholder="Catatan tambahan (opsional)"></textarea>
       </div>
-    </section>
+      <button class="primary" type="submit">Simpan Hasil Tangkapan</button>
+    </form>
+  </div>
+</section>
 
-    <section id="traderSection" class="hidden">
-      <div class="panel">
-        <h2 class="text-xl font-bold mb-3">Dashboard Pedagang</h2>
-        <p class="text-slate-600">Selamat datang! Anda dapat melihat data hasil tangkapan yang tersedia melalui menu Data Hasil Tangkapan.</p>
-        <p class="text-sm text-amber-700 mt-4">Fitur alokasi hasil tangkapan, pengelolaan produk, stok, dan penjualan akan kita sambungkan setelah struktur tabel dipastikan.</p>
+<!-- DATA HASIL TANGKAPAN -->
+<section id="landingsSection" class="hidden">
+  <div class="panel">
+    <div class="flex flex-wrap justify-between gap-3 mb-5">
+      <h2 class="text-xl font-bold">Data Hasil Tangkapan</h2>
+      <button class="primary" onclick="loadLandings()">Muat Ulang</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-100">
+          <tr>
+            <th class="p-3">Tanggal</th>
+            <th class="p-3">Kapal / Nelayan</th>
+            <th class="p-3">Jenis Ikan</th>
+            <th class="p-3">Berat (kg)</th>
+          </tr>
+        </thead>
+        <tbody id="landingRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- PERSETUJUAN PEDAGANG -->
+<section id="usersSection" class="hidden">
+  <div class="panel">
+    <div class="flex flex-wrap justify-between gap-3 mb-5">
+      <h2 class="text-xl font-bold">Persetujuan Akun Pedagang</h2>
+      <button class="primary" onclick="loadUsers()">Muat Ulang</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-100">
+          <tr>
+            <th class="p-3">Nama</th>
+            <th class="p-3">Email</th>
+            <th class="p-3">Status</th>
+            <th class="p-3">Tindakan</th>
+          </tr>
+        </thead>
+        <tbody id="userRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PEDAGANG -->
+<section id="traderSection" class="hidden">
+  <div class="panel">
+    <h2 class="text-xl font-bold mb-3">Dashboard Pedagang</h2>
+    <p class="text-slate-600">Selamat datang! Silakan gunakan menu Ambil Alokasi Ikan untuk mengambil bagian dari hasil tangkapan yang tersedia.</p>
+  </div>
+</section>
+
+<!-- ALOKASI IKAN -->
+<section id="allocationsSection" class="hidden">
+  <div class="panel mb-5">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+      <div>
+        <h2 class="text-xl font-bold">Hasil Tangkapan Tersedia</h2>
+        <p class="text-sm text-slate-500 mt-1">Pilih hasil tangkapan dan masukkan jumlah yang ingin dialokasikan.</p>
       </div>
-    </section>
+      <button class="primary" onclick="loadAvailableLandings()">Muat Ulang</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-100">
+          <tr>
+            <th class="p-3">Tanggal</th>
+            <th class="p-3">Kapal / Nelayan</th>
+            <th class="p-3">Jenis Ikan</th>
+            <th class="p-3">Berat Awal</th>
+            <th class="p-3">Sudah Diambil</th>
+            <th class="p-3">Sisa Tersedia</th>
+            <th class="p-3">Jumlah Ambil (kg)</th>
+            <th class="p-3">Tindakan</th>
+          </tr>
+        </thead>
+        <tbody id="allocationRows">
+          <tr><td colspan="8" class="p-4 text-slate-500">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-500 mt-4">Catatan: sisa tersedia dihitung dari total alokasi seluruh pedagang, bukan hanya akun Anda.</p>
+  </div>
+</section>
 
-  </main>
+</main>
 </div>
 
 <script>
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJtYXNwcWNkbXduYXF1cHRuZGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let currentUser = null;
@@ -171,10 +198,11 @@ function showNotice(message, type = "success") {
   box.textContent = message;
   box.className = "mb-5 p-4 rounded-xl " +
     (type === "error" ? "bg-red-100 text-red-700" : "bg-emerald-100 text-emerald-800");
+  box.classList.remove("hidden");
 }
 
 function hideSections() {
-  ["homeSection", "landingSection", "landingsSection", "usersSection", "traderSection"]
+  ["homeSection","landingSection","landingsSection","usersSection","traderSection","allocationsSection"]
     .forEach(id => document.getElementById(id).classList.add("hidden"));
 }
 
@@ -193,6 +221,14 @@ function addMenu(label, section, title, callback) {
     if (callback) callback();
   };
   document.getElementById("navigation").appendChild(btn);
+}
+
+function roleLabel(role) {
+  return {
+    admin: "Administrator",
+    tpi_staff: "Petugas TPI",
+    trader: "Pedagang"
+  }[role] || role;
 }
 
 async function initialize() {
@@ -218,7 +254,7 @@ async function initialize() {
 
   currentProfile = profile;
 
-  if (!["admin", "tpi_staff", "trader"].includes(profile.role)) {
+  if (!["admin","tpi_staff","trader"].includes(profile.role)) {
     await db.auth.signOut();
     window.location.href = "login.html";
     return;
@@ -234,46 +270,40 @@ async function initialize() {
   document.getElementById("userRole").textContent = roleLabel(profile.role);
   document.getElementById("roleCard").textContent = roleLabel(profile.role);
   document.getElementById("today").textContent =
-    new Date().toLocaleDateString("id-ID", { day:"numeric", month:"long", year:"numeric" });
+    new Date().toLocaleDateString("id-ID", {day:"numeric",month:"long",year:"numeric"});
 
   setupNavigation(profile.role);
-}
-
-function roleLabel(role) {
-  return {
-    admin: "Administrator",
-    tpi_staff: "Petugas TPI",
-    trader: "Pedagang"
-  }[role] || role;
 }
 
 function setupNavigation(role) {
   const nav = document.getElementById("navigation");
   nav.innerHTML = "";
 
-  addMenu("Beranda", "home", "Dashboard");
+  addMenu("Beranda","home","Dashboard");
 
   if (role === "admin") {
-    addMenu("Persetujuan Pedagang", "users", "Persetujuan Akun", loadUsers);
-    addMenu("Data Hasil Tangkapan", "landings", "Data Hasil Tangkapan", loadLandings);
+    addMenu("Persetujuan Pedagang","users","Persetujuan Akun",loadUsers);
+    addMenu("Data Hasil Tangkapan","landings","Data Hasil Tangkapan",loadLandings);
   }
 
   if (role === "tpi_staff") {
-    addMenu("Input Hasil Tangkapan", "landing", "Input Hasil Tangkapan");
-    addMenu("Data Hasil Tangkapan", "landings", "Data Hasil Tangkapan", loadLandings);
+    addMenu("Input Hasil Tangkapan","landing","Input Hasil Tangkapan");
+    addMenu("Data Hasil Tangkapan","landings","Data Hasil Tangkapan",loadLandings);
   }
 
   if (role === "trader") {
-    addMenu("Data Hasil Tangkapan", "landings", "Data Hasil Tangkapan", loadLandings);
-    addMenu("Informasi Pedagang", "trader", "Dashboard Pedagang");
+    addMenu("Data Hasil Tangkapan","landings","Data Hasil Tangkapan",loadLandings);
+    addMenu("Ambil Alokasi Ikan","allocations","Alokasi Hasil Tangkapan",loadAvailableLandings);
+    addMenu("Informasi Pedagang","trader","Dashboard Pedagang");
   }
 }
 
-document.getElementById("landingForm").addEventListener("submit", async (event) => {
+// PETUGAS TPI MENYIMPAN HASIL TANGKAPAN
+document.getElementById("landingForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  if (!currentUser || !["admin", "tpi_staff"].includes(currentProfile.role)) {
-    showNotice("Anda tidak memiliki izin untuk mencatat hasil tangkapan.", "error");
+  if (!currentUser || currentProfile.role !== "tpi_staff") {
+    showNotice("Hanya Petugas TPI yang dapat mencatat hasil tangkapan.", "error");
     return;
   }
 
@@ -295,25 +325,26 @@ document.getElementById("landingForm").addEventListener("submit", async (event) 
 
   showNotice("Hasil tangkapan berhasil disimpan!");
   document.getElementById("landingForm").reset();
-  document.getElementById("landingDate").value = new Date().toISOString().slice(0, 10);
+  document.getElementById("landingDate").value = new Date().toLocaleDateString("en-CA");
 });
 
+// MENAMPILKAN DATA HASIL TANGKAPAN
 async function loadLandings() {
   const tbody = document.getElementById("landingRows");
   tbody.innerHTML = '<tr><td colspan="4" class="p-4">Memuat data...</td></tr>';
 
   const { data, error } = await db
     .from("landings")
-    .select("id, boat_or_fisher, fish_name, weight_kg, landing_date")
-    .order("landing_date", { ascending: false });
+    .select("id,boat_or_fisher,fish_name,weight_kg,landing_date")
+    .order("landing_date", {ascending:false});
 
   if (error) {
     tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-red-600">Gagal memuat data.</td></tr>';
-    showNotice(error.message, "error");
+    showNotice(error.message,"error");
     return;
   }
 
-  if (!data || data.length === 0) {
+  if (!data || !data.length) {
     tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-slate-500">Belum ada data hasil tangkapan.</td></tr>';
     return;
   }
@@ -326,7 +357,7 @@ async function loadLandings() {
       new Date(item.landing_date + "T00:00:00").toLocaleDateString("id-ID"),
       item.boat_or_fisher,
       item.fish_name,
-      Number(item.weight_kg).toLocaleString("id-ID")
+      Number(item.weight_kg).toLocaleString("id-ID") + " kg"
     ].forEach(value => {
       const td = document.createElement("td");
       td.className = "p-3";
@@ -337,23 +368,24 @@ async function loadLandings() {
   });
 }
 
+// ADMIN MENYETUJUI PEDAGANG
 async function loadUsers() {
   const tbody = document.getElementById("userRows");
   tbody.innerHTML = '<tr><td colspan="4" class="p-4">Memuat akun...</td></tr>';
 
-  const { data, error } = await db
+  const {data,error} = await db
     .from("profiles")
-    .select("id, full_name, whatsapp, role, is_approved")
-    .eq("role", "trader")
-    .order("created_at", { ascending: false });
+    .select("id,full_name,whatsapp,role,is_approved")
+    .eq("role","trader")
+    .order("created_at",{ascending:false});
 
-  if (error) {
+  if(error) {
     tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-red-600">Gagal memuat akun.</td></tr>';
-    showNotice(error.message, "error");
+    showNotice(error.message,"error");
     return;
   }
 
-  if (!data || data.length === 0) {
+  if(!data || !data.length) {
     tbody.innerHTML = '<tr><td colspan="4" class="p-4">Belum ada pendaftaran pedagang.</td></tr>';
     return;
   }
@@ -378,7 +410,7 @@ async function loadUsers() {
     const action = document.createElement("td");
     action.className = "p-3";
 
-    if (!profile.is_approved) {
+    if(!profile.is_approved) {
       const btn = document.createElement("button");
       btn.className = "primary text-sm";
       btn.textContent = "Setujui";
@@ -388,22 +420,20 @@ async function loadUsers() {
       action.textContent = "Selesai";
     }
 
-    [name, email, status, action].forEach(td => tr.appendChild(td));
+    [name,email,status,action].forEach(td => tr.appendChild(td));
     tbody.appendChild(tr);
   });
 }
 
 async function approveTrader(id) {
-  if (currentProfile.role !== "admin") return;
-  if (!confirm("Setujui akun pedagang ini?")) return;
+  if(currentProfile.role !== "admin") return;
+  if(!confirm("Setujui akun pedagang ini?")) return;
 
-  const { error } = await db
-    .from("profiles")
-    .update({ is_approved: true })
-    .eq("id", id);
+  const {error} = await db.from("profiles")
+    .update({is_approved:true}).eq("id",id);
 
-  if (error) {
-    showNotice("Gagal menyetujui akun: " + error.message, "error");
+  if(error) {
+    showNotice("Gagal menyetujui akun: " + error.message,"error");
     return;
   }
 
@@ -411,13 +441,131 @@ async function approveTrader(id) {
   loadUsers();
 }
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
+// PEDAGANG MELIHAT TOTAL ALOKASI DAN SISA IKAN
+async function loadAvailableLandings() {
+  const tbody = document.getElementById("allocationRows");
+  tbody.innerHTML = '<tr><td colspan="8" class="p-4">Memuat data hasil tangkapan...</td></tr>';
+
+  const {data,error} = await db.rpc("get_available_landings");
+
+  if(error) {
+    tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat data.</td></tr>';
+    showNotice("Gagal mengambil data alokasi: " + error.message,"error");
+    return;
+  }
+
+  if(!data || data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-slate-500">Belum ada hasil tangkapan yang tersedia untuk dialokasikan.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = "";
+
+  data.forEach(item => {
+    const tr = document.createElement("tr");
+    tr.className = "border-b";
+
+    const values = [
+      new Date(item.landing_date + "T00:00:00").toLocaleDateString("id-ID"),
+      item.boat_or_fisher,
+      item.fish_name,
+      Number(item.weight_kg).toLocaleString("id-ID") + " kg",
+      Number(item.allocated_kg).toLocaleString("id-ID") + " kg",
+      Number(item.remaining_kg).toLocaleString("id-ID") + " kg"
+    ];
+
+    values.forEach((value,index) => {
+      const td = document.createElement("td");
+      td.className = "p-3";
+      td.textContent = value;
+      if(index === 5) td.classList.add("font-bold","text-emerald-700");
+      tr.appendChild(td);
+    });
+
+    const inputCell = document.createElement("td");
+    inputCell.className = "p-3";
+    const input = document.createElement("input");
+    input.type = "number";
+    input.min = "0.01";
+    input.max = item.remaining_kg;
+    input.step = "0.01";
+    input.placeholder = "Jumlah kg";
+    input.className = "w-28";
+    inputCell.appendChild(input);
+    tr.appendChild(inputCell);
+
+    const actionCell = document.createElement("td");
+    actionCell.className = "p-3";
+    const button = document.createElement("button");
+    button.className = "primary text-sm whitespace-nowrap";
+    button.textContent = "Ambil Ikan";
+    button.onclick = () => allocateLanding(item,input,button);
+    actionCell.appendChild(button);
+    tr.appendChild(actionCell);
+
+    tbody.appendChild(tr);
+  });
+}
+
+// SIMPAN ALOKASI KE DATABASE
+async function allocateLanding(item,input,button) {
+  const amount = Number(input.value);
+
+  if(!Number.isFinite(amount) || amount <= 0) {
+    showNotice("Masukkan jumlah kilogram lebih dari 0.","error");
+    input.focus();
+    return;
+  }
+
+  if(amount > Number(item.remaining_kg)) {
+    showNotice("Jumlah yang diminta melebihi sisa ikan yang tersedia.","error");
+    input.focus();
+    return;
+  }
+
+  const confirmed = confirm(
+    "Anda akan mengambil " + amount +
+    " kg " + item.fish_name +
+    ". Lanjutkan alokasi?"
+  );
+
+  if(!confirmed) return;
+
+  button.disabled = true;
+  button.textContent = "Menyimpan...";
+
+  const {error} = await db.from("catch_allocations").insert({
+    landing_id: item.landing_id,
+    seller_id: currentUser.id,
+    allocated_kg: amount
+  });
+
+  button.disabled = false;
+  button.textContent = "Ambil Ikan";
+
+  if(error) {
+    showNotice("Alokasi gagal: " + error.message,"error");
+    await loadAvailableLandings();
+    return;
+  }
+
+  showNotice(
+    "Berhasil mengambil " + amount +
+    " kg " + item.fish_name +
+    ". Sisa ikan sudah diperbarui."
+  );
+
+  await loadAvailableLandings();
+}
+
+// KELUAR
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
   await db.auth.signOut();
   window.location.href = "login.html";
 });
 
 document.getElementById("landingDate").value =
-  new Date().toISOString().slice(0, 10);
+  new Date().toLocaleDateString("en-CA");
 
 initialize();
 </script>
