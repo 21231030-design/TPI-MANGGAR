@@ -4,158 +4,300 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#073b35">
-  <meta name="description" content="Katalog ikan segar dan beku TPI Manggar Baru Balikpapan.">
+  <meta name="theme-color" content="#063b43">
+  <meta name="description" content="Katalog hasil perikanan TPI Manggar Baru, Balikpapan.">
   <title>TPI Manggar Baru | Pasar Ikan Digital</title>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
-      background: #f5f7f5;
+      font-family: Inter, Arial, sans-serif;
+      background: #f5f8f7;
     }
+
     .hero {
-      background: linear-gradient(120deg, #073b35, #087c68);
+      background:
+        radial-gradient(circle at 85% 20%, #168b85 0, transparent 28%),
+        linear-gradient(120deg, #063b43, #08776e);
     }
+
     .product-card {
-      transition: .2s;
+      transition: transform .2s, box-shadow .2s;
     }
+
     .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 28px #1233;
+      transform: translateY(-5px);
+      box-shadow: 0 16px 35px #12331a18;
+    }
+
+    .product-image {
+      height: 205px;
+      object-fit: cover;
+      width: 100%;
+      background: #e4efec;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #0d9488;
+      border-color: transparent;
+    }
+
+    .filter-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #dce5e2;
+      border-radius: 12px;
+      background: white;
+      font-size: 14px;
     }
   </style>
 </head>
 
 <body class="text-slate-800">
 
-<header class="bg-white border-b sticky top-0 z-20">
+<!-- HEADER -->
+<header class="bg-white border-b border-slate-100 sticky top-0 z-30">
   <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
-    <div>
-      <h1 class="font-extrabold text-xl text-emerald-900">
-        TPI MANGGAR BARU
-      </h1>
-      <p class="text-xs text-slate-500">
-        Pasar Ikan Digital • Balikpapan
-      </p>
-    </div>
+
+    <a href="index.html" class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-teal-900 text-white flex items-center justify-center text-2xl">
+        🐟
+      </div>
+      <div>
+        <h1 class="font-extrabold text-lg md:text-xl text-teal-950">
+          TPI MANGGAR BARU
+        </h1>
+        <p class="text-xs text-slate-500">
+          Pasar Ikan Digital · Balikpapan
+        </p>
+      </div>
+    </a>
 
     <a href="login.html"
-       class="bg-emerald-800 text-white px-5 py-2 rounded-xl text-sm font-semibold">
-      Masuk Pedagang
+       class="text-sm font-semibold bg-teal-900 hover:bg-teal-800 text-white px-4 py-3 rounded-xl">
+      Login Pengelola
     </a>
+
   </div>
 </header>
 
-<section class="hero text-white">
+<!-- HERO -->
+<section class="hero text-white overflow-hidden">
   <div class="max-w-7xl mx-auto px-5 py-16 md:py-24">
-    <p class="text-emerald-200 font-semibold mb-3">
-      PUSAT INFORMASI PRODUK PERIKANAN
-    </p>
 
-    <h2 class="text-4xl md:text-6xl font-bold max-w-3xl leading-tight">
-      Temukan Ikan Segar Langsung dari Manggar
-    </h2>
+    <div class="max-w-3xl">
+      <span class="inline-block bg-white/15 text-teal-100 text-xs font-bold tracking-widest px-4 py-2 rounded-full">
+        PUSAT INFORMASI PRODUK PERIKANAN
+      </span>
 
-    <p class="mt-5 text-emerald-50 max-w-xl">
-      Jelajahi pilihan hasil laut dari pedagang TPI Manggar Baru.
-      Lihat harga, ketersediaan stok, dan hubungi penjual secara langsung.
-    </p>
+      <h2 class="text-4xl md:text-6xl font-extrabold leading-tight mt-6">
+        Hasil Laut Segar,
+        <span class="text-teal-200">Langsung dari Manggar.</span>
+      </h2>
 
-    <a href="#katalog"
-       class="inline-block mt-8 bg-white text-emerald-900 px-6 py-3 rounded-xl font-bold">
-      Jelajahi Katalog
-    </a>
+      <p class="text-teal-50 text-base md:text-lg mt-5 leading-relaxed max-w-2xl">
+        Temukan berbagai pilihan hasil perikanan dari pedagang
+        TPI Manggar Baru. Periksa harga, kondisi, ketersediaan
+        stok, dan hubungi pedagang secara langsung.
+      </p>
+
+      <a href="#katalog"
+         class="inline-block mt-8 bg-white text-teal-950 hover:bg-teal-50 px-7 py-4 rounded-xl font-bold">
+        Jelajahi Katalog →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-3 gap-3 max-w-xl mt-12">
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <div class="text-2xl">🐠</div>
+        <p class="font-bold text-sm mt-2">Produk Ikan</p>
+        <p class="text-xs text-teal-100">Beragam pilihan</p>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <div class="text-2xl">❄️</div>
+        <p class="font-bold text-sm mt-2">Segar & Beku</p>
+        <p class="text-xs text-teal-100">Pilihan kondisi</p>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <div class="text-2xl">📱</div>
+        <p class="font-bold text-sm mt-2">Kontak Langsung</p>
+        <p class="text-xs text-teal-100">WhatsApp pedagang</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
-<main class="max-w-7xl mx-auto px-5 py-10" id="katalog">
+<!-- KATALOG -->
+<main id="katalog" class="max-w-7xl mx-auto px-5 py-14">
 
-  <div class="flex flex-col md:flex-row justify-between md:items-end gap-3 mb-6">
-    <div>
-      <p class="text-emerald-700 font-bold text-sm">KATALOG PRODUK</p>
-      <h2 class="text-3xl font-extrabold text-slate-900">
-        Temukan Kebutuhan Ikanmu
-      </h2>
-      <p class="text-slate-500 mt-1">
-        Informasi produk dan stok dari pedagang terdaftar.
-      </p>
-    </div>
+  <div class="mb-8">
+    <p class="text-teal-700 font-bold text-sm tracking-widest">
+      KATALOG PRODUK
+    </p>
 
-    <div id="jumlahProduk" class="text-sm text-slate-500">
-      Menghubungkan ke database...
-    </div>
+    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">
+      Temukan Produk Perikanan
+    </h2>
+
+    <p class="text-slate-500 mt-2">
+      Pilih produk sesuai kebutuhan dan hubungi pedagang secara langsung.
+    </p>
   </div>
 
-  <div class="bg-white rounded-2xl p-5 shadow-sm border mb-7">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+  <!-- FILTER -->
+  <section class="bg-white rounded-2xl border border-slate-100 shadow-sm p-5 md:p-6 mb-8">
 
-      <input id="cari" type="search"
-        placeholder="Cari ikan atau nama pedagang..."
-        class="border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
-
-      <select id="kategori" class="border rounded-xl px-4 py-3 bg-white">
-        <option value="">Semua jenis ikan</option>
-      </select>
-
-      <select id="kondisi" class="border rounded-xl px-4 py-3 bg-white">
-        <option value="">Semua kondisi</option>
-        <option value="Segar">Segar</option>
-        <option value="Beku">Beku</option>
-      </select>
-
-      <select id="urut" class="border rounded-xl px-4 py-3 bg-white">
-        <option value="terbaru">Produk terbaru</option>
-        <option value="murah">Harga terendah</option>
-        <option value="mahal">Harga tertinggi</option>
-        <option value="terjual">Paling banyak terjual</option>
-      </select>
-
-    </div>
-
-    <div class="mt-3 flex justify-end">
-      <button id="reset" class="text-sm text-emerald-800 font-semibold">
+    <div class="flex items-center justify-between mb-5">
+      <h3 class="font-bold text-lg">Cari dan Filter Produk</h3>
+      <button id="reset"
+        class="text-sm font-semibold text-teal-800 hover:underline">
         Reset filter
       </button>
     </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-2 block">
+          PENCARIAN
+        </label>
+        <input id="cari" type="search"
+          class="filter-control"
+          placeholder="Cari nama ikan atau pedagang...">
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-2 block">
+          KATEGORI
+        </label>
+        <select id="kategori" class="filter-control">
+          <option value="">Semua kategori</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-2 block">
+          PEDAGANG
+        </label>
+        <select id="pedagang" class="filter-control">
+          <option value="">Semua pedagang</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-2 block">
+          KONDISI PRODUK
+        </label>
+        <select id="kondisi" class="filter-control">
+          <option value="">Semua kondisi</option>
+          <option value="Segar">Segar</option>
+          <option value="Beku">Beku</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-2 block">
+          URUTKAN HARGA
+        </label>
+        <select id="urutHarga" class="filter-control">
+          <option value="">Urutan standar</option>
+          <option value="murah">Harga termurah</option>
+          <option value="mahal">Harga termahal</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-slate-500 mb-2 block">
+          POPULARITAS
+        </label>
+        <select id="popularitas" class="filter-control">
+          <option value="">Standar</option>
+          <option value="terjual">Paling banyak terjual</option>
+          <option value="terbaru">Produk terbaru</option>
+        </select>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- JUMLAH PRODUK -->
+  <div class="flex justify-between items-center mb-5 gap-3">
+    <p id="jumlahProduk" class="font-semibold text-slate-700 text-sm">
+      Menghubungkan ke katalog...
+    </p>
+
+    <span class="text-xs text-slate-400">
+      TPI Manggar Baru
+    </span>
   </div>
 
+  <!-- STATUS -->
   <div id="status" class="text-center py-12 text-slate-500">
-    Memuat katalog...
+    <div class="text-3xl mb-3">🐟</div>
+    Memuat katalog produk...
   </div>
 
+  <!-- PRODUK -->
   <div id="produk"
-    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
   </div>
 
 </main>
 
-<section class="bg-emerald-950 text-white mt-16">
-  <div class="max-w-7xl mx-auto px-5 py-10 flex flex-col md:flex-row justify-between gap-5">
-    <div>
-      <h3 class="text-xl font-bold">TPI Manggar Baru</h3>
-      <p class="text-emerald-200 text-sm mt-2">
-        Balikpapan, Kalimantan Timur
-      </p>
+<!-- INFORMASI -->
+<section class="bg-teal-950 text-white mt-10">
+  <div class="max-w-7xl mx-auto px-5 py-12">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <div>
+        <p class="text-teal-300 text-xs font-bold tracking-widest">
+          TENTANG KAMI
+        </p>
+
+        <h3 class="text-2xl font-extrabold mt-3">
+          TPI Manggar Baru
+        </h3>
+
+        <p class="text-teal-100 text-sm mt-3 leading-relaxed max-w-md">
+          Platform informasi produk perikanan yang mempertemukan
+          konsumen dengan pedagang di TPI Manggar Baru, Balikpapan.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-lg">Informasi Lokasi</h3>
+
+        <p class="text-teal-200 text-sm mt-3">
+          Manggar Baru, Balikpapan, Kalimantan Timur.
+        </p>
+
+        <p class="text-teal-200 text-sm mt-2">
+          Jelajahi katalog dan hubungi pedagang untuk informasi
+          produk serta ketersediaan stok.
+        </p>
+      </div>
+
     </div>
 
-    <p class="text-emerald-200 text-sm max-w-md">
-      Platform informasi produk perikanan untuk mempertemukan pelanggan
-      dengan pedagang secara lebih mudah.
-    </p>
   </div>
 </section>
 
-<footer class="bg-slate-950 text-slate-400 text-center text-xs py-5">
+<footer class="bg-slate-950 text-slate-400 text-center text-xs py-6 px-4">
   © 2026 TPI Manggar Baru. Seluruh hak cipta dilindungi.
 </footer>
 
 <script>
-/* =========================================
+/* ==========================================
    KONFIGURASI SUPABASE
-   ========================================= */
+========================================== */
 
 const SUPABASE_URL =
   "https://maspqcdmwnaquptndxfs.supabase.co";
@@ -168,13 +310,17 @@ const db = window.supabase.createClient(
   SUPABASE_ANON_KEY
 );
 
-/* =========================================
-   DATA PRODUK
-   ========================================= */
+/* ==========================================
+   VARIABEL
+========================================== */
 
 let semuaProduk = [];
 
 const el = id => document.getElementById(id);
+
+/* ==========================================
+   FUNGSI BANTU
+========================================== */
 
 function aman(teks) {
   return String(teks ?? "").replace(/[&<>"']/g, c => ({
@@ -194,6 +340,12 @@ function rupiah(angka) {
   }).format(Number(angka) || 0);
 }
 
+function formatAngka(angka) {
+  return Number(angka || 0).toLocaleString("id-ID", {
+    maximumFractionDigits: 2
+  });
+}
+
 function nomorWhatsApp(nomor) {
   let hasil = String(nomor || "").replace(/\D/g, "");
 
@@ -208,9 +360,19 @@ function nomorWhatsApp(nomor) {
   return hasil;
 }
 
-/* =========================================
+function urlFoto(path) {
+  if (!path) return "";
+
+  const { data } = db.storage
+    .from("foto-hasil-tangkapan")
+    .getPublicUrl(path);
+
+  return data?.publicUrl || "";
+}
+
+/* ==========================================
    KARTU PRODUK
-   ========================================= */
+========================================== */
 
 function buatKartu(p) {
   const nomor = nomorWhatsApp(p.seller_whatsapp);
@@ -223,26 +385,38 @@ function buatKartu(p) {
     ? `https://wa.me/${nomor}?text=${pesan}`
     : "";
 
+  const foto = urlFoto(p.photo_path);
+
+  const gambar = foto
+    ? `<img
+         src="${aman(foto)}"
+         alt="${aman(p.fish_name)}"
+         class="product-image"
+         loading="lazy"
+         onerror="this.onerror=null;this.src='https://placehold.co/600x400/e4efec/17645b?text=Foto+Produk';"
+       >`
+    : `<div class="product-image flex items-center justify-center">
+         <span class="text-7xl">🐟</span>
+       </div>`;
+
   return `
     <article class="product-card bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
 
-      <div class="h-36 bg-gradient-to-br from-emerald-100 to-teal-50 flex items-center justify-center">
-        <span class="text-6xl">🐟</span>
+      <div class="relative">
+        ${gambar}
+
+        <span class="absolute top-3 left-3 bg-white/95 text-teal-900 text-xs font-bold px-3 py-2 rounded-full shadow-sm">
+          ${aman(p.condition)}
+        </span>
       </div>
 
       <div class="p-5">
 
-        <div class="flex justify-between items-center gap-2">
-          <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">
-            ${aman(p.condition)}
-          </span>
-
-          <span class="text-xs text-slate-500">
-            ${aman(p.category)}
-          </span>
+        <div class="text-xs text-teal-700 font-semibold">
+          ${aman(p.category || "Produk Perikanan")}
         </div>
 
-        <h3 class="font-bold text-xl mt-3">
+        <h3 class="font-extrabold text-xl text-slate-900 mt-2">
           ${aman(p.fish_name)}
         </h3>
 
@@ -250,32 +424,45 @@ function buatKartu(p) {
           Pedagang: ${aman(p.seller_name)}
         </p>
 
-        <p class="text-emerald-800 font-extrabold text-xl mt-4">
-          ${rupiah(p.price_per_kg)}
-          <span class="text-xs font-normal text-slate-500">/ kg</span>
-        </p>
+        <div class="mt-5">
+          <p class="text-xs text-slate-400 font-semibold">
+            HARGA PER KILOGRAM
+          </p>
 
-        <div class="flex justify-between text-sm mt-3 border-t pt-3">
-          <span class="text-slate-500">Stok tersedia</span>
-          <strong>${Number(p.stock_kg).toLocaleString("id-ID")} kg</strong>
+          <p class="text-teal-800 font-extrabold text-2xl mt-1">
+            ${rupiah(p.price_per_kg)}
+          </p>
         </div>
 
-        <div class="flex justify-between text-xs text-slate-500 mt-2">
-          <span>Terjual</span>
-          <span>${Number(p.total_sold || 0).toLocaleString("id-ID")} kg</span>
-        </div>
+        <div class="grid grid-cols-2 gap-3 mt-5 py-4 border-y border-slate-100">
 
-        <p class="text-sm text-slate-500 mt-3 min-h-10">
-          ${aman(p.description || "Tidak ada deskripsi produk.")}
-        </p>
+          <div>
+            <p class="text-xs text-slate-400">Stok tersedia</p>
+            <p class="font-bold text-slate-800 mt-1">
+              ${formatAngka(p.stock_kg)} kg
+            </p>
+          </div>
+
+          <div>
+            <p class="text-xs text-slate-400">Jumlah terjual</p>
+            <p class="font-bold text-slate-800 mt-1">
+              ${formatAngka(p.total_sold)} kg
+            </p>
+          </div>
+
+        </div>
 
         ${
           linkWA
-          ? `<a href="${linkWA}" target="_blank" rel="noopener noreferrer"
-               class="block text-center mt-4 bg-emerald-800 hover:bg-emerald-900 text-white rounded-xl py-3 font-bold text-sm">
-               Hubungi Pedagang via WhatsApp
+          ? `<a href="${linkWA}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block text-center mt-5 bg-teal-900 hover:bg-teal-800 text-white rounded-xl py-3 font-bold text-sm transition">
+                Hubungi Pedagang ↗
              </a>`
-          : `<p class="text-center mt-4 text-xs text-slate-400">Kontak pedagang belum tersedia</p>`
+          : `<div class="text-center mt-5 bg-slate-100 text-slate-400 rounded-xl py-3 text-sm">
+               Kontak belum tersedia
+             </div>`
         }
 
       </div>
@@ -283,39 +470,50 @@ function buatKartu(p) {
   `;
 }
 
-/* =========================================
-   PENCARIAN DAN FILTER
-   ========================================= */
+/* ==========================================
+   FILTER DAN PENGURUTAN
+========================================== */
 
-function tampilkan() {
+function tampilkanProduk() {
+
   const kata = el("cari").value.toLowerCase().trim();
   const kategori = el("kategori").value;
+  const pedagang = el("pedagang").value;
   const kondisi = el("kondisi").value;
-  const urut = el("urut").value;
+  const urutHarga = el("urutHarga").value;
+  const popularitas = el("popularitas").value;
 
   let data = semuaProduk.filter(p => {
+
     const cocokKata =
       String(p.fish_name || "").toLowerCase().includes(kata) ||
       String(p.seller_name || "").toLowerCase().includes(kata);
 
     return cocokKata &&
       (!kategori || p.category === kategori) &&
+      (!pedagang || p.seller_name === pedagang) &&
       (!kondisi || p.condition === kondisi);
   });
 
-  if (urut === "murah") {
-    data.sort((a, b) => Number(a.price_per_kg) - Number(b.price_per_kg));
+  if (urutHarga === "murah") {
+    data.sort((a, b) =>
+      Number(a.price_per_kg) - Number(b.price_per_kg)
+    );
   }
 
-  if (urut === "mahal") {
-    data.sort((a, b) => Number(b.price_per_kg) - Number(a.price_per_kg));
+  if (urutHarga === "mahal") {
+    data.sort((a, b) =>
+      Number(b.price_per_kg) - Number(a.price_per_kg)
+    );
   }
 
-  if (urut === "terjual") {
-    data.sort((a, b) => Number(b.total_sold) - Number(a.total_sold));
+  if (popularitas === "terjual") {
+    data.sort((a, b) =>
+      Number(b.total_sold) - Number(a.total_sold)
+    );
   }
 
-  if (urut === "terbaru") {
+  if (popularitas === "terbaru") {
     data.sort((a, b) =>
       new Date(b.updated_at) - new Date(a.updated_at)
     );
@@ -324,21 +522,35 @@ function tampilkan() {
   el("jumlahProduk").textContent =
     `${data.length} produk ditemukan`;
 
-  el("status").textContent = data.length
-    ? ""
-    : "Produk belum ditemukan. Coba ubah pencarian atau filter.";
+  if (data.length === 0) {
+    el("status").innerHTML = `
+      <div class="text-5xl mb-4">🔎</div>
+      <p class="font-bold text-slate-700">
+        Produk belum ditemukan
+      </p>
+      <p class="text-sm mt-2">
+        Coba ubah kata pencarian atau filter.
+      </p>
+    `;
 
+    el("produk").innerHTML = "";
+    return;
+  }
+
+  el("status").textContent = "";
   el("produk").innerHTML = data.map(buatKartu).join("");
 }
 
-/* =========================================
-   MEMUAT PRODUK DARI SUPABASE
-   ========================================= */
+/* ==========================================
+   MEMUAT DATA SUPABASE
+========================================== */
 
 async function muatProduk() {
-  el("status").textContent = "Menghubungkan ke database...";
+
+  el("status").textContent = "Menghubungkan ke katalog...";
 
   try {
+
     const { data, error } = await db
       .from("listings_public")
       .select("*");
@@ -347,6 +559,7 @@ async function muatProduk() {
 
     semuaProduk = data || [];
 
+    // Filter kategori
     const kategori = [
       ...new Set(
         semuaProduk
@@ -356,41 +569,87 @@ async function muatProduk() {
     ].sort();
 
     el("kategori").innerHTML =
-      '<option value="">Semua jenis ikan</option>' +
+      '<option value="">Semua kategori</option>' +
       kategori.map(k =>
         `<option value="${aman(k)}">${aman(k)}</option>`
       ).join("");
 
-    tampilkan();
+    // Filter pedagang
+    const pedagang = [
+      ...new Set(
+        semuaProduk
+          .map(p => p.seller_name)
+          .filter(Boolean)
+      )
+    ].sort();
+
+    el("pedagang").innerHTML =
+      '<option value="">Semua pedagang</option>' +
+      pedagang.map(n =>
+        `<option value="${aman(n)}">${aman(n)}</option>`
+      ).join("");
+
+    tampilkanProduk();
 
   } catch (error) {
+
     console.error("Supabase error:", error);
 
-    el("jumlahProduk").textContent = "Koneksi belum berhasil";
+    el("jumlahProduk").textContent =
+      "Koneksi katalog belum berhasil";
 
-    el("status").textContent =
-      "Katalog belum dapat dimuat. Periksa koneksi Supabase dan pengaturan akses database.";
+    el("status").innerHTML = `
+      <div class="text-4xl mb-4">⚠️</div>
+      <p class="font-bold text-slate-700">
+        Katalog belum dapat dimuat
+      </p>
+      <p class="text-sm text-slate-500 mt-2">
+        Silakan coba beberapa saat lagi.
+      </p>
+    `;
+
   }
 }
 
-/* =========================================
+/* ==========================================
    EVENT FILTER
-   ========================================= */
+========================================== */
 
-["cari", "kategori", "kondisi", "urut"].forEach(id => {
-  el(id).addEventListener("input", tampilkan);
-  el(id).addEventListener("change", tampilkan);
+[
+  "cari",
+  "kategori",
+  "pedagang",
+  "kondisi",
+  "urutHarga",
+  "popularitas"
+].forEach(id => {
+
+  el(id).addEventListener("input", tampilkanProduk);
+  el(id).addEventListener("change", tampilkanProduk);
+
 });
+
+/* ==========================================
+   RESET FILTER
+========================================== */
 
 el("reset").addEventListener("click", () => {
+
   el("cari").value = "";
   el("kategori").value = "";
+  el("pedagang").value = "";
   el("kondisi").value = "";
-  el("urut").value = "terbaru";
-  tampilkan();
+  el("urutHarga").value = "";
+  el("popularitas").value = "";
+
+  tampilkanProduk();
+
 });
 
-/* MULAI */
+/* ==========================================
+   MULAI
+========================================== */
+
 muatProduk();
 
 </script>
