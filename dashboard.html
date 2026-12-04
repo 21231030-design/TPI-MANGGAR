@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | TPI Manggar Baru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f4f7f5; }
+    .panel { background:white; border:1px solid #e5e7eb; border-radius:18px; }
+    .field { width:100%; border:1px solid #d1d5db; border-radius:10px; padding:11px 13px; }
+    .field:focus { outline:2px solid #059669; border-color:transparent; }
+    .btn { padding:11px 16px; border-radius:10px; font-weight:700; }
+    .btn-green { background:#065f46; color:white; }
+    .btn-green:hover { background:#064e3b; }
+    .btn-red { background:#fee2e2; color:#991b1b; }
+    .nav-active { background:#d1fae5; color:#065f46; }
+  </style>
+</head>
+
+<body class="min-h-screen">
+
+<header class="bg-emerald-950 text-white">
+  <div class="max-w-7xl mx-auto px-5 py-5 flex justify-between items-center gap-4">
+    <div>
+      <h1 class="font-extrabold text-xl">TPI MANGGAR BARU</h1>
+      <p class="text-xs text-emerald-200">Panel Pengelolaan</p>
+    </div>
+    <button id="logout" class="bg-white text-emerald-950 px-4 py-2 rounded-lg text-sm font-bold">
+      Keluar
+    </button>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-5 py-8">
+
+  <section class="mb-7">
+    <p class="text-emerald-700 font-bold text-sm">DASHBOARD</p>
+    <h2 class="text-3xl font-extrabold text-slate-900" id="judul">
+      Memuat akun...
+    </h2>
+    <p class="text-slate-500 mt-1" id="identitas"></p>
+  </section>
+
+  <div id="pesan" class="mb-5 text-sm"></div>
+
+  <section id="belumDisetujui" class="hidden panel p-6 mb-6">
+    <h3 class="font-bold text-xl text-amber-800">Akun menunggu persetujuan</h3>
+    <p class="text-slate-600 mt-2">
+      Akun pedagang kamu sudah terdaftar, tetapi belum disetujui oleh admin TPI.
+      Kamu dapat masuk kembali setelah admin mengaktifkan akun.
+    </p>
+  </section>
+
+  <nav id="navigasi" class="hidden flex flex-wrap gap-2 mb-6">
+    <button data-tab="produkTab" class="nav-active btn">Produk Saya</button>
+    <button data-tab="tambahTab" class="btn bg-white">Tambah Produk</button>
+    <button data-tab="riwayatTab" class="btn bg-white">Riwayat Stok</button>
+    <button data-tab="pendaratanTab" class="btn bg-white">Data Pendaratan</button>
+  </nav>
+
+  <!-- PRODUK PEDAGANG -->
+  <section id="produkTab" class="tab-content hidden">
+    <div class="flex justify-between items-center mb-5">
+      <div>
+        <h3 class="text-xl font-bold">Produk Saya</h3>
+        <p class="text-sm text-slate-500">Daftar ikan yang kamu jual.</p>
+      </div>
+      <button onclick="muatProduk()" class="btn bg-white border">Muat ulang</button>
+    </div>
+
+    <div id="daftarProduk" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- TAMBAH PRODUK -->
+  <section id="tambahTab" class="tab-content hidden">
+    <div class="panel p-6 max-w-2xl">
+      <h3 class="text-xl font-bold mb-2">Tambah Produk Ikan</h3>
+      <p class="text-sm text-slate-500 mb-6">
+        Masukkan informasi produk yang tersedia untuk dijual.
+      </p>
+
+      <form id="formProduk" class="space-y-4">
+        <div>
+          <label class="block font-semibold text-sm mb-2">Nama Ikan</label>
+          <input id="namaIkan" class="field" required placeholder="Contoh: Ikan Tuna">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm mb-2">Kategori</label>
+          <input id="kategoriIkan" class="field" required placeholder="Contoh: Ikan Laut">
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm mb-2">Kondisi Produk</label>
+          <select id="kondisiIkan" class="field" required>
+            <option value="Segar">Segar</option>
+            <option value="Beku">Beku</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm mb-2">Harga per kilogram (Rp)</label>
+          <input id="hargaIkan" type="number" min="1" step="1" class="field" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm mb-2">Stok tersedia (kg)</label>
+          <input id="stokIkan" type="number" min="0.01" step="0.01" class="field" required>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-sm mb-2">Deskripsi</label>
+          <textarea id="deskripsiIkan" class="field" rows="3"
+            placeholder="Informasi tambahan produk"></textarea>
+        </div>
+
+        <button class="btn btn-green w-full" type="submit">Simpan Produk</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RIWAYAT STOK -->
+  <section id="riwayatTab" class="tab-content hidden">
+    <div class="panel p-6">
+      <div class="flex justify-between gap-3 items-center mb-5">
+        <div>
+          <h3 class="text-xl font-bold">Riwayat Perubahan Stok</h3>
+          <p class="text-sm text-slate-500">Catatan perubahan persediaan produk.</p>
+        </div>
+        <button onclick="muatRiwayat()" class="btn bg-slate-100">Muat ulang</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-100">
+            <tr>
+              <th class="p-3">Tanggal</th>
+              <th class="p-3">Produk</th>
+              <th class="p-3">Jenis perubahan</th>
+              <th class="p-3">Stok awal</th>
+              <th class="p-3">Stok akhir</th>
+              <th class="p-3">Perubahan</th>
+            </tr>
+          </thead>
+          <tbody id="tabelRiwayat"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PENDARATAN IKAN -->
+  <section id="pendaratanTab" class="tab-content hidden">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="panel p-6">
+        <h3 class="text-xl font-bold mb-5">Input Data Pendaratan</h3>
+
+        <form id="formPendaratan" class="space-y-4">
+          <div>
+            <label class="block font-semibold text-sm mb-2">Nama Kapal / Nelayan</label>
+            <input id="namaKapal" class="field" required>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-sm mb-2">Jenis Ikan</label>
+            <input id="jenisPendaratan" class="field" required>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-sm mb-2">Berat (kg)</label>
+            <input id="beratPendaratan" type="number" min="0.01" step="0.01" class="field" required>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-sm mb-2">Tanggal Pendaratan</label>
+            <input id="tanggalPendaratan" type="date" class="field" required>
+          </div>
+
+          <div>
+            <label class="block font-semibold text-sm mb-2">Catatan</label>
+            <textarea id="catatanPendaratan" class="field" rows="3"></textarea>
+          </div>
+
+          <button class="btn btn-green w-full" type="submit">
+            Simpan Data Pendaratan
+          </button>
+        </form>
+      </div>
+
+      <div class="panel p-6">
+        <h3 class="text-xl font-bold mb-4">Data Pendaratan Terbaru</h3>
+        <div id="daftarPendaratan" class="space-y-3">
+          Data belum dimuat.
+        </div>
+        <button onclick="muatPendaratan()" class="btn bg-slate-100 mt-4">
+          Muat ulang
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
+
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let pengguna = null;
+let profil = null;
+
+const $ = id => document.getElementById(id);
+
+function aman(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+function info(teks, error = false) {
+  $("pesan").innerHTML = `<div class="p-3 rounded-lg ${error ? "bg-red-100 text-red-800" : "bg-emerald-100 text-emerald-900"}">${aman(teks)}</div>`;
+}
+
+function formatTanggal(tanggal) {
+  return new Date(tanggal).toLocaleString("id-ID");
+}
+
+function rupiah(n) {
+  return new Intl.NumberFormat("id-ID", {
+    style:"currency", currency:"IDR", maximumFractionDigits:0
+  }).format(Number(n) || 0);
+}
+
+function bukaTab(id) {
+  document.querySelectorAll(".tab-content").forEach(t => t.classList.add("hidden"));
+  $(id).classList.remove("hidden");
+
+  document.querySelectorAll("#navigasi button").forEach(b => {
+    b.classList.toggle("nav-active", b.dataset.tab === id);
+  });
+}
+
+document.querySelectorAll("#navigasi button").forEach(b => {
+  b.addEventListener("click", () => bukaTab(b.dataset.tab));
+});
+
+async function mulai() {
+  const { data: auth } = await db.auth.getUser();
+  pengguna = auth.user;
+
+  if (!pengguna) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  const { data, error } = await db
+    .from("profiles")
+    .select("*")
+    .eq("id", pengguna.id)
+    .single();
+
+  if (error || !data) {
+    info("Profil belum tersedia. Periksa apakah pembuatan profil otomatis di Supabase sudah berhasil.", true);
+    return;
+  }
+
+  profil = data;
+
+  $("judul").textContent = "Halo, " + profil.full_name;
+  $("identitas").textContent = "Peran akun: " + profil.role;
+
+  if (profil.role === "trader" && !profil.is_approved) {
+    $("belumDisetujui").classList.remove("hidden");
+    return;
+  }
+
+  $("navigasi").classList.remove("hidden");
+
+  if (profil.role === "trader") {
+    $("navigasi").querySelector('[data-tab="pendaratanTab"]').classList.add("hidden");
+    bukaTab("produkTab");
+    await muatProduk();
+    await muatRiwayat();
+  } else if (profil.role === "tpi_staff") {
+    $("navigasi").querySelector('[data-tab="produkTab"]').classList.add("hidden");
+    $("navigasi").querySelector('[data-tab="tambahTab"]').classList.add("hidden");
+    $("navigasi").querySelector('[data-tab="riwayatTab"]').classList.add("hidden");
+    bukaTab("pendaratanTab");
+    await muatPendaratan();
+  } else if (profil.role === "admin") {
+    bukaTab("produkTab");
+    await muatProduk();
+    await muatRiwayat();
+    await muatPendaratan();
+  } else {
+    info("Peran akun tidak dikenali.", true);
+  }
+}
+
+// MENAMPILKAN PRODUK
+async function muatProduk() {
+  let query = db.from("listings").select("*").order("created_at", {ascending:false});
+
+  if (profil.role !== "admin") {
+    query = query.eq("seller_id", pengguna.id);
+  }
+
+  const {data, error} = await query;
+
+  if (error) {
+    info(error.message, true);
+    return;
+  }
+
+  if (!data.length) {
+    $("daftarProduk").innerHTML = '<p class="text-slate-500">Belum ada produk. Tambahkan produk pertamamu.</p>';
+    return;
+  }
+
+  $("daftarProduk").innerHTML = data.map(p => `
+    <article class="panel p-5">
+      <div class="flex justify-between gap-2">
+        <h4 class="font-bold text-lg">${aman(p.fish_name)}</h4>
+        <span class="text-xs bg-emerald-100 text-emerald-800 rounded-full px-2 py-1 h-fit">${aman(p.condition)}</span>
+      </div>
+      <p class="text-sm text-slate-500 mt-1">${aman(p.category)}</p>
+      <p class="text-emerald-800 font-bold text-xl mt-3">${rupiah(p.price_per_kg)}/kg</p>
+      <p class="text-sm mt-2">Stok: <b>${Number(p.stock_kg)} kg</b></p>
+      <p class="text-sm">Terjual: ${Number(p.total_sold)} kg</p>
+      <p class="text-xs mt-2">Status: ${aman(p.status)}</p>
+
+      <div class="mt-4 border-t pt-4 space-y-2">
+        <label class="text-xs font-semibold">Catat penjualan (kg)</label>
+        <div class="flex gap-2">
+          <input id="jual-${p.id}" type="number" min="0.01" step="0.01" placeholder="Jumlah kg" class="field">
+          <button onclick="catatPenjualan('${p.id}')" class="btn btn-green">Catat</button>
+        </div>
+
+        <label class="text-xs font-semibold block">Sesuaikan stok (kg)</label>
+        <div class="flex gap-2">
+          <input id="stok-${p.id}" type="number" min="0" step="0.01" value="${Number(p.stock_kg)}" class="field">
+          <button onclick="ubahStok('${p.id}')" class="btn bg-amber-100 text-amber-900">Ubah</button>
+        </div>
+
+        <button onclick="hapusProduk('${p.id}')" class="btn btn-red w-full">Hapus Produk</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+// TAMBAH PRODUK
+$("formProduk").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (profil.role !== "trader" && profil.role !== "admin") {
+    info("Akun ini tidak memiliki izin menambah produk.", true);
+    return;
+  }
+
+  const payload = {
+    seller_id: pengguna.id,
+    fish_name: $("namaIkan").value.trim(),
+    category: $("kategoriIkan").value.trim(),
+    condition: $("kondisiIkan").value,
+    price_per_kg: Number($("hargaIkan").value),
+    stock_kg: Number($("stokIkan").value),
+    description: $("deskripsiIkan").value.trim()
+  };
+
+  if (!payload.fish_name || !payload.category || payload.price_per_kg <= 0 || payload.stock_kg <= 0) {
+    info("Periksa kembali nama ikan, kategori, harga, dan stok.", true);
+    return;
+  }
+
+  const {error} = await db.from("listings").insert(payload);
+
+  if (error) {
+    info("Produk gagal disimpan: " + error.message, true);
+    return;
+  }
+
+  $("formProduk").reset();
+  info("Produk berhasil ditambahkan.");
+  await muatProduk();
+  await muatRiwayat();
+});
+
+// CATAT PENJUALAN
+async function catatPenjualan(id) {
+  const jumlah = Number($("jual-" + id).value);
+
+  if (!jumlah || jumlah <= 0) {
+    info("Masukkan jumlah penjualan yang benar.", true);
+    return;
+  }
+
+  const {error} = await db.rpc("record_listing_sale", {
+    p_listing_id: id,
+    p_quantity_kg: jumlah,
+    p_buyer_note: ""
+  });
+
+  if (error) {
+    info("Penjualan gagal dicatat: " + error.message, true);
+    return;
+  }
+
+  info("Penjualan berhasil dicatat dan stok telah diperbarui.");
+  await muatProduk();
+  await muatRiwayat();
+}
+
+// UBAH STOK
+async function ubahStok(id) {
+  const stok = Number($("stok-" + id).value);
+
+  if (!Number.isFinite(stok) || stok < 0) {
+    info("Jumlah stok tidak valid.", true);
+    return;
+  }
+
+  const {error} = await db
+    .from("listings")
+    .update({stock_kg:stok})
+    .eq("id",id)
+    .eq("seller_id",pengguna.id);
+
+  if (error) {
+    info("Perubahan stok gagal: " + error.message, true);
+    return;
+  }
+
+  info("Stok berhasil disesuaikan dan riwayat perubahan tersimpan.");
+  await muatProduk();
+  await muatRiwayat();
+}
+
+// HAPUS PRODUK
+async function hapusProduk(id) {
+  if (!confirm("Yakin ingin menghapus produk ini?")) return;
+
+  const {error} = await db.from("listings")
+    .delete()
+    .eq("id",id)
+    .eq("seller_id",pengguna.id);
+
+  if (error) {
+    info("Produk gagal dihapus: " + error.message, true);
+    return;
+  }
+
+  info("Produk berhasil dihapus.");
+  await muatProduk();
+}
+
+// RIWAYAT STOK
+async function muatRiwayat() {
+  let query = db.from("stock_movements")
+    .select("*")
+    .order("created_at", {ascending:false})
+    .limit(100);
+
+  if (profil.role !== "admin") {
+    query = query.eq("seller_id",pengguna.id);
+  }
+
+  const {data,error} = await query;
+
+  if (error) {
+    $("tabelRiwayat").innerHTML =
+      `<tr><td colspan="6" class="p-3">${aman(error.message)}</td></tr>`;
+    return;
+  }
+
+  $("tabelRiwayat").innerHTML = data.length ? data.map(r => `
+    <tr class="border-b">
+      <td class="p-3 whitespace-nowrap">${formatTanggal(r.created_at)}</td>
+      <td class="p-3">${aman(r.product_name)}</td>
+      <td class="p-3">${aman(r.movement_type)}</td>
+      <td class="p-3">${Number(r.stock_before)} kg</td>
+      <td class="p-3">${Number(r.stock_after)} kg</td>
+      <td class="p-3">${Number(r.quantity_change) > 0 ? "+" : ""}${Number(r.quantity_change)} kg</td>
+    </tr>
+  `).join("") : '<tr><td colspan="6" class="p-3 text-slate-500">Belum ada riwayat.</td></tr>';
+}
+
+// INPUT PENDARATAN
+$("formPendaratan").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!["tpi_staff","admin"].includes(profil.role)) {
+    info("Akun tidak memiliki izin mencatat pendaratan.", true);
+    return;
+  }
+
+  const payload = {
+    boat_or_fisher: $("namaKapal").value.trim(),
+    fish_name: $("jenisPendaratan").value.trim(),
+    weight_kg: Number($("beratPendaratan").value),
+    landing_date: $("tanggalPendaratan").value,
+    notes: $("catatanPendaratan").value.trim(),
+    recorded_by: pengguna.id
+  };
+
+  if (!payload.boat_or_fisher || !payload.fish_name ||
+      payload.weight_kg <= 0 || !payload.landing_date) {
+    info("Lengkapi seluruh data pendaratan.", true);
+    return;
+  }
+
+  const {error} = await db.from("landings").insert(payload);
+
+  if (error) {
+    info("Data pendaratan gagal disimpan: " + error.message, true);
+    return;
+  }
+
+  $("formPendaratan").reset();
+  info("Data pendaratan berhasil disimpan.");
+  await muatPendaratan();
+});
+
+// DAFTAR PENDARATAN
+async function muatPendaratan() {
+  let query = db.from("landings")
+    .select("*")
+    .order("landing_date", {ascending:false})
+    .limit(30);
+
+  const {data,error} = await query;
+
+  if (error) {
+    $("daftarPendaratan").textContent = "Data belum dapat dimuat: " + error.message;
+    return;
+  }
+
+  $("daftarPendaratan").innerHTML = data.length ? data.map(d => `
+    <div class="border-b pb-3">
+      <p class="font-bold">${aman(d.fish_name)}</p>
+      <p class="text-sm text-slate-600">${aman(d.boat_or_fisher)}</p>
+      <p class="text-sm text-slate-600">${Number(d.weight_kg)} kg • ${aman(d.landing_date)}</p>
+    </div>
+  `).join("") : "Belum ada data pendaratan.";
+}
+
+// LOGOUT
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  window.location.href = "login.html";
+});
+
+mulai();
+</script>
+
+</body>
+</html>
