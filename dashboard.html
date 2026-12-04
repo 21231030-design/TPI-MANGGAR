@@ -21,8 +21,8 @@ input:focus,textarea:focus,select:focus{border-color:#0f766e}
 </style>
 </head>
 <body>
-<div class="min-h-screen md:flex">
 
+<div class="min-h-screen md:flex">
 <aside class="sidebar text-white md:w-64 p-5">
   <div class="mb-8">
     <div class="text-2xl font-bold">TPI MANGGAR</div>
@@ -65,7 +65,6 @@ input:focus,textarea:focus,select:focus{border-color:#0f766e}
   </div>
 </section>
 
-<!-- INPUT HASIL TANGKAPAN -->
 <section id="landingSection" class="hidden">
   <div class="panel max-w-3xl">
     <h2 class="text-xl font-bold mb-5">Input Hasil Tangkapan</h2>
@@ -95,7 +94,6 @@ input:focus,textarea:focus,select:focus{border-color:#0f766e}
   </div>
 </section>
 
-<!-- DATA HASIL TANGKAPAN -->
 <section id="landingsSection" class="hidden">
   <div class="panel">
     <div class="flex flex-wrap justify-between gap-3 mb-5">
@@ -118,7 +116,6 @@ input:focus,textarea:focus,select:focus{border-color:#0f766e}
   </div>
 </section>
 
-<!-- PERSETUJUAN PEDAGANG -->
 <section id="usersSection" class="hidden">
   <div class="panel">
     <div class="flex flex-wrap justify-between gap-3 mb-5">
@@ -130,7 +127,7 @@ input:focus,textarea:focus,select:focus{border-color:#0f766e}
         <thead class="bg-slate-100">
           <tr>
             <th class="p-3">Nama</th>
-            <th class="p-3">Email</th>
+            <th class="p-3">WhatsApp</th>
             <th class="p-3">Status</th>
             <th class="p-3">Tindakan</th>
           </tr>
@@ -141,15 +138,13 @@ input:focus,textarea:focus,select:focus{border-color:#0f766e}
   </div>
 </section>
 
-<!-- DASHBOARD PEDAGANG -->
 <section id="traderSection" class="hidden">
   <div class="panel">
     <h2 class="text-xl font-bold mb-3">Dashboard Pedagang</h2>
-    <p class="text-slate-600">Selamat datang! Silakan gunakan menu Ambil Alokasi Ikan untuk mengambil bagian dari hasil tangkapan yang tersedia.</p>
+    <p class="text-slate-600">Silakan gunakan menu Ambil Alokasi Ikan untuk mengambil bagian dari hasil tangkapan yang tersedia.</p>
   </div>
 </section>
 
-<!-- ALOKASI IKAN -->
 <section id="allocationsSection" class="hidden">
   <div class="panel mb-5">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
@@ -173,22 +168,32 @@ input:focus,textarea:focus,select:focus{border-color:#0f766e}
             <th class="p-3">Tindakan</th>
           </tr>
         </thead>
-        <tbody id="allocationRows">
-          <tr><td colspan="8" class="p-4 text-slate-500">Memuat data...</td></tr>
-        </tbody>
+        <tbody id="allocationRows"></tbody>
       </table>
     </div>
-    <p class="text-xs text-slate-500 mt-4">Catatan: sisa tersedia dihitung dari total alokasi seluruh pedagang, bukan hanya akun Anda.</p>
+    <p class="text-xs text-slate-500 mt-4">Sisa tersedia dihitung dari total alokasi seluruh pedagang.</p>
   </div>
 </section>
-
 </main>
 </div>
 
 <script>
+// KONFIGURASI SUPABASE — DISAMAKAN DENGAN LOGIN.HTML
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXAiLCJyZWYiOiJtYXNwcWNkbXduYXF1cHRuZGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
+);
 
 let currentUser = null;
 let currentProfile = null;
@@ -231,48 +236,68 @@ function roleLabel(role) {
   }[role] || role;
 }
 
+// PEMERIKSAAN LOGIN DAN PROFIL
 async function initialize() {
-  const { data: { user }, error } = await db.auth.getUser();
+  try {
+    const { data, error } = await db.auth.getSession();
 
-  if (error || !user) {
-    window.location.href = "login.html";
-    return;
+    if (error) {
+      showNotice("Gagal memeriksa sesi: " + error.message, "error");
+      return;
+    }
+
+    const session = data.session;
+
+    if (!session) {
+      window.location.replace("login.html");
+      return;
+    }
+
+    currentUser = session.user;
+
+    const { data: profile, error: profileError } = await db
+      .from("profiles")
+      .select("id,full_name,role,is_approved")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (profileError) {
+      showNotice("Gagal membaca profil: " + profileError.message, "error");
+      return;
+    }
+
+    if (!profile) {
+      showNotice("Profil akun tidak ditemukan di tabel profiles.", "error");
+      return;
+    }
+
+    currentProfile = profile;
+
+    if (!["admin","tpi_staff","trader"].includes(profile.role)) {
+      showNotice("Role akun tidak dikenali: " + profile.role, "error");
+      return;
+    }
+
+    if (profile.role === "trader" && profile.is_approved !== true) {
+      showNotice("Akun pedagang belum disetujui Admin.", "error");
+      await db.auth.signOut();
+      setTimeout(() => window.location.replace("login.html"), 2500);
+      return;
+    }
+
+    document.getElementById("userName").textContent = profile.full_name;
+    document.getElementById("userRole").textContent = roleLabel(profile.role);
+    document.getElementById("roleCard").textContent = roleLabel(profile.role);
+    document.getElementById("today").textContent =
+      new Date().toLocaleDateString("id-ID", {
+        day:"numeric",month:"long",year:"numeric"
+      });
+
+    setupNavigation(profile.role);
+
+  } catch (err) {
+    showNotice("Terjadi kesalahan: " + err.message, "error");
   }
-
-  currentUser = user;
-
-  const { data: profile, error: profileError } = await db
-    .from("profiles")
-    .select("id, full_name, role, is_approved")
-    .eq("id", user.id)
-    .single();
-
-  if (profileError || !profile) {
-    showNotice("Profil akun tidak ditemukan. Hubungi administrator TPI.", "error");
-    return;
-  }
-
-  currentProfile = profile;
-
-  if (!["admin","tpi_staff","trader"].includes(profile.role)) {
-    await db.auth.signOut();
-    window.location.href = "login.html";
-    return;
-  }
-
-  if (profile.role === "trader" && !profile.is_approved) {
-    await db.auth.signOut();
-    window.location.href = "login.html";
-    return;
-  }
-
-  document.getElementById("userName").textContent = profile.full_name;
-  document.getElementById("userRole").textContent = roleLabel(profile.role);
-  document.getElementById("roleCard").textContent = roleLabel(profile.role);
-  document.getElementById("today").textContent =
-    new Date().toLocaleDateString("id-ID", {day:"numeric",month:"long",year:"numeric"});
-
-  setupNavigation(profile.role);
 }
 
 function setupNavigation(role) {
@@ -298,11 +323,11 @@ function setupNavigation(role) {
   }
 }
 
-// PETUGAS TPI MENYIMPAN HASIL TANGKAPAN
+// INPUT HASIL TANGKAPAN — KHUSUS PETUGAS TPI
 document.getElementById("landingForm").addEventListener("submit", async event => {
   event.preventDefault();
 
-  if (!currentUser || currentProfile.role !== "tpi_staff") {
+  if (!currentUser || !currentProfile || currentProfile.role !== "tpi_staff") {
     showNotice("Hanya Petugas TPI yang dapat mencatat hasil tangkapan.", "error");
     return;
   }
@@ -325,10 +350,11 @@ document.getElementById("landingForm").addEventListener("submit", async event =>
 
   showNotice("Hasil tangkapan berhasil disimpan!");
   document.getElementById("landingForm").reset();
-  document.getElementById("landingDate").value = new Date().toLocaleDateString("en-CA");
+  document.getElementById("landingDate").value =
+    new Date().toLocaleDateString("en-CA");
 });
 
-// MENAMPILKAN DATA HASIL TANGKAPAN
+// MEMUAT DATA HASIL TANGKAPAN
 async function loadLandings() {
   const tbody = document.getElementById("landingRows");
   tbody.innerHTML = '<tr><td colspan="4" class="p-4">Memuat data...</td></tr>';
@@ -340,19 +366,21 @@ async function loadLandings() {
 
   if (error) {
     tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-red-600">Gagal memuat data.</td></tr>';
-    showNotice(error.message,"error");
+    showNotice(error.message, "error");
     return;
   }
 
   if (!data || !data.length) {
-    tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-slate-500">Belum ada data hasil tangkapan.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" class="p-4">Belum ada data hasil tangkapan.</td></tr>';
     return;
   }
 
   tbody.innerHTML = "";
+
   data.forEach(item => {
     const tr = document.createElement("tr");
     tr.className = "border-b";
+
     [
       new Date(item.landing_date + "T00:00:00").toLocaleDateString("id-ID"),
       item.boat_or_fisher,
@@ -364,33 +392,35 @@ async function loadLandings() {
       td.textContent = value;
       tr.appendChild(td);
     });
+
     tbody.appendChild(tr);
   });
 }
 
-// ADMIN MENYETUJUI PEDAGANG
+// ADMIN MELIHAT DAN MENYETUJUI PEDAGANG
 async function loadUsers() {
   const tbody = document.getElementById("userRows");
   tbody.innerHTML = '<tr><td colspan="4" class="p-4">Memuat akun...</td></tr>';
 
-  const {data,error} = await db
+  const { data, error } = await db
     .from("profiles")
     .select("id,full_name,whatsapp,role,is_approved")
     .eq("role","trader")
     .order("created_at",{ascending:false});
 
-  if(error) {
+  if (error) {
     tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-red-600">Gagal memuat akun.</td></tr>';
     showNotice(error.message,"error");
     return;
   }
 
-  if(!data || !data.length) {
+  if (!data || !data.length) {
     tbody.innerHTML = '<tr><td colspan="4" class="p-4">Belum ada pendaftaran pedagang.</td></tr>';
     return;
   }
 
   tbody.innerHTML = "";
+
   data.forEach(profile => {
     const tr = document.createElement("tr");
     tr.className = "border-b";
@@ -399,9 +429,9 @@ async function loadUsers() {
     name.className = "p-3";
     name.textContent = profile.full_name;
 
-    const email = document.createElement("td");
-    email.className = "p-3 text-slate-500";
-    email.textContent = "Email disembunyikan";
+    const whatsapp = document.createElement("td");
+    whatsapp.className = "p-3";
+    whatsapp.textContent = profile.whatsapp || "-";
 
     const status = document.createElement("td");
     status.className = "p-3";
@@ -410,7 +440,7 @@ async function loadUsers() {
     const action = document.createElement("td");
     action.className = "p-3";
 
-    if(!profile.is_approved) {
+    if (!profile.is_approved) {
       const btn = document.createElement("button");
       btn.className = "primary text-sm";
       btn.textContent = "Setujui";
@@ -420,19 +450,21 @@ async function loadUsers() {
       action.textContent = "Selesai";
     }
 
-    [name,email,status,action].forEach(td => tr.appendChild(td));
+    [name,whatsapp,status,action].forEach(td => tr.appendChild(td));
     tbody.appendChild(tr);
   });
 }
 
 async function approveTrader(id) {
-  if(currentProfile.role !== "admin") return;
-  if(!confirm("Setujui akun pedagang ini?")) return;
+  if (!currentProfile || currentProfile.role !== "admin") return;
+  if (!confirm("Setujui akun pedagang ini?")) return;
 
-  const {error} = await db.from("profiles")
-    .update({is_approved:true}).eq("id",id);
+  const { error } = await db
+    .from("profiles")
+    .update({is_approved:true})
+    .eq("id",id);
 
-  if(error) {
+  if (error) {
     showNotice("Gagal menyetujui akun: " + error.message,"error");
     return;
   }
@@ -441,21 +473,21 @@ async function approveTrader(id) {
   loadUsers();
 }
 
-// PEDAGANG MELIHAT TOTAL ALOKASI DAN SISA IKAN
+// MELIHAT HASIL TANGKAPAN DAN SISA ALOKASI
 async function loadAvailableLandings() {
   const tbody = document.getElementById("allocationRows");
   tbody.innerHTML = '<tr><td colspan="8" class="p-4">Memuat data hasil tangkapan...</td></tr>';
 
-  const {data,error} = await db.rpc("get_available_landings");
+  const { data, error } = await db.rpc("get_available_landings");
 
-  if(error) {
+  if (error) {
     tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat data.</td></tr>';
     showNotice("Gagal mengambil data alokasi: " + error.message,"error");
     return;
   }
 
-  if(!data || data.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-slate-500">Belum ada hasil tangkapan yang tersedia untuk dialokasikan.</td></tr>';
+  if (!data || data.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="p-4">Belum ada hasil tangkapan yang tersedia.</td></tr>';
     return;
   }
 
@@ -478,63 +510,65 @@ async function loadAvailableLandings() {
       const td = document.createElement("td");
       td.className = "p-3";
       td.textContent = value;
-      if(index === 5) td.classList.add("font-bold","text-emerald-700");
+      if (index === 5) td.classList.add("font-bold","text-emerald-700");
       tr.appendChild(td);
     });
 
     const inputCell = document.createElement("td");
     inputCell.className = "p-3";
+
     const input = document.createElement("input");
     input.type = "number";
     input.min = "0.01";
     input.max = item.remaining_kg;
     input.step = "0.01";
     input.placeholder = "Jumlah kg";
-    input.className = "w-28";
     inputCell.appendChild(input);
     tr.appendChild(inputCell);
 
     const actionCell = document.createElement("td");
     actionCell.className = "p-3";
+
     const button = document.createElement("button");
     button.className = "primary text-sm whitespace-nowrap";
     button.textContent = "Ambil Ikan";
     button.onclick = () => allocateLanding(item,input,button);
+
     actionCell.appendChild(button);
     tr.appendChild(actionCell);
-
     tbody.appendChild(tr);
   });
 }
 
-// SIMPAN ALOKASI KE DATABASE
+// MENYIMPAN ALOKASI PEDAGANG
 async function allocateLanding(item,input,button) {
   const amount = Number(input.value);
 
-  if(!Number.isFinite(amount) || amount <= 0) {
+  if (!Number.isFinite(amount) || amount <= 0) {
     showNotice("Masukkan jumlah kilogram lebih dari 0.","error");
     input.focus();
     return;
   }
 
-  if(amount > Number(item.remaining_kg)) {
+  if (amount > Number(item.remaining_kg)) {
     showNotice("Jumlah yang diminta melebihi sisa ikan yang tersedia.","error");
     input.focus();
     return;
   }
 
-  const confirmed = confirm(
-    "Anda akan mengambil " + amount +
-    " kg " + item.fish_name +
-    ". Lanjutkan alokasi?"
-  );
+  if (!currentUser || currentProfile.role !== "trader") {
+    showNotice("Fitur ini hanya untuk akun pedagang.","error");
+    return;
+  }
 
-  if(!confirmed) return;
+  if (!confirm("Anda akan mengambil " + amount + " kg " + item.fish_name + ". Lanjutkan?")) {
+    return;
+  }
 
   button.disabled = true;
   button.textContent = "Menyimpan...";
 
-  const {error} = await db.from("catch_allocations").insert({
+  const { error } = await db.from("catch_allocations").insert({
     landing_id: item.landing_id,
     seller_id: currentUser.id,
     allocated_kg: amount
@@ -543,25 +577,20 @@ async function allocateLanding(item,input,button) {
   button.disabled = false;
   button.textContent = "Ambil Ikan";
 
-  if(error) {
+  if (error) {
     showNotice("Alokasi gagal: " + error.message,"error");
     await loadAvailableLandings();
     return;
   }
 
-  showNotice(
-    "Berhasil mengambil " + amount +
-    " kg " + item.fish_name +
-    ". Sisa ikan sudah diperbarui."
-  );
-
+  showNotice("Berhasil mengambil " + amount + " kg " + item.fish_name + ". Sisa ikan sudah diperbarui.");
   await loadAvailableLandings();
 }
 
 // KELUAR
-document.getElementById("logoutBtn").addEventListener("click",async()=>{
+document.getElementById("logoutBtn").addEventListener("click", async () => {
   await db.auth.signOut();
-  window.location.href = "login.html";
+  window.location.replace("login.html");
 });
 
 document.getElementById("landingDate").value =
