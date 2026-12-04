@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | TPI Manggar Baru</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="bg-slate-100 min-h-screen flex items-center justify-center p-5">
+
+<div class="bg-white w-full max-w-md rounded-3xl shadow-xl p-8">
+
+  <a href="index.html" class="text-emerald-800 text-sm font-semibold">
+    ← Kembali ke katalog
+  </a>
+
+  <div class="text-center mt-6 mb-8">
+    <div class="text-5xl mb-3">🐟</div>
+    <h1 class="text-2xl font-extrabold text-emerald-950">
+      TPI MANGGAR BARU
+    </h1>
+    <p class="text-slate-500 text-sm mt-2">
+      Portal Pengelolaan Produk Perikanan
+    </p>
+  </div>
+
+  <div class="flex bg-slate-100 rounded-xl p-1 mb-6">
+    <button id="tabLogin"
+      class="w-1/2 py-3 rounded-lg font-bold text-sm bg-white text-emerald-900 shadow">
+      Masuk
+    </button>
+
+    <button id="tabDaftar"
+      class="w-1/2 py-3 rounded-lg font-bold text-sm text-slate-500">
+      Daftar Pedagang
+    </button>
+  </div>
+
+  <div id="formLogin">
+    <h2 class="font-bold text-xl mb-5">Masuk ke Akun</h2>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label class="block text-sm font-semibold mb-2">Email</label>
+        <input id="loginEmail" type="email" required
+          placeholder="Masukkan email"
+          class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-2">Password</label>
+        <input id="loginPassword" type="password" required
+          placeholder="Masukkan password"
+          class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
+      </div>
+
+      <button type="submit"
+        class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl">
+        Masuk
+      </button>
+    </form>
+  </div>
+
+  <div id="formDaftar" class="hidden">
+    <h2 class="font-bold text-xl mb-2">Daftar Pedagang</h2>
+    <p class="text-sm text-slate-500 mb-5">
+      Lengkapi informasi untuk membuat akun pedagang.
+    </p>
+
+    <form id="registerForm" class="space-y-4">
+
+      <div>
+        <label class="block text-sm font-semibold mb-2">Nama Pedagang</label>
+        <input id="nama" type="text" required
+          placeholder="Nama lengkap atau nama usaha"
+          class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-2">Nomor WhatsApp</label>
+        <input id="whatsapp" type="tel" required
+          placeholder="Contoh: 081234567890"
+          class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-2">Email</label>
+        <input id="registerEmail" type="email" required
+          placeholder="Email aktif"
+          class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
+      </div>
+
+      <div>
+        <label class="block text-sm font-semibold mb-2">Password</label>
+        <input id="registerPassword" type="password" required minlength="8"
+          placeholder="Minimal 8 karakter"
+          class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
+      </div>
+
+      <button type="submit"
+        class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl">
+        Buat Akun Pedagang
+      </button>
+    </form>
+  </div>
+
+  <p id="pesan" class="text-sm text-center mt-5 text-slate-600"></p>
+
+  <p class="text-xs text-slate-400 text-center mt-8">
+    © 2026 TPI Manggar Baru
+  </p>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+  "https://maspqcdmwnaquptndxfs.supabase.co";
+
+const SUPABASE_ANON_KEY =
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const tabLogin = document.getElementById("tabLogin");
+const tabDaftar = document.getElementById("tabDaftar");
+const formLogin = document.getElementById("formLogin");
+const formDaftar = document.getElementById("formDaftar");
+const pesan = document.getElementById("pesan");
+
+tabLogin.addEventListener("click", () => {
+  formLogin.classList.remove("hidden");
+  formDaftar.classList.add("hidden");
+
+  tabLogin.className =
+    "w-1/2 py-3 rounded-lg font-bold text-sm bg-white text-emerald-900 shadow";
+  tabDaftar.className =
+    "w-1/2 py-3 rounded-lg font-bold text-sm text-slate-500";
+
+  pesan.textContent = "";
+});
+
+tabDaftar.addEventListener("click", () => {
+  formDaftar.classList.remove("hidden");
+  formLogin.classList.add("hidden");
+
+  tabDaftar.className =
+    "w-1/2 py-3 rounded-lg font-bold text-sm bg-white text-emerald-900 shadow";
+  tabLogin.className =
+    "w-1/2 py-3 rounded-lg font-bold text-sm text-slate-500";
+
+  pesan.textContent = "";
+});
+
+// LOGIN
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  pesan.textContent = "Sedang memeriksa akun...";
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    pesan.textContent = "Gagal masuk: " + error.message;
+    return;
+  }
+
+  window.location.href = "dashboard.html";
+});
+
+// DAFTAR PEDAGANG
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  pesan.textContent = "Sedang membuat akun...";
+
+  const nama = document.getElementById("nama").value.trim();
+  const whatsapp = document.getElementById("whatsapp").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        full_name: nama,
+        whatsapp: whatsapp
+      }
+    }
+  });
+
+  if (error) {
+    pesan.textContent = "Pendaftaran gagal: " + error.message;
+    return;
+  }
+
+  if (data.session) {
+    await db.auth.signOut();
+  }
+
+  pesan.textContent =
+    "Pendaftaran berhasil dikirim. Periksa email jika diminta melakukan verifikasi. Akun pedagang perlu disetujui admin sebelum dapat memasang produk.";
+});
+</script>
+
+</body>
+</html>
