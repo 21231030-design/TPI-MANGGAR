@@ -38,7 +38,12 @@ tbody tr{border-bottom:1px solid #e9eef3}
 [class*="bg-green"],[class*="bg-emerald"],[class*="bg-lime"],[class*="bg-teal"]{background-color:#eaf2f9!important}
 [class*="text-green"],[class*="text-emerald"],[class*="text-lime"],[class*="text-teal"]{color:#205d8c!important}
 [class*="border-green"],[class*="border-emerald"],[class*="border-lime"],[class*="border-teal"]{border-color:#b9d0e3!important}
-@media(max-width:767px){.sidebar{min-height:auto}main{padding:16px!important}.panel{padding:16px}.dashboard-heading{padding:20px}}
+@media(max-width:767px){
+  .sidebar{min-height:auto}
+  main{padding:16px!important}
+  .panel{padding:16px}
+  .dashboard-heading{padding:20px}
+}
 </style>
 </head>
 
@@ -225,6 +230,64 @@ tbody tr{border-bottom:1px solid #e9eef3}
   </div>
 </section>
 
+<!-- MONITORING STOK KHUSUS ADMIN -->
+<section id="adminStockSection" class="hidden">
+
+  <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-5">
+    <div class="panel">
+      <p class="text-sm text-slate-500">Jumlah Produk Pedagang</p>
+      <h2 id="adminTotalProducts" class="text-3xl font-bold text-blue-700 mt-2">0</h2>
+    </div>
+
+    <div class="panel">
+      <p class="text-sm text-slate-500">Total Stok Tersedia</p>
+      <h2 id="adminTotalStock" class="text-3xl font-bold text-blue-700 mt-2">0 kg</h2>
+    </div>
+
+    <div class="panel">
+      <p class="text-sm text-slate-500">Total Ikan Terjual</p>
+      <h2 id="adminTotalSold" class="text-3xl font-bold text-blue-700 mt-2">0 kg</h2>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+      <div>
+        <h2 class="text-xl font-bold">Monitoring Stok Seluruh Pedagang</h2>
+        <p class="text-sm text-slate-500 mt-1">Pantau stok dan penjualan produk dari seluruh akun pedagang.</p>
+      </div>
+      <button class="primary" onclick="loadAdminStock()">Muat Ulang</button>
+    </div>
+
+    <div class="mb-4">
+      <input id="adminStockSearch" type="text"
+        placeholder="Cari nama ikan atau nama pedagang..."
+        oninput="renderAdminStock()">
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead>
+          <tr>
+            <th>Nama Pedagang</th>
+            <th>Nama Ikan</th>
+            <th>Ukuran</th>
+            <th>Kondisi</th>
+            <th>Harga/kg</th>
+            <th>Stok Tersisa</th>
+            <th>Total Terjual</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="adminStockRows">
+          <tr><td colspan="8" class="p-4">Belum memuat data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
 </main>
 </div>
 
@@ -244,6 +307,7 @@ let currentUser=null;
 let currentProfile=null;
 let selectedAllocation=null;
 let activeSection="home";
+let adminStockData=[];
 
 function formatDateNoYear(value){
   if(!value)return "-";
@@ -269,7 +333,17 @@ function showNotice(message,type="success"){
 }
 
 function hideSections(){
-  ["homeSection","landingSection","landingsSection","usersSection","traderSection","allocationsSection","productsSection","productFormSection"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  [
+    "homeSection",
+    "landingSection",
+    "landingsSection",
+    "usersSection",
+    "traderSection",
+    "allocationsSection",
+    "productsSection",
+    "productFormSection",
+    "adminStockSection"
+  ].forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
 
 function showSection(name,title){
@@ -339,6 +413,7 @@ function setupNavigation(role){
   if(role==="admin"){
     addMenu("Persetujuan Pedagang","users","Persetujuan Akun",loadUsers);
     addMenu("Data Hasil Tangkapan","landings","Data Hasil Tangkapan",loadLandings);
+    addMenu("Monitoring Stok","adminStock","Monitoring Stok Pedagang",loadAdminStock);
   }
 
   if(role==="tpi_staff"){
@@ -884,6 +959,110 @@ async function recordSale(item,button){
   }
 }
 
+/* MONITORING STOK SELURUH PEDAGANG - ADMIN */
+async function loadAdminStock(){
+
+  if(!currentProfile || currentProfile.role!=="admin"){
+    showNotice("Fitur ini hanya dapat diakses Admin.","error");
+    return;
+  }
+
+  const tbody=document.getElementById("adminStockRows");
+  tbody.innerHTML='<tr><td colspan="8" class="p-4">Memuat data stok seluruh pedagang...</td></tr>';
+
+  const {data,error}=await db
+    .from("listings_public")
+    .select("fish_name,category,condition,price_per_kg,stock_kg,total_sold,seller_name,updated_at")
+    .order("updated_at",{ascending:false});
+
+  if(error){
+    tbody.innerHTML='<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat data stok.</td></tr>';
+    showNotice("Gagal mengambil data monitoring stok: "+error.message,"error");
+    return;
+  }
+
+  adminStockData=data||[];
+
+  const totalStock=adminStockData.reduce(
+    (sum,item)=>sum+Number(item.stock_kg||0),0
+  );
+
+  const totalSold=adminStockData.reduce(
+    (sum,item)=>sum+Number(item.total_sold||0),0
+  );
+
+  document.getElementById("adminTotalProducts").textContent=
+    adminStockData.length.toLocaleString("id-ID");
+
+  document.getElementById("adminTotalStock").textContent=
+    totalStock.toLocaleString("id-ID")+" kg";
+
+  document.getElementById("adminTotalSold").textContent=
+    totalSold.toLocaleString("id-ID")+" kg";
+
+  renderAdminStock();
+}
+
+function renderAdminStock(){
+
+  const tbody=document.getElementById("adminStockRows");
+  const searchInput=document.getElementById("adminStockSearch");
+
+  const keyword=(searchInput.value||"").toLowerCase().trim();
+
+  const filtered=adminStockData.filter(item=>
+    String(item.fish_name||"").toLowerCase().includes(keyword)||
+    String(item.seller_name||"").toLowerCase().includes(keyword)
+  );
+
+  if(!filtered.length){
+    tbody.innerHTML='<tr><td colspan="8" class="p-4">Tidak ada data produk yang ditemukan.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML="";
+
+  filtered.forEach(item=>{
+
+    const stock=Number(item.stock_kg||0);
+    const sold=Number(item.total_sold||0);
+
+    const tr=document.createElement("tr");
+    tr.className="border-b";
+
+    const values=[
+      item.seller_name||"-",
+      item.fish_name||"-",
+      item.category||"-",
+      item.condition||"-",
+      "Rp "+Number(item.price_per_kg||0).toLocaleString("id-ID"),
+      stock.toLocaleString("id-ID")+" kg",
+      sold.toLocaleString("id-ID")+" kg",
+      stock>0?"Tersedia":"Stok Habis"
+    ];
+
+    values.forEach((value,index)=>{
+      const td=document.createElement("td");
+      td.className="p-3";
+      td.textContent=value;
+
+      if(index===5){
+        td.classList.add("font-bold");
+        td.classList.add(stock>0?"text-blue-700":"text-red-600");
+      }
+
+      if(index===7){
+        td.classList.add("font-semibold");
+        td.classList.add(stock>0?"text-blue-700":"text-red-600");
+      }
+
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
 /* KELUAR */
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
   await db.auth.signOut();
@@ -900,6 +1079,7 @@ setInterval(()=>{
   if(activeSection==="landings")loadLandings();
   if(activeSection==="allocations")loadAvailableLandings();
   if(activeSection==="products")loadMyProducts();
+  if(activeSection==="adminStock")loadAdminStock();
 },10000);
 
 /* MULAI DASHBOARD */
