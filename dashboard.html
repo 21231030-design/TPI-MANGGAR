@@ -39,10 +39,10 @@ tbody tr{border-bottom:1px solid #e9eef3}
 [class*="text-green"],[class*="text-emerald"],[class*="text-lime"],[class*="text-teal"]{color:#205d8c!important}
 [class*="border-green"],[class*="border-emerald"],[class*="border-lime"],[class*="border-teal"]{border-color:#b9d0e3!important}
 @media(max-width:767px){
-  .sidebar{min-height:auto}
-  main{padding:16px!important}
-  .panel{padding:16px}
-  .dashboard-heading{padding:20px}
+.sidebar{min-height:auto}
+main{padding:16px!important}
+.panel{padding:16px}
+.dashboard-heading{padding:20px}
 }
 </style>
 </head>
@@ -238,12 +238,10 @@ tbody tr{border-bottom:1px solid #e9eef3}
       <p class="text-sm text-slate-500">Jumlah Produk Pedagang</p>
       <h2 id="adminTotalProducts" class="text-3xl font-bold text-blue-700 mt-2">0</h2>
     </div>
-
     <div class="panel">
       <p class="text-sm text-slate-500">Total Stok Tersedia</p>
       <h2 id="adminTotalStock" class="text-3xl font-bold text-blue-700 mt-2">0 kg</h2>
     </div>
-
     <div class="panel">
       <p class="text-sm text-slate-500">Total Ikan Terjual</p>
       <h2 id="adminTotalSold" class="text-3xl font-bold text-blue-700 mt-2">0 kg</h2>
@@ -260,9 +258,7 @@ tbody tr{border-bottom:1px solid #e9eef3}
     </div>
 
     <div class="mb-4">
-      <input id="adminStockSearch" type="text"
-        placeholder="Cari nama ikan atau nama pedagang..."
-        oninput="renderAdminStock()">
+      <input id="adminStockSearch" type="text" placeholder="Cari nama ikan atau nama pedagang..." oninput="renderAdminStock()">
     </div>
 
     <div class="overflow-x-auto">
@@ -285,7 +281,6 @@ tbody tr{border-bottom:1px solid #e9eef3}
       </table>
     </div>
   </div>
-
 </section>
 
 </main>
@@ -334,15 +329,9 @@ function showNotice(message,type="success"){
 
 function hideSections(){
   [
-    "homeSection",
-    "landingSection",
-    "landingsSection",
-    "usersSection",
-    "traderSection",
-    "allocationsSection",
-    "productsSection",
-    "productFormSection",
-    "adminStockSection"
+    "homeSection","landingSection","landingsSection","usersSection",
+    "traderSection","allocationsSection","productsSection",
+    "productFormSection","adminStockSection"
   ].forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
 
@@ -358,7 +347,10 @@ function addMenu(label,section,title,callback){
   const btn=document.createElement("button");
   btn.className="menu-btn";
   btn.textContent=label;
-  btn.onclick=()=>{showSection(section,title);if(callback)callback();};
+  btn.onclick=()=>{
+    showSection(section,title);
+    if(callback)callback();
+  };
   document.getElementById("navigation").appendChild(btn);
 }
 
@@ -370,7 +362,10 @@ async function initialize(){
   try{
     const {data,error}=await db.auth.getSession();
     if(error)throw error;
-    if(!data.session){window.location.replace("login.html");return;}
+    if(!data.session){
+      window.location.replace("login.html");
+      return;
+    }
 
     currentUser=data.session.user;
 
@@ -379,12 +374,16 @@ async function initialize(){
       .eq("id",currentUser.id).maybeSingle();
 
     if(profileError)throw profileError;
-    if(!profile){showNotice("Profil akun tidak ditemukan. Hubungi Admin TPI.","error");return;}
+    if(!profile){
+      showNotice("Profil akun tidak ditemukan. Hubungi Admin TPI.","error");
+      return;
+    }
 
     currentProfile=profile;
 
     if(!["admin","tpi_staff","trader"].includes(profile.role)){
-      showNotice("Role akun tidak dikenali.","error");return;
+      showNotice("Role akun tidak dikenali.","error");
+      return;
     }
 
     if(profile.role==="trader"&&profile.is_approved!==true){
@@ -400,6 +399,7 @@ async function initialize(){
     document.getElementById("today").textContent=formatDateNoYear(new Date());
 
     setupNavigation(profile.role);
+
   }catch(err){
     showNotice("Terjadi kesalahan: "+err.message,"error");
   }
@@ -434,7 +434,8 @@ document.getElementById("landingForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
   if(!currentUser||!currentProfile||currentProfile.role!=="tpi_staff"){
-    showNotice("Hanya Petugas TPI yang dapat mencatat hasil tangkapan.","error");return;
+    showNotice("Hanya Petugas TPI yang dapat mencatat hasil tangkapan.","error");
+    return;
   }
 
   const record={
@@ -447,7 +448,10 @@ document.getElementById("landingForm").addEventListener("submit",async event=>{
   };
 
   const {error}=await db.from("landings").insert(record);
-  if(error){showNotice("Gagal menyimpan data: "+error.message,"error");return;}
+  if(error){
+    showNotice("Gagal menyimpan data: "+error.message,"error");
+    return;
+  }
 
   showNotice("Hasil tangkapan berhasil disimpan!");
   document.getElementById("landingForm").reset();
@@ -512,11 +516,13 @@ async function loadUsers(){
 
   if(error){
     tbody.innerHTML='<tr><td colspan="4" class="p-4 text-red-600">Gagal memuat akun.</td></tr>';
-    showNotice(error.message,"error");return;
+    showNotice(error.message,"error");
+    return;
   }
 
   if(!data||!data.length){
-    tbody.innerHTML='<tr><td colspan="4" class="p-4">Belum ada pendaftaran pedagang.</td></tr>';return;
+    tbody.innerHTML='<tr><td colspan="4" class="p-4">Belum ada pendaftaran pedagang.</td></tr>';
+    return;
   }
 
   tbody.innerHTML="";
@@ -525,17 +531,27 @@ async function loadUsers(){
     tr.className="border-b";
 
     [profile.full_name||"-",profile.whatsapp||"-",profile.is_approved?"Disetujui":"Menunggu persetujuan"].forEach(value=>{
-      const td=document.createElement("td");td.className="p-3";td.textContent=value;tr.appendChild(td);
+      const td=document.createElement("td");
+      td.className="p-3";
+      td.textContent=value;
+      tr.appendChild(td);
     });
 
-    const action=document.createElement("td");action.className="p-3";
+    const action=document.createElement("td");
+    action.className="p-3";
+
     if(!profile.is_approved){
       const btn=document.createElement("button");
-      btn.className="primary text-sm";btn.textContent="Setujui";
-      btn.onclick=()=>approveTrader(profile.id);action.appendChild(btn);
-    }else action.textContent="Selesai";
+      btn.className="primary text-sm";
+      btn.textContent="Setujui";
+      btn.onclick=()=>approveTrader(profile.id);
+      action.appendChild(btn);
+    }else{
+      action.textContent="Selesai";
+    }
 
-    tr.appendChild(action);tbody.appendChild(tr);
+    tr.appendChild(action);
+    tbody.appendChild(tr);
   });
 }
 
@@ -544,7 +560,11 @@ async function approveTrader(id){
   if(!confirm("Setujui akun pedagang ini?"))return;
 
   const {error}=await db.from("profiles").update({is_approved:true}).eq("id",id);
-  if(error){showNotice("Gagal menyetujui akun: "+error.message,"error");return;}
+  if(error){
+    showNotice("Gagal menyetujui akun: "+error.message,"error");
+    return;
+  }
+
   showNotice("Akun pedagang berhasil disetujui.");
   await loadUsers();
 }
@@ -558,16 +578,19 @@ async function loadAvailableLandings(){
 
   if(error){
     tbody.innerHTML='<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat data.</td></tr>';
-    showNotice("Gagal mengambil data alokasi: "+error.message,"error");return;
+    showNotice("Gagal mengambil data alokasi: "+error.message,"error");
+    return;
   }
 
   if(!data||!data.length){
-    tbody.innerHTML='<tr><td colspan="8" class="p-4">Belum ada hasil tangkapan yang tersedia.</td></tr>';return;
+    tbody.innerHTML='<tr><td colspan="8" class="p-4">Belum ada hasil tangkapan yang tersedia.</td></tr>';
+    return;
   }
 
   tbody.innerHTML="";
   data.forEach(item=>{
-    const tr=document.createElement("tr");tr.className="border-b";
+    const tr=document.createElement("tr");
+    tr.className="border-b";
 
     [
       formatDateNoYear(item.landing_date),
@@ -577,21 +600,32 @@ async function loadAvailableLandings(){
       Number(item.allocated_kg).toLocaleString("id-ID")+" kg",
       Number(item.remaining_kg).toLocaleString("id-ID")+" kg"
     ].forEach((value,index)=>{
-      const td=document.createElement("td");td.className="p-3";td.textContent=value;
+      const td=document.createElement("td");
+      td.className="p-3";
+      td.textContent=value;
       if(index===5)td.classList.add("font-bold","text-blue-700");
       tr.appendChild(td);
     });
 
-    const inputCell=document.createElement("td");inputCell.className="p-3";
+    const inputCell=document.createElement("td");
+    inputCell.className="p-3";
     const input=document.createElement("input");
-    input.type="number";input.min="0.01";input.max=item.remaining_kg;input.step="0.01";input.placeholder="Jumlah kg";
-    inputCell.appendChild(input);tr.appendChild(inputCell);
+    input.type="number";
+    input.min="0.01";
+    input.max=item.remaining_kg;
+    input.step="0.01";
+    input.placeholder="Jumlah kg";
+    inputCell.appendChild(input);
+    tr.appendChild(inputCell);
 
-    const actionCell=document.createElement("td");actionCell.className="p-3";
+    const actionCell=document.createElement("td");
+    actionCell.className="p-3";
     const button=document.createElement("button");
-    button.className="primary text-sm whitespace-nowrap";button.textContent="Ambil Ikan";
+    button.className="primary text-sm whitespace-nowrap";
+    button.textContent="Ambil Ikan";
     button.onclick=()=>allocateLanding(item,input,button);
-    actionCell.appendChild(button);tr.appendChild(actionCell);
+    actionCell.appendChild(button);
+    tr.appendChild(actionCell);
     tbody.appendChild(tr);
   });
 }
@@ -600,30 +634,40 @@ async function allocateLanding(item,input,button){
   const amount=Number(input.value);
 
   if(!Number.isFinite(amount)||amount<=0){
-    showNotice("Masukkan jumlah kilogram lebih dari 0.","error");input.focus();return;
+    showNotice("Masukkan jumlah kilogram lebih dari 0.","error");
+    input.focus();
+    return;
   }
 
   if(amount>Number(item.remaining_kg)){
-    showNotice("Jumlah yang diminta melebihi sisa ikan yang tersedia.","error");input.focus();return;
+    showNotice("Jumlah yang diminta melebihi sisa ikan yang tersedia.","error");
+    input.focus();
+    return;
   }
 
   if(!currentUser||!currentProfile||currentProfile.role!=="trader"){
-    showNotice("Fitur ini hanya untuk akun pedagang.","error");return;
+    showNotice("Fitur ini hanya untuk akun pedagang.","error");
+    return;
   }
 
   if(!confirm("Anda akan mengambil "+amount+" kg "+item.fish_name+". Lanjutkan?"))return;
 
-  button.disabled=true;button.textContent="Menyimpan...";
+  button.disabled=true;
+  button.textContent="Menyimpan...";
 
   const {error}=await db.from("catch_allocations").insert({
-    landing_id:item.landing_id,seller_id:currentUser.id,allocated_kg:amount
+    landing_id:item.landing_id,
+    seller_id:currentUser.id,
+    allocated_kg:amount
   });
 
-  button.disabled=false;button.textContent="Ambil Ikan";
+  button.disabled=false;
+  button.textContent="Ambil Ikan";
 
   if(error){
     showNotice("Alokasi gagal: "+error.message,"error");
-    await loadAvailableLandings();return;
+    await loadAvailableLandings();
+    return;
   }
 
   showNotice("Berhasil mengambil "+amount+" kg "+item.fish_name+".");
@@ -639,7 +683,8 @@ async function loadTraderInfo(){
   tbody.innerHTML='<tr><td colspan="6" class="p-4">Memuat data alokasi...</td></tr>';
 
   if(!currentUser||!currentProfile||currentProfile.role!=="trader"){
-    showNotice("Informasi ini hanya tersedia untuk akun pedagang.","error");return;
+    showNotice("Informasi ini hanya tersedia untuk akun pedagang.","error");
+    return;
   }
 
   const {data,error}=await db.from("catch_allocations")
@@ -648,12 +693,15 @@ async function loadTraderInfo(){
 
   if(error){
     tbody.innerHTML='<tr><td colspan="6" class="p-4 text-red-600">Gagal memuat informasi alokasi.</td></tr>';
-    showNotice("Gagal membaca alokasi: "+error.message,"error");return;
+    showNotice("Gagal membaca alokasi: "+error.message,"error");
+    return;
   }
 
   if(!data||data.length===0){
-    totalElement.textContent="0 kg";countElement.textContent="0";
-    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada ikan yang dialokasikan.</td></tr>';return;
+    totalElement.textContent="0 kg";
+    countElement.textContent="0";
+    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada ikan yang dialokasikan.</td></tr>';
+    return;
   }
 
   const landingIds=[...new Set(data.map(item=>item.landing_id))];
@@ -667,7 +715,8 @@ async function loadTraderInfo(){
   ]);
 
   if(landingError||listingError){
-    showNotice("Gagal membaca detail: "+(landingError||listingError).message,"error");return;
+    showNotice("Gagal membaca detail: "+(landingError||listingError).message,"error");
+    return;
   }
 
   const landingMap=new Map((landings||[]).map(item=>[item.id,item]));
@@ -681,7 +730,8 @@ async function loadTraderInfo(){
   data.forEach(item=>{
     const landing=landingMap.get(item.landing_id)||{};
     const product=productMap.get(item.id);
-    const tr=document.createElement("tr");tr.className="border-b";
+    const tr=document.createElement("tr");
+    tr.className="border-b";
 
     [
       formatDateNoYear(item.created_at),
@@ -690,22 +740,34 @@ async function loadTraderInfo(){
       Number(item.allocated_kg).toLocaleString("id-ID")+" kg",
       product?"Sudah menjadi produk":"Belum menjadi produk"
     ].forEach(value=>{
-      const td=document.createElement("td");td.className="p-3";td.textContent=value;tr.appendChild(td);
+      const td=document.createElement("td");
+      td.className="p-3";
+      td.textContent=value;
+      tr.appendChild(td);
     });
 
-    const action=document.createElement("td");action.className="p-3";
+    const action=document.createElement("td");
+    action.className="p-3";
 
     if(product){
-      const btn=document.createElement("button");btn.className="secondary";btn.textContent="Lihat Produk";
-      btn.onclick=()=>{showSection("products","Produk Saya");loadMyProducts();};
+      const btn=document.createElement("button");
+      btn.className="secondary";
+      btn.textContent="Lihat Produk";
+      btn.onclick=()=>{
+        showSection("products","Produk Saya");
+        loadMyProducts();
+      };
       action.appendChild(btn);
     }else{
-      const btn=document.createElement("button");btn.className="primary text-sm whitespace-nowrap";
-      btn.textContent="Jadikan Produk";btn.onclick=()=>openProductForm(item,landing);
+      const btn=document.createElement("button");
+      btn.className="primary text-sm whitespace-nowrap";
+      btn.textContent="Jadikan Produk";
+      btn.onclick=()=>openProductForm(item,landing);
       action.appendChild(btn);
     }
 
-    tr.appendChild(action);tbody.appendChild(tr);
+    tr.appendChild(action);
+    tbody.appendChild(tr);
   });
 }
 
@@ -734,11 +796,13 @@ document.getElementById("productForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
   if(!currentUser||!currentProfile||currentProfile.role!=="trader"||!selectedAllocation){
-    showNotice("Data alokasi tidak valid.","error");return;
+    showNotice("Data alokasi tidak valid.","error");
+    return;
   }
 
   const btn=document.getElementById("saveProductBtn");
-  btn.disabled=true;btn.textContent="Memeriksa akun...";
+  btn.disabled=true;
+  btn.textContent="Memeriksa akun...";
   let photoPath="";
 
   try{
@@ -822,7 +886,8 @@ document.getElementById("productForm").addEventListener("submit",async event=>{
     console.error("KESALAHAN SIMPAN PRODUK:",err);
     showNotice("Gagal membuat produk: "+(err.message||JSON.stringify(err)),"error");
   }finally{
-    btn.disabled=false;btn.textContent="Simpan Produk";
+    btn.disabled=false;
+    btn.textContent="Simpan Produk";
   }
 });
 
@@ -831,7 +896,10 @@ async function loadMyProducts(){
   const tbody=document.getElementById("productRows");
   tbody.innerHTML='<tr><td colspan="8" class="p-4">Memuat produk...</td></tr>';
 
-  if(!currentUser){showNotice("Sesi pengguna tidak ditemukan.","error");return;}
+  if(!currentUser){
+    showNotice("Sesi pengguna tidak ditemukan.","error");
+    return;
+  }
 
   const {data,error}=await db.from("listings")
     .select("id,fish_name,category,condition,price_per_kg,stock_kg,total_sold,status")
@@ -839,16 +907,19 @@ async function loadMyProducts(){
 
   if(error){
     tbody.innerHTML='<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat produk.</td></tr>';
-    showNotice(error.message,"error");return;
+    showNotice(error.message,"error");
+    return;
   }
 
   if(!data||!data.length){
-    tbody.innerHTML='<tr><td colspan="8" class="p-4">Belum ada produk.</td></tr>';return;
+    tbody.innerHTML='<tr><td colspan="8" class="p-4">Belum ada produk.</td></tr>';
+    return;
   }
 
   tbody.innerHTML="";
   data.forEach(item=>{
-    const tr=document.createElement("tr");tr.className="border-b";
+    const tr=document.createElement("tr");
+    tr.className="border-b";
 
     const values=[
       item.fish_name,
@@ -962,7 +1033,7 @@ async function recordSale(item,button){
 /* MONITORING STOK SELURUH PEDAGANG - ADMIN */
 async function loadAdminStock(){
 
-  if(!currentProfile || currentProfile.role!=="admin"){
+  if(!currentProfile||currentProfile.role!=="admin"){
     showNotice("Fitur ini hanya dapat diakses Admin.","error");
     return;
   }
@@ -970,37 +1041,40 @@ async function loadAdminStock(){
   const tbody=document.getElementById("adminStockRows");
   tbody.innerHTML='<tr><td colspan="8" class="p-4">Memuat data stok seluruh pedagang...</td></tr>';
 
-  const {data,error}=await db
-    .from("listings_public")
-    .select("fish_name,category,condition,price_per_kg,stock_kg,total_sold,seller_name,updated_at")
-    .order("updated_at",{ascending:false});
+  try{
+    const {data,error}=await db
+      .from("listings_public")
+      .select("fish_name,category,condition,price_per_kg,stock_kg,total_sold,seller_name,updated_at")
+      .order("updated_at",{ascending:false});
 
-  if(error){
-    tbody.innerHTML='<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat data stok.</td></tr>';
-    showNotice("Gagal mengambil data monitoring stok: "+error.message,"error");
-    return;
+    if(error)throw error;
+
+    adminStockData=data||[];
+
+    const totalStock=adminStockData.reduce(
+      (sum,item)=>sum+Number(item.stock_kg||0),0
+    );
+
+    const totalSold=adminStockData.reduce(
+      (sum,item)=>sum+Number(item.total_sold||0),0
+    );
+
+    document.getElementById("adminTotalProducts").textContent=
+      adminStockData.length.toLocaleString("id-ID");
+
+    document.getElementById("adminTotalStock").textContent=
+      totalStock.toLocaleString("id-ID")+" kg";
+
+    document.getElementById("adminTotalSold").textContent=
+      totalSold.toLocaleString("id-ID")+" kg";
+
+    renderAdminStock();
+
+  }catch(err){
+    console.error("GAGAL MEMUAT MONITORING STOK:",err);
+    tbody.innerHTML='<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat data: '+String(err.message||"Kesalahan tidak diketahui")+'</td></tr>';
+    showNotice("Gagal mengambil data monitoring stok: "+err.message,"error");
   }
-
-  adminStockData=data||[];
-
-  const totalStock=adminStockData.reduce(
-    (sum,item)=>sum+Number(item.stock_kg||0),0
-  );
-
-  const totalSold=adminStockData.reduce(
-    (sum,item)=>sum+Number(item.total_sold||0),0
-  );
-
-  document.getElementById("adminTotalProducts").textContent=
-    adminStockData.length.toLocaleString("id-ID");
-
-  document.getElementById("adminTotalStock").textContent=
-    totalStock.toLocaleString("id-ID")+" kg";
-
-  document.getElementById("adminTotalSold").textContent=
-    totalSold.toLocaleString("id-ID")+" kg";
-
-  renderAdminStock();
 }
 
 function renderAdminStock(){
@@ -1023,7 +1097,6 @@ function renderAdminStock(){
   tbody.innerHTML="";
 
   filtered.forEach(item=>{
-
     const stock=Number(item.stock_kg||0);
     const sold=Number(item.total_sold||0);
 
