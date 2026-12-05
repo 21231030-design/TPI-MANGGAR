@@ -4,62 +4,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102f50">
 <title>Dashboard | TPI Manggar Baru</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-body{font-family:Arial,sans-serif;background:#f4f7f6}
-.sidebar{background:#073b35}
-.menu-btn{width:100%;text-align:left;padding:12px 15px;border-radius:10px}
-.menu-btn:hover{background:#155e52}
-.panel{background:white;border-radius:16px;padding:22px;box-shadow:0 3px 15px #0000000a}
-input,textarea,select{width:100%;border:1px solid #d7e1de;border-radius:9px;padding:11px;margin-top:6px}
-.primary{background:#087f70;color:white;padding:11px 18px;border-radius:9px}
+*{box-sizing:border-box}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:#f3f6fa;
+  color:#243447;
+}
+.sidebar{
+  background:#102f50;
+  min-height:100vh;
+  border-right:1px solid #244765;
+}
+.menu-btn{
+  width:100%;
+  text-align:left;
+  padding:12px 15px;
+  border-radius:7px;
+  color:#dce9f5;
+  font-size:14px;
+  transition:.2s;
+}
+.menu-btn:hover{
+  background:#214d73;
+  color:#fff;
+}
+.panel{
+  background:#fff;
+  border:1px solid #e3eaf1;
+  border-radius:10px;
+  padding:22px;
+  box-shadow:0 2px 8px rgba(20,50,80,.045);
+}
+input,textarea,select{
+  width:100%;
+  border:1px solid #d4dee8;
+  border-radius:7px;
+  padding:11px 12px;
+  margin-top:6px;
+  background:#fff;
+  color:#26394d;
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:#3979ad;
+  box-shadow:0 0 0 3px rgba(57,121,173,.12);
+}
+label{
+  color:#344b61;
+  font-size:14px;
+}
+.primary{
+  background:#205d8c;
+  color:white;
+  padding:11px 18px;
+  border-radius:7px;
+  font-size:14px;
+  font-weight:600;
+  transition:.2s;
+}
+.primary:hover{background:#17466e}
 .primary:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#e5f3ef;color:#075e50;padding:9px 13px;border-radius:8px}
-th,td{vertical-align:middle}
+.secondary{
+  background:#eaf1f7;
+  color:#205d8c;
+  padding:9px 13px;
+  border-radius:7px;
+  font-size:14px;
+}
+.secondary:hover{background:#dce8f2}
+th,td{
+  vertical-align:middle;
+  padding:12px;
+}
+thead{
+  background:#edf3f8;
+  color:#294761;
+}
+tbody tr:hover{background:#f7fafd}
+table{border-collapse:collapse}
+tbody tr{border-bottom:1px solid #e9eef3}
+#logoutBtn{
+  background:#8b3c42;
+  color:white;
+  transition:.2s;
+}
+#logoutBtn:hover{background:#713037}
+.dashboard-heading{
+  background:linear-gradient(115deg,#163e63,#28658f);
+  color:white;
+  border-radius:10px;
+  padding:25px 28px;
+  margin-bottom:25px;
+}
+.dashboard-heading p{color:#d7e7f4}
+@media(max-width:767px){
+  .sidebar{min-height:auto}
+  main{padding:16px!important}
+  .panel{padding:16px}
+  .dashboard-heading{padding:20px}
+}
 </style>
 </head>
+
 <body>
 <div class="min-h-screen md:flex">
+
 <aside class="sidebar text-white md:w-64 p-5">
-  <div class="mb-8">
-    <div class="text-2xl font-bold">TPI MANGGAR</div>
-    <div class="text-sm text-emerald-200">Sistem Informasi Perikanan</div>
+  <div class="mb-8 border-b border-blue-800 pb-6">
+    <div class="flex items-center gap-3">
+      <div class="bg-white rounded-lg p-2">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#205d8c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+          <path d="M3 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>
+          <path d="M12 3v5"/>
+          <path d="M9 6l3-3 3 3"/>
+        </svg>
+      </div>
+      <div>
+        <div class="text-xl font-bold tracking-wide">TPI MANGGAR</div>
+        <div class="text-xs text-blue-200 mt-1">MANGGAR BARU</div>
+      </div>
+    </div>
+    <p class="text-xs text-blue-200 mt-4 leading-relaxed">
+      Pusat Informasi dan Perdagangan TPI Manggar Balikpapan
+    </p>
   </div>
-  <div class="mb-6 border-b border-emerald-800 pb-5">
+
+  <div class="mb-6 border-b border-blue-800 pb-5">
     <div id="userName" class="font-semibold">Memuat pengguna...</div>
-    <div id="userRole" class="text-sm text-emerald-200 mt-1"></div>
+    <div id="userRole" class="text-sm text-blue-200 mt-1"></div>
   </div>
+
   <nav id="navigation" class="space-y-2"></nav>
-  <button id="logoutBtn" class="mt-8 w-full text-left p-3 rounded-lg bg-red-900 hover:bg-red-800">Keluar</button>
+
+  <button id="logoutBtn" class="mt-8 w-full text-left p-3 rounded-lg">
+    Keluar
+  </button>
 </aside>
 
 <main class="flex-1 p-5 md:p-8">
-<header class="mb-7">
-  <h1 id="pageTitle" class="text-2xl font-bold text-slate-800">Dashboard</h1>
-  <p class="text-slate-500 mt-1">Selamat datang di sistem TPI Manggar Baru.</p>
+
+<header class="dashboard-heading">
+  <p class="text-xs font-semibold tracking-widest uppercase mb-2">
+    TEMPAT PELELANGAN IKAN MANGGAR BARU
+  </p>
+  <h1 id="pageTitle" class="text-2xl md:text-3xl font-bold">
+    Dashboard
+  </h1>
+  <p class="text-sm mt-2">
+    Pusat Informasi dan Perdagangan TPI Manggar Balikpapan
+  </p>
 </header>
+
 <div id="notice" class="hidden mb-5 p-4 rounded-xl"></div>
 
 <section id="homeSection">
   <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-7">
-    <div class="panel"><p class="text-slate-500 text-sm">Jenis pengguna</p><h2 id="roleCard" class="text-xl font-bold mt-2">-</h2></div>
-    <div class="panel"><p class="text-slate-500 text-sm">Status akun</p><h2 class="text-xl font-bold text-emerald-700 mt-2">Aktif</h2></div>
-    <div class="panel"><p class="text-slate-500 text-sm">Tanggal akses</p><h2 id="today" class="text-xl font-bold mt-2">-</h2></div>
+    <div class="panel">
+      <p class="text-slate-500 text-sm">Jenis pengguna</p>
+      <h2 id="roleCard" class="text-xl font-bold mt-2">-</h2>
+    </div>
+    <div class="panel">
+      <p class="text-slate-500 text-sm">Status akun</p>
+      <h2 class="text-xl font-bold text-blue-700 mt-2">Aktif</h2>
+    </div>
+    <div class="panel">
+      <p class="text-slate-500 text-sm">Tanggal akses</p>
+      <h2 id="today" class="text-xl font-bold mt-2">-</h2>
+    </div>
   </div>
-  <div class="panel"><h2 class="font-bold text-lg mb-2">Selamat datang!</h2><p class="text-slate-600">Gunakan menu di sebelah kiri untuk mengakses fitur sesuai hak akses akun Anda.</p></div>
+  <div class="panel">
+    <h2 class="font-bold text-lg mb-2">Selamat datang!</h2>
+    <p class="text-slate-600">
+      Gunakan menu navigasi untuk mengakses fitur sesuai hak akses akun Anda.
+    </p>
+  </div>
 </section>
 
 <section id="landingSection" class="hidden">
   <div class="panel max-w-3xl">
     <h2 class="text-xl font-bold mb-5">Input Hasil Tangkapan</h2>
     <form id="landingForm" class="space-y-4">
-      <div><label class="font-medium">Nama kapal / nelayan</label><input id="boat" required placeholder="Masukkan nama kapal atau nelayan"></div>
-      <div><label class="font-medium">Jenis ikan</label><input id="fish" required placeholder="Contoh: Ikan Tongkol"></div>
-      <div><label class="font-medium">Berat total (kg)</label><input id="weight" type="number" min="0.01" step="0.01" required></div>
-      <div><label class="font-medium">Tanggal pendaratan</label><input id="landingDate" type="date" required></div>
-      <div><label class="font-medium">Catatan</label><textarea id="notes" rows="3" placeholder="Catatan tambahan (opsional)"></textarea></div>
+      <div>
+        <label class="font-medium">Nama kapal / nelayan</label>
+        <input id="boat" required placeholder="Masukkan nama kapal atau nelayan">
+      </div>
+      <div>
+        <label class="font-medium">Jenis ikan</label>
+        <input id="fish" required placeholder="Contoh: Ikan Tongkol">
+      </div>
+      <div>
+        <label class="font-medium">Berat total (kg)</label>
+        <input id="weight" type="number" min="0.01" step="0.01" required>
+      </div>
+      <div>
+        <label class="font-medium">Tanggal pendaratan</label>
+        <input id="landingDate" type="date" required>
+      </div>
+      <div>
+        <label class="font-medium">Catatan</label>
+        <textarea id="notes" rows="3" placeholder="Catatan tambahan (opsional)"></textarea>
+      </div>
       <button class="primary" type="submit">Simpan Hasil Tangkapan</button>
     </form>
   </div>
@@ -67,10 +218,20 @@ th,td{vertical-align:middle}
 
 <section id="landingsSection" class="hidden">
   <div class="panel">
-    <div class="flex flex-wrap justify-between gap-3 mb-5"><h2 class="text-xl font-bold">Data Hasil Tangkapan</h2><button class="primary" onclick="loadLandings()">Muat Ulang</button></div>
+    <div class="flex flex-wrap justify-between gap-3 mb-5">
+      <h2 class="text-xl font-bold">Data Hasil Tangkapan</h2>
+      <button class="primary" onclick="loadLandings()">Muat Ulang</button>
+    </div>
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead class="bg-slate-100"><tr><th class="p-3">Tanggal</th><th class="p-3">Kapal / Nelayan</th><th class="p-3">Jenis Ikan</th><th class="p-3">Berat (kg)</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Kapal / Nelayan</th>
+            <th>Jenis Ikan</th>
+            <th>Berat (kg)</th>
+          </tr>
+        </thead>
         <tbody id="landingRows"></tbody>
       </table>
     </div>
@@ -79,10 +240,20 @@ th,td{vertical-align:middle}
 
 <section id="usersSection" class="hidden">
   <div class="panel">
-    <div class="flex flex-wrap justify-between gap-3 mb-5"><h2 class="text-xl font-bold">Persetujuan Akun Pedagang</h2><button class="primary" onclick="loadUsers()">Muat Ulang</button></div>
+    <div class="flex flex-wrap justify-between gap-3 mb-5">
+      <h2 class="text-xl font-bold">Persetujuan Akun Pedagang</h2>
+      <button class="primary" onclick="loadUsers()">Muat Ulang</button>
+    </div>
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead class="bg-slate-100"><tr><th class="p-3">Nama</th><th class="p-3">WhatsApp</th><th class="p-3">Status</th><th class="p-3">Tindakan</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>WhatsApp</th>
+            <th>Status</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
         <tbody id="userRows"></tbody>
       </table>
     </div>
@@ -91,17 +262,38 @@ th,td{vertical-align:middle}
 
 <section id="traderSection" class="hidden">
   <div class="grid sm:grid-cols-2 gap-5 mb-5">
-    <div class="panel"><p class="text-sm text-slate-500">Total Ikan yang Saya Ambil</p><h2 id="totalMyAllocation" class="text-3xl font-bold text-emerald-700 mt-2">0 kg</h2></div>
-    <div class="panel"><p class="text-sm text-slate-500">Jumlah Alokasi</p><h2 id="countMyAllocation" class="text-3xl font-bold mt-2">0</h2></div>
+    <div class="panel">
+      <p class="text-sm text-slate-500">Total Ikan yang Saya Ambil</p>
+      <h2 id="totalMyAllocation" class="text-3xl font-bold text-blue-700 mt-2">0 kg</h2>
+    </div>
+    <div class="panel">
+      <p class="text-sm text-slate-500">Jumlah Alokasi</p>
+      <h2 id="countMyAllocation" class="text-3xl font-bold mt-2">0</h2>
+    </div>
   </div>
+
   <div class="panel">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
-      <div><h2 class="text-xl font-bold">Informasi Alokasi Saya</h2><p class="text-sm text-slate-500 mt-1">Daftar ikan yang sudah dialokasikan kepada akun Anda.</p></div>
+      <div>
+        <h2 class="text-xl font-bold">Informasi Alokasi Saya</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Daftar ikan yang sudah dialokasikan kepada akun Anda.
+        </p>
+      </div>
       <button class="primary" onclick="loadTraderInfo()">Muat Ulang</button>
     </div>
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead class="bg-slate-100"><tr><th class="p-3">Tanggal Alokasi</th><th class="p-3">Nama Ikan</th><th class="p-3">Kapal / Nelayan</th><th class="p-3">Jumlah Diambil</th><th class="p-3">Status Produk</th><th class="p-3">Tindakan</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Tanggal Alokasi</th>
+            <th>Nama Ikan</th>
+            <th>Kapal / Nelayan</th>
+            <th>Jumlah Diambil</th>
+            <th>Status Produk</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
         <tbody id="myAllocationRows"></tbody>
       </table>
     </div>
@@ -111,12 +303,28 @@ th,td{vertical-align:middle}
 <section id="allocationsSection" class="hidden">
   <div class="panel">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
-      <div><h2 class="text-xl font-bold">Hasil Tangkapan Tersedia</h2><p class="text-sm text-slate-500 mt-1">Pilih hasil tangkapan dan masukkan jumlah yang ingin dialokasikan.</p></div>
+      <div>
+        <h2 class="text-xl font-bold">Hasil Tangkapan Tersedia</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Pilih hasil tangkapan dan masukkan jumlah yang ingin dialokasikan.
+        </p>
+      </div>
       <button class="primary" onclick="loadAvailableLandings()">Muat Ulang</button>
     </div>
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead class="bg-slate-100"><tr><th class="p-3">Tanggal</th><th class="p-3">Kapal / Nelayan</th><th class="p-3">Jenis Ikan</th><th class="p-3">Berat Awal</th><th class="p-3">Sudah Diambil</th><th class="p-3">Sisa Tersedia</th><th class="p-3">Jumlah Ambil (kg)</th><th class="p-3">Tindakan</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Tanggal</th>
+            <th>Kapal / Nelayan</th>
+            <th>Jenis Ikan</th>
+            <th>Berat Awal</th>
+            <th>Sudah Diambil</th>
+            <th>Sisa Tersedia</th>
+            <th>Jumlah Ambil (kg)</th>
+            <th>Tindakan</th>
+          </tr>
+        </thead>
         <tbody id="allocationRows"></tbody>
       </table>
     </div>
@@ -126,12 +334,26 @@ th,td{vertical-align:middle}
 <section id="productsSection" class="hidden">
   <div class="panel">
     <div class="flex justify-between items-center gap-3 mb-5">
-      <div><h2 class="text-xl font-bold">Produk Saya</h2><p class="text-sm text-slate-500">Daftar produk yang sudah dibuat dari alokasi ikan.</p></div>
+      <div>
+        <h2 class="text-xl font-bold">Produk Saya</h2>
+        <p class="text-sm text-slate-500">
+          Daftar produk yang sudah dibuat dari alokasi ikan.
+        </p>
+      </div>
       <button class="primary" onclick="loadMyProducts()">Muat Ulang</button>
     </div>
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead class="bg-slate-100"><tr><th class="p-3">Nama Ikan</th><th class="p-3">Ukuran</th><th class="p-3">Kondisi</th><th class="p-3">Harga/kg</th><th class="p-3">Stok</th><th class="p-3">Status</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Nama Ikan</th>
+            <th>Ukuran</th>
+            <th>Kondisi</th>
+            <th>Harga/kg</th>
+            <th>Stok</th>
+            <th>Status</th>
+          </tr>
+        </thead>
         <tbody id="productRows"></tbody>
       </table>
     </div>
@@ -142,19 +364,68 @@ th,td{vertical-align:middle}
   <div class="panel max-w-2xl">
     <h2 class="text-xl font-bold mb-2">Jadikan Produk</h2>
     <p id="productAllocationInfo" class="text-sm text-slate-500 mb-5"></p>
+
     <form id="productForm" class="space-y-4">
       <input type="hidden" id="productAllocationId">
-      <div><label class="font-medium">Nama hasil tangkapan</label><input id="productFish" readonly></div>
-      <div><label class="font-medium">Ukuran</label><select id="productCategory" required><option value="">Pilih ukuran</option><option value="Kecil">Kecil</option><option value="Sedang">Sedang</option><option value="Besar">Besar</option><option value="Sangat Besar">Sangat Besar</option></select></div>
-      <div><label class="font-medium">Harga per kg (Rp)</label><input id="productPrice" type="number" min="1" step="1" required></div>
-      <div><label class="font-medium">Kondisi hasil tangkapan</label><select id="productCondition" required><option value="">Pilih kondisi</option><option value="Segar">Segar</option><option value="Beku">Beku</option></select></div>
-      <div><label class="font-medium">Deskripsi produk</label><textarea id="productDescription" rows="3"></textarea></div>
-      <div><label class="font-medium">Foto produk</label><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"><p class="text-xs text-slate-500 mt-1">Format JPG, PNG, WEBP. Maksimal 20 MB.</p></div>
-      <div class="rounded-lg bg-emerald-50 p-4"><p class="text-sm text-emerald-800">Stok awal produk otomatis mengikuti jumlah alokasi.</p><p id="productStockInfo" class="font-bold text-emerald-800 mt-2"></p></div>
-      <div class="flex flex-wrap gap-3"><button class="primary" type="submit" id="saveProductBtn">Simpan Produk</button><button class="secondary" type="button" onclick="cancelProductForm()">Batal</button></div>
+
+      <div>
+        <label class="font-medium">Nama hasil tangkapan</label>
+        <input id="productFish" readonly>
+      </div>
+
+      <div>
+        <label class="font-medium">Ukuran</label>
+        <select id="productCategory" required>
+          <option value="">Pilih ukuran</option>
+          <option value="Kecil">Kecil</option>
+          <option value="Sedang">Sedang</option>
+          <option value="Besar">Besar</option>
+          <option value="Sangat Besar">Sangat Besar</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="font-medium">Harga per kg (Rp)</label>
+        <input id="productPrice" type="number" min="1" step="1" required>
+      </div>
+
+      <div>
+        <label class="font-medium">Kondisi hasil tangkapan</label>
+        <select id="productCondition" required>
+          <option value="">Pilih kondisi</option>
+          <option value="Segar">Segar</option>
+          <option value="Beku">Beku</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="font-medium">Deskripsi produk</label>
+        <textarea id="productDescription" rows="3"></textarea>
+      </div>
+
+      <div>
+        <label class="font-medium">Foto produk</label>
+        <input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+        <p class="text-xs text-slate-500 mt-1">
+          Format JPG, PNG, WEBP. Maksimal 20 MB.
+        </p>
+      </div>
+
+      <div class="rounded-lg bg-blue-50 p-4">
+        <p class="text-sm text-blue-800">
+          Stok awal produk otomatis mengikuti jumlah alokasi.
+        </p>
+        <p id="productStockInfo" class="font-bold text-blue-800 mt-2"></p>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button class="primary" type="submit" id="saveProductBtn">Simpan Produk</button>
+        <button class="secondary" type="button" onclick="cancelProductForm()">Batal</button>
+      </div>
     </form>
   </div>
 </section>
+
 </main>
 </div>
 
@@ -174,7 +445,7 @@ let selectedAllocation = null;
 function showNotice(message,type="success"){
   const box=document.getElementById("notice");
   box.textContent=message;
-  box.className="mb-5 p-4 rounded-xl "+(type==="error"?"bg-red-100 text-red-700":"bg-emerald-100 text-emerald-800");
+  box.className="mb-5 p-4 rounded-xl "+(type==="error"?"bg-red-100 text-red-700":"bg-blue-100 text-blue-800");
   box.classList.remove("hidden");
 }
 
@@ -244,7 +515,7 @@ async function initialize(){
     document.getElementById("userName").textContent=profile.full_name||"Pengguna";
     document.getElementById("userRole").textContent=roleLabel(profile.role);
     document.getElementById("roleCard").textContent=roleLabel(profile.role);
-    document.getElementById("today").textContent=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+    document.getElementById("today").textContent=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long"});
 
     setupNavigation(profile.role);
   }catch(err){
@@ -437,7 +708,7 @@ async function loadAvailableLandings(){
       const td=document.createElement("td");
       td.className="p-3";
       td.textContent=value;
-      if(index===5) td.classList.add("font-bold","text-emerald-700");
+      if(index===5) td.classList.add("font-bold","text-blue-700");
       tr.appendChild(td);
     });
 
