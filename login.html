@@ -29,11 +29,13 @@
 
   <div class="flex bg-slate-100 rounded-xl p-1 mb-6">
     <button id="tabLogin"
+      type="button"
       class="w-1/2 py-3 rounded-lg font-bold text-sm bg-white text-emerald-900 shadow">
       Masuk
     </button>
 
     <button id="tabDaftar"
+      type="button"
       class="w-1/2 py-3 rounded-lg font-bold text-sm text-slate-500">
       Daftar Pedagang
     </button>
@@ -57,7 +59,7 @@
           class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
       </div>
 
-      <button type="submit"
+      <button id="loginButton" type="submit"
         class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl">
         Masuk
       </button>
@@ -100,7 +102,7 @@
           class="w-full border rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-600">
       </div>
 
-      <button type="submit"
+      <button id="registerButton" type="submit"
         class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 rounded-xl">
         Buat Akun Pedagang
       </button>
@@ -116,15 +118,20 @@
 </div>
 
 <script>
-const SUPABASE_URL =
-  "https://maspqcdmwnaquptndxfs.supabase.co";
+const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
 
-const SUPABASE_ANON_KEY =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
 
 const db = window.supabase.createClient(
   SUPABASE_URL,
-  SUPABASE_ANON_KEY
+  SUPABASE_ANON_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
+    }
+  }
 );
 
 const tabLogin = document.getElementById("tabLogin");
@@ -161,57 +168,81 @@ tabDaftar.addEventListener("click", () => {
 document.getElementById("loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "Memeriksa...";
   pesan.textContent = "Sedang memeriksa akun...";
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  try {
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
 
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+    const { error } = await db.auth.signInWithPassword({
+      email,
+      password
+    });
 
-  if (error) {
+    if (error) throw error;
+
+    pesan.textContent = "Login berhasil. Mengarahkan ke dashboard...";
+    window.location.href = "dashboard.html";
+
+  } catch (error) {
     pesan.textContent = "Gagal masuk: " + error.message;
-    return;
+    button.disabled = false;
+    button.textContent = "Masuk";
   }
-
-  window.location.href = "dashboard.html";
 });
 
 // DAFTAR PEDAGANG
 document.getElementById("registerForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
+  const button = document.getElementById("registerButton");
+  button.disabled = true;
+  button.textContent = "Membuat akun...";
   pesan.textContent = "Sedang membuat akun...";
 
-  const nama = document.getElementById("nama").value.trim();
-  const whatsapp = document.getElementById("whatsapp").value.trim();
-  const email = document.getElementById("registerEmail").value.trim();
-  const password = document.getElementById("registerPassword").value;
+  try {
+    const nama = document.getElementById("nama").value.trim();
+    const whatsapp = document.getElementById("whatsapp").value.trim();
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
 
-  const { data, error } = await db.auth.signUp({
-    email,
-    password,
-    options: {
-      data: {
-        full_name: nama,
-        whatsapp: whatsapp
-      }
+    if (!email.toLowerCase().endsWith("@gmail.com")) {
+      throw new Error("Gunakan alamat email Gmail untuk mendaftar.");
     }
-  });
 
-  if (error) {
+    const { data, error } = await db.auth.signUp({
+      email,
+      password,
+      options: {
+        emailRedirectTo: "https://tpi-manggar.vercel.app/login.html",
+        data: {
+          full_name: nama,
+          whatsapp: whatsapp
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      await db.auth.signOut();
+    }
+
+    pesan.textContent =
+      "Pendaftaran berhasil dikirim. Periksa Gmail untuk verifikasi jika diminta. Setelah itu, tunggu persetujuan Admin TPI sebelum memasang produk.";
+
+    document.getElementById("registerForm").reset();
+
+  } catch (error) {
     pesan.textContent = "Pendaftaran gagal: " + error.message;
-    return;
-  }
 
-  if (data.session) {
-    await db.auth.signOut();
+  } finally {
+    button.disabled = false;
+    button.textContent = "Buat Akun Pedagang";
   }
-
-  pesan.textContent =
-    "Pendaftaran berhasil dikirim. Periksa email jika diminta melakukan verifikasi. Akun pedagang perlu disetujui admin sebelum dapat memasang produk.";
 });
 </script>
 
