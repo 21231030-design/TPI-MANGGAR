@@ -230,7 +230,6 @@ main{padding:16px!important}
   </div>
 </section>
 
-<!-- MONITORING STOK KHUSUS ADMIN -->
 <section id="adminStockSection" class="hidden">
 
   <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-5">
@@ -287,10 +286,9 @@ main{padding:16px!important}
 </div>
 
 <script>
-/* KONFIGURASI SUPABASE */
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
 
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sIjoiYW5vbiIsImlhdCI6MTc5MjY2NTYzOCwiZXhwIjoyMTA4MjQxNjM4fQ.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
 
 const BUCKET_NAME = "hasil foto tangkapan";
 
@@ -1042,10 +1040,9 @@ async function loadAdminStock(){
   tbody.innerHTML='<tr><td colspan="8" class="p-4">Memuat data stok seluruh pedagang...</td></tr>';
 
   try{
-    const {data,error}=await db
-      .from("listings_public")
-      .select("fish_name,category,condition,price_per_kg,stock_kg,total_sold,seller_name,updated_at")
-      .order("updated_at",{ascending:false});
+    // Mengambil semua produk langsung dari tabel listings melalui RPC khusus Admin.
+    // Produk dengan stok 0 tetap ikut ditampilkan.
+    const {data,error}=await db.rpc("get_admin_product_monitoring");
 
     if(error)throw error;
 
@@ -1072,7 +1069,14 @@ async function loadAdminStock(){
 
   }catch(err){
     console.error("GAGAL MEMUAT MONITORING STOK:",err);
-    tbody.innerHTML='<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat data: '+String(err.message||"Kesalahan tidak diketahui")+'</td></tr>';
+    tbody.innerHTML="";
+    const tr=document.createElement("tr");
+    const td=document.createElement("td");
+    td.colSpan=8;
+    td.className="p-4 text-red-600";
+    td.textContent="Gagal memuat data: "+(err.message||"Kesalahan tidak diketahui");
+    tr.appendChild(td);
+    tbody.appendChild(tr);
     showNotice("Gagal mengambil data monitoring stok: "+err.message,"error");
   }
 }
