@@ -24,6 +24,8 @@ label{color:#344b61;font-size:14px}
 .primary:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#eaf1f7!important;color:#205d8c!important;padding:9px 13px;border-radius:7px;font-size:14px}
 .secondary:hover{background:#dce8f2!important}
+.sale-btn{background:#205d8c!important;color:white!important;padding:9px 12px;border-radius:7px;font-size:13px;font-weight:600;white-space:nowrap}
+.sale-btn:hover{background:#17466e!important}
 th,td{vertical-align:middle;padding:12px}
 thead{background:#edf3f8!important;color:#294761!important}
 tbody tr:hover{background:#f0f5fa!important}
@@ -183,12 +185,15 @@ tbody tr{border-bottom:1px solid #e9eef3}
 <section id="productsSection" class="hidden">
   <div class="panel">
     <div class="flex justify-between items-center gap-3 mb-5">
-      <div><h2 class="text-xl font-bold">Produk Saya</h2><p class="text-sm text-slate-500">Daftar produk yang sudah dibuat dari alokasi ikan.</p></div>
+      <div><h2 class="text-xl font-bold">Produk Saya</h2><p class="text-sm text-slate-500">Catat penjualan untuk memperbarui stok dan jumlah terjual.</p></div>
       <button class="primary" onclick="loadMyProducts()">Muat Ulang</button>
     </div>
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead><tr><th>Nama Ikan</th><th>Ukuran</th><th>Kondisi</th><th>Harga/kg</th><th>Stok</th><th>Status</th></tr></thead>
+        <thead><tr>
+          <th>Nama Ikan</th><th>Ukuran</th><th>Kondisi</th><th>Harga/kg</th>
+          <th>Stok</th><th>Terjual</th><th>Status</th><th>Tindakan</th>
+        </tr></thead>
         <tbody id="productRows"></tbody>
       </table>
     </div>
@@ -227,7 +232,7 @@ tbody tr{border-bottom:1px solid #e9eef3}
 /* KONFIGURASI SUPABASE */
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
 
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXMiLCJyZWYiOiJtYXNwcWNkbXduYXF1cHRuZGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
 
 const BUCKET_NAME = "hasil foto tangkapan";
 
@@ -749,38 +754,134 @@ document.getElementById("productForm").addEventListener("submit",async event=>{
 /* PRODUK SAYA */
 async function loadMyProducts(){
   const tbody=document.getElementById("productRows");
-  tbody.innerHTML='<tr><td colspan="6" class="p-4">Memuat produk...</td></tr>';
+  tbody.innerHTML='<tr><td colspan="8" class="p-4">Memuat produk...</td></tr>';
 
   if(!currentUser){showNotice("Sesi pengguna tidak ditemukan.","error");return;}
 
   const {data,error}=await db.from("listings")
-    .select("id,fish_name,category,condition,price_per_kg,stock_kg,status")
+    .select("id,fish_name,category,condition,price_per_kg,stock_kg,total_sold,status")
     .eq("seller_id",currentUser.id).order("created_at",{ascending:false});
 
   if(error){
-    tbody.innerHTML='<tr><td colspan="6" class="p-4 text-red-600">Gagal memuat produk.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat produk.</td></tr>';
     showNotice(error.message,"error");return;
   }
 
   if(!data||!data.length){
-    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada produk.</td></tr>';return;
+    tbody.innerHTML='<tr><td colspan="8" class="p-4">Belum ada produk.</td></tr>';return;
   }
 
   tbody.innerHTML="";
   data.forEach(item=>{
     const tr=document.createElement("tr");tr.className="border-b";
 
-    [
-      item.fish_name,item.category,item.condition,
+    const values=[
+      item.fish_name,
+      item.category,
+      item.condition,
       "Rp "+Number(item.price_per_kg).toLocaleString("id-ID"),
-      Number(item.stock_kg).toLocaleString("id-ID")+" kg",
+      Number(item.stock_kg||0).toLocaleString("id-ID")+" kg",
+      Number(item.total_sold||0).toLocaleString("id-ID")+" kg",
       item.status==="active"?"Aktif":"Nonaktif"
-    ].forEach(value=>{
-      const td=document.createElement("td");td.className="p-3";td.textContent=value;tr.appendChild(td);
+    ];
+
+    values.forEach((value,index)=>{
+      const td=document.createElement("td");
+      td.className="p-3";
+      td.textContent=value;
+
+      if(index===4)td.classList.add("font-semibold","text-blue-700");
+      if(index===5)td.classList.add("font-semibold");
+
+      tr.appendChild(td);
     });
 
+    const action=document.createElement("td");
+    action.className="p-3";
+
+    const button=document.createElement("button");
+    button.className="sale-btn";
+    button.textContent="Catat Penjualan";
+
+    if(Number(item.stock_kg||0)<=0){
+      button.disabled=true;
+      button.textContent="Stok Habis";
+      button.style.opacity=".5";
+      button.style.cursor="not-allowed";
+    }else{
+      button.onclick=()=>recordSale(item,button);
+    }
+
+    action.appendChild(button);
+    tr.appendChild(action);
     tbody.appendChild(tr);
   });
+}
+
+/* CATAT PENJUALAN */
+async function recordSale(item,button){
+  if(!currentUser||!currentProfile||currentProfile.role!=="trader"){
+    showNotice("Hanya pedagang yang dapat mencatat penjualan.","error");
+    return;
+  }
+
+  const currentStock=Number(item.stock_kg||0);
+
+  if(currentStock<=0){
+    showNotice("Stok produk sudah habis.","error");
+    return;
+  }
+
+  const input=prompt(
+    "Masukkan jumlah ikan yang terjual (kg).\n"+
+    "Produk: "+item.fish_name+"\n"+
+    "Stok tersedia: "+currentStock+" kg"
+  );
+
+  if(input===null)return;
+
+  const amount=Number(input.replace(",","."));
+
+  if(!Number.isFinite(amount)||amount<=0){
+    showNotice("Jumlah penjualan harus berupa angka lebih dari 0.","error");
+    return;
+  }
+
+  if(amount>currentStock){
+    showNotice("Jumlah penjualan melebihi stok yang tersedia.","error");
+    return;
+  }
+
+  if(!confirm(
+    "Catat penjualan "+amount+" kg "+item.fish_name+"?\n"+
+    "Stok awal: "+currentStock+" kg\n"+
+    "Sisa stok setelah penjualan: "+(currentStock-amount)+" kg"
+  ))return;
+
+  button.disabled=true;
+  button.textContent="Menyimpan...";
+
+  try{
+    const {data,error}=await db.rpc("record_product_sale",{
+      p_listing_id:item.id,
+      p_quantity:amount
+    });
+
+    if(error)throw error;
+
+    showNotice(
+      "Penjualan berhasil dicatat. Stok berkurang "+amount+
+      " kg dan total terjual bertambah "+amount+" kg."
+    );
+
+    await loadMyProducts();
+
+  }catch(err){
+    console.error("GAGAL MENCATAT PENJUALAN:",err);
+    showNotice("Gagal mencatat penjualan: "+err.message,"error");
+    button.disabled=false;
+    button.textContent="Catat Penjualan";
+  }
 }
 
 /* KELUAR */
@@ -795,8 +896,10 @@ document.getElementById("landingDate").value=getLocalDateValue();
 /* REFRESH OTOMATIS SETIAP 10 DETIK */
 setInterval(()=>{
   if(document.hidden)return;
+
   if(activeSection==="landings")loadLandings();
   if(activeSection==="allocations")loadAvailableLandings();
+  if(activeSection==="products")loadMyProducts();
 },10000);
 
 /* MULAI DASHBOARD */
