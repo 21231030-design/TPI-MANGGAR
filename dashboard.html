@@ -11,145 +11,32 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
-  font-family:Arial,Helvetica,sans-serif!important;
-  background:#f3f6fa!important;
-  color:#243447;
-}
-
-.sidebar{
-  background:#102f50!important;
-  min-height:100vh;
-  border-right:1px solid #244765;
-}
-
-.menu-btn{
-  width:100%;
-  text-align:left;
-  padding:12px 15px;
-  border-radius:7px;
-  color:#dce9f5!important;
-  font-size:14px;
-  transition:.2s;
-}
-
-.menu-btn:hover{
-  background:#214d73!important;
-  color:#fff!important;
-}
-
-.panel{
-  background:#fff!important;
-  border:1px solid #e3eaf1;
-  border-radius:10px;
-  padding:22px;
-  box-shadow:0 2px 8px rgba(20,50,80,.045);
-}
-
-input,textarea,select{
-  width:100%;
-  border:1px solid #d4dee8;
-  border-radius:7px;
-  padding:11px 12px;
-  margin-top:6px;
-  background:#fff;
-  color:#26394d;
-  outline:none;
-}
-
-input:focus,textarea:focus,select:focus{
-  border-color:#3979ad;
-  box-shadow:0 0 0 3px rgba(57,121,173,.12);
-}
-
-label{
-  color:#344b61;
-  font-size:14px;
-}
-
-.primary{
-  background:#205d8c!important;
-  color:white!important;
-  padding:11px 18px;
-  border-radius:7px;
-  font-size:14px;
-  font-weight:600;
-  transition:.2s;
-}
-
+body{font-family:Arial,Helvetica,sans-serif!important;background:#f3f6fa!important;color:#243447}
+.sidebar{background:#102f50!important;min-height:100vh;border-right:1px solid #244765}
+.menu-btn{width:100%;text-align:left;padding:12px 15px;border-radius:7px;color:#dce9f5!important;font-size:14px;transition:.2s}
+.menu-btn:hover{background:#214d73!important;color:#fff!important}
+.panel{background:#fff!important;border:1px solid #e3eaf1;border-radius:10px;padding:22px;box-shadow:0 2px 8px rgba(20,50,80,.045)}
+input,textarea,select{width:100%;border:1px solid #d4dee8;border-radius:7px;padding:11px 12px;margin-top:6px;background:#fff;color:#26394d;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#3979ad;box-shadow:0 0 0 3px rgba(57,121,173,.12)}
+label{color:#344b61;font-size:14px}
+.primary{background:#205d8c!important;color:white!important;padding:11px 18px;border-radius:7px;font-size:14px;font-weight:600;transition:.2s}
 .primary:hover{background:#17466e!important}
 .primary:disabled{opacity:.5;cursor:not-allowed}
-
-.secondary{
-  background:#eaf1f7!important;
-  color:#205d8c!important;
-  padding:9px 13px;
-  border-radius:7px;
-  font-size:14px;
-}
-
+.secondary{background:#eaf1f7!important;color:#205d8c!important;padding:9px 13px;border-radius:7px;font-size:14px}
 .secondary:hover{background:#dce8f2!important}
-
-th,td{
-  vertical-align:middle;
-  padding:12px;
-}
-
-thead{
-  background:#edf3f8!important;
-  color:#294761!important;
-}
-
+th,td{vertical-align:middle;padding:12px}
+thead{background:#edf3f8!important;color:#294761!important}
 tbody tr:hover{background:#f0f5fa!important}
 table{border-collapse:collapse}
 tbody tr{border-bottom:1px solid #e9eef3}
-
-#logoutBtn{
-  background:#8b3c42!important;
-  color:white!important;
-  transition:.2s;
-}
-
+#logoutBtn{background:#8b3c42!important;color:white!important;transition:.2s}
 #logoutBtn:hover{background:#713037!important}
-
-.dashboard-heading{
-  background:linear-gradient(115deg,#102f50,#28658f)!important;
-  color:white!important;
-  border-radius:10px;
-  padding:25px 28px;
-  margin-bottom:25px;
-}
-
+.dashboard-heading{background:linear-gradient(115deg,#102f50,#28658f)!important;color:white!important;border-radius:10px;padding:25px 28px;margin-bottom:25px}
 .dashboard-heading p{color:#d7e7f4!important}
-
-[class*="bg-green"],
-[class*="bg-emerald"],
-[class*="bg-lime"],
-[class*="bg-teal"]{
-  background-color:#eaf2f9!important;
-}
-
-[class*="text-green"],
-[class*="text-emerald"],
-[class*="text-lime"],
-[class*="text-teal"]{
-  color:#205d8c!important;
-}
-
-[class*="border-green"],
-[class*="border-emerald"],
-[class*="border-lime"],
-[class*="border-teal"]{
-  border-color:#b9d0e3!important;
-}
-
-@media(max-width:767px){
-  .sidebar{min-height:auto}
-  main{padding:16px!important}
-  .panel{padding:16px}
-  .dashboard-heading{padding:20px}
-}
+[class*="bg-green"],[class*="bg-emerald"],[class*="bg-lime"],[class*="bg-teal"]{background-color:#eaf2f9!important}
+[class*="text-green"],[class*="text-emerald"],[class*="text-lime"],[class*="text-teal"]{color:#205d8c!important}
+[class*="border-green"],[class*="border-emerald"],[class*="border-lime"],[class*="border-teal"]{border-color:#b9d0e3!important}
+@media(max-width:767px){.sidebar{min-height:auto}main{padding:16px!important}.panel{padding:16px}.dashboard-heading{padding:20px}}
 </style>
 </head>
 
@@ -172,10 +59,7 @@ tbody tr{border-bottom:1px solid #e9eef3}
         <div class="text-xs text-blue-200 mt-1">MANGGAR BARU</div>
       </div>
     </div>
-
-    <p class="text-xs text-blue-200 mt-4 leading-relaxed">
-      Pusat Informasi dan Perdagangan TPI Manggar Balikpapan
-    </p>
+    <p class="text-xs text-blue-200 mt-4 leading-relaxed">Pusat Informasi dan Perdagangan TPI Manggar Balikpapan</p>
   </div>
 
   <div class="mb-6 border-b border-blue-800 pb-5">
@@ -184,84 +68,40 @@ tbody tr{border-bottom:1px solid #e9eef3}
   </div>
 
   <nav id="navigation" class="space-y-2"></nav>
-
-  <button id="logoutBtn" class="mt-8 w-full text-left p-3 rounded-lg">
-    Keluar
-  </button>
+  <button id="logoutBtn" class="mt-8 w-full text-left p-3 rounded-lg">Keluar</button>
 </aside>
 
 <main class="flex-1 p-5 md:p-8">
 
 <header class="dashboard-heading">
-  <p class="text-xs font-semibold tracking-widest uppercase mb-2">
-    TEMPAT PELELANGAN IKAN MANGGAR BARU
-  </p>
-  <h1 id="pageTitle" class="text-2xl md:text-3xl font-bold">
-    Dashboard
-  </h1>
-  <p class="text-sm mt-2">
-    Pusat Informasi dan Perdagangan TPI Manggar Balikpapan
-  </p>
+  <p class="text-xs font-semibold tracking-widest uppercase mb-2">TEMPAT PELELANGAN IKAN MANGGAR BARU</p>
+  <h1 id="pageTitle" class="text-2xl md:text-3xl font-bold">Dashboard</h1>
+  <p class="text-sm mt-2">Pusat Informasi dan Perdagangan TPI Manggar Balikpapan</p>
 </header>
 
 <div id="notice" class="hidden mb-5 p-4 rounded-xl"></div>
 
 <section id="homeSection">
   <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-7">
-    <div class="panel">
-      <p class="text-slate-500 text-sm">Jenis pengguna</p>
-      <h2 id="roleCard" class="text-xl font-bold mt-2">-</h2>
-    </div>
-
-    <div class="panel">
-      <p class="text-slate-500 text-sm">Status akun</p>
-      <h2 class="text-xl font-bold text-blue-700 mt-2">Aktif</h2>
-    </div>
-
-    <div class="panel">
-      <p class="text-slate-500 text-sm">Tanggal akses</p>
-      <h2 id="today" class="text-xl font-bold mt-2">-</h2>
-    </div>
+    <div class="panel"><p class="text-slate-500 text-sm">Jenis pengguna</p><h2 id="roleCard" class="text-xl font-bold mt-2">-</h2></div>
+    <div class="panel"><p class="text-slate-500 text-sm">Status akun</p><h2 class="text-xl font-bold text-blue-700 mt-2">Aktif</h2></div>
+    <div class="panel"><p class="text-slate-500 text-sm">Tanggal akses</p><h2 id="today" class="text-xl font-bold mt-2">-</h2></div>
   </div>
-
   <div class="panel">
     <h2 class="font-bold text-lg mb-2">Selamat datang!</h2>
-    <p class="text-slate-600">
-      Gunakan menu navigasi untuk mengakses fitur sesuai hak akses akun Anda.
-    </p>
+    <p class="text-slate-600">Gunakan menu navigasi untuk mengakses fitur sesuai hak akses akun Anda.</p>
   </div>
 </section>
 
 <section id="landingSection" class="hidden">
   <div class="panel max-w-3xl">
     <h2 class="text-xl font-bold mb-5">Input Hasil Tangkapan</h2>
-
     <form id="landingForm" class="space-y-4">
-      <div>
-        <label class="font-medium">Nama kapal / nelayan</label>
-        <input id="boat" required placeholder="Masukkan nama kapal atau nelayan">
-      </div>
-
-      <div>
-        <label class="font-medium">Jenis ikan</label>
-        <input id="fish" required placeholder="Contoh: Ikan Tongkol">
-      </div>
-
-      <div>
-        <label class="font-medium">Berat total (kg)</label>
-        <input id="weight" type="number" min="0.01" step="0.01" required>
-      </div>
-
-      <div>
-        <label class="font-medium">Tanggal pendaratan</label>
-        <input id="landingDate" type="date" required>
-      </div>
-
-      <div>
-        <label class="font-medium">Catatan</label>
-        <textarea id="notes" rows="3" placeholder="Catatan tambahan (opsional)"></textarea>
-      </div>
-
+      <div><label class="font-medium">Nama kapal / nelayan</label><input id="boat" required placeholder="Masukkan nama kapal atau nelayan"></div>
+      <div><label class="font-medium">Jenis ikan</label><input id="fish" required placeholder="Contoh: Ikan Tongkol"></div>
+      <div><label class="font-medium">Berat total (kg)</label><input id="weight" type="number" min="0.01" step="0.01" required></div>
+      <div><label class="font-medium">Tanggal pendaratan</label><input id="landingDate" type="date" required></div>
+      <div><label class="font-medium">Catatan</label><textarea id="notes" rows="3" placeholder="Catatan tambahan (opsional)"></textarea></div>
       <button class="primary" type="submit">Simpan Hasil Tangkapan</button>
     </form>
   </div>
@@ -272,25 +112,16 @@ tbody tr{border-bottom:1px solid #e9eef3}
     <div class="flex flex-wrap justify-between gap-3 mb-5">
       <div>
         <h2 class="text-xl font-bold">Data Hasil Tangkapan</h2>
-        <p class="text-sm text-slate-500 mt-1">
-          Ringkasan berat awal, jumlah alokasi, dan sisa hasil tangkapan.
-        </p>
+        <p class="text-sm text-slate-500 mt-1">Ringkasan berat awal, jumlah alokasi, dan sisa hasil tangkapan.</p>
       </div>
       <button class="primary" onclick="loadLandings()">Muat Ulang</button>
     </div>
-
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead>
-          <tr>
-            <th>Tanggal</th>
-            <th>Kapal / Nelayan</th>
-            <th>Jenis Ikan</th>
-            <th>Berat Awal</th>
-            <th>Sudah Diambil</th>
-            <th>Sisa Tersedia</th>
-          </tr>
-        </thead>
+        <thead><tr>
+          <th>Tanggal</th><th>Kapal / Nelayan</th><th>Jenis Ikan</th>
+          <th>Berat Awal</th><th>Sudah Diambil</th><th>Sisa Tersedia</th>
+        </tr></thead>
         <tbody id="landingRows"></tbody>
       </table>
     </div>
@@ -303,17 +134,9 @@ tbody tr{border-bottom:1px solid #e9eef3}
       <h2 class="text-xl font-bold">Persetujuan Akun Pedagang</h2>
       <button class="primary" onclick="loadUsers()">Muat Ulang</button>
     </div>
-
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead>
-          <tr>
-            <th>Nama</th>
-            <th>WhatsApp</th>
-            <th>Status</th>
-            <th>Tindakan</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Nama</th><th>WhatsApp</th><th>Status</th><th>Tindakan</th></tr></thead>
         <tbody id="userRows"></tbody>
       </table>
     </div>
@@ -322,40 +145,17 @@ tbody tr{border-bottom:1px solid #e9eef3}
 
 <section id="traderSection" class="hidden">
   <div class="grid sm:grid-cols-2 gap-5 mb-5">
-    <div class="panel">
-      <p class="text-sm text-slate-500">Total Ikan yang Saya Ambil</p>
-      <h2 id="totalMyAllocation" class="text-3xl font-bold text-blue-700 mt-2">0 kg</h2>
-    </div>
-
-    <div class="panel">
-      <p class="text-sm text-slate-500">Jumlah Alokasi</p>
-      <h2 id="countMyAllocation" class="text-3xl font-bold mt-2">0</h2>
-    </div>
+    <div class="panel"><p class="text-sm text-slate-500">Total Ikan yang Saya Ambil</p><h2 id="totalMyAllocation" class="text-3xl font-bold text-blue-700 mt-2">0 kg</h2></div>
+    <div class="panel"><p class="text-sm text-slate-500">Jumlah Alokasi</p><h2 id="countMyAllocation" class="text-3xl font-bold mt-2">0</h2></div>
   </div>
-
   <div class="panel">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
-      <div>
-        <h2 class="text-xl font-bold">Informasi Alokasi Saya</h2>
-        <p class="text-sm text-slate-500 mt-1">
-          Daftar ikan yang sudah dialokasikan kepada akun Anda.
-        </p>
-      </div>
+      <div><h2 class="text-xl font-bold">Informasi Alokasi Saya</h2><p class="text-sm text-slate-500 mt-1">Daftar ikan yang sudah dialokasikan kepada akun Anda.</p></div>
       <button class="primary" onclick="loadTraderInfo()">Muat Ulang</button>
     </div>
-
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead>
-          <tr>
-            <th>Tanggal Alokasi</th>
-            <th>Nama Ikan</th>
-            <th>Kapal / Nelayan</th>
-            <th>Jumlah Diambil</th>
-            <th>Status Produk</th>
-            <th>Tindakan</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Tanggal Alokasi</th><th>Nama Ikan</th><th>Kapal / Nelayan</th><th>Jumlah Diambil</th><th>Status Produk</th><th>Tindakan</th></tr></thead>
         <tbody id="myAllocationRows"></tbody>
       </table>
     </div>
@@ -365,29 +165,15 @@ tbody tr{border-bottom:1px solid #e9eef3}
 <section id="allocationsSection" class="hidden">
   <div class="panel">
     <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
-      <div>
-        <h2 class="text-xl font-bold">Hasil Tangkapan Tersedia</h2>
-        <p class="text-sm text-slate-500 mt-1">
-          Pilih hasil tangkapan dan masukkan jumlah yang ingin dialokasikan.
-        </p>
-      </div>
+      <div><h2 class="text-xl font-bold">Hasil Tangkapan Tersedia</h2><p class="text-sm text-slate-500 mt-1">Pilih hasil tangkapan dan masukkan jumlah yang ingin dialokasikan.</p></div>
       <button class="primary" onclick="loadAvailableLandings()">Muat Ulang</button>
     </div>
-
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead>
-          <tr>
-            <th>Tanggal</th>
-            <th>Kapal / Nelayan</th>
-            <th>Jenis Ikan</th>
-            <th>Berat Awal</th>
-            <th>Sudah Diambil</th>
-            <th>Sisa Tersedia</th>
-            <th>Jumlah Ambil (kg)</th>
-            <th>Tindakan</th>
-          </tr>
-        </thead>
+        <thead><tr>
+          <th>Tanggal</th><th>Kapal / Nelayan</th><th>Jenis Ikan</th><th>Berat Awal</th>
+          <th>Sudah Diambil</th><th>Sisa Tersedia</th><th>Jumlah Ambil (kg)</th><th>Tindakan</th>
+        </tr></thead>
         <tbody id="allocationRows"></tbody>
       </table>
     </div>
@@ -397,27 +183,12 @@ tbody tr{border-bottom:1px solid #e9eef3}
 <section id="productsSection" class="hidden">
   <div class="panel">
     <div class="flex justify-between items-center gap-3 mb-5">
-      <div>
-        <h2 class="text-xl font-bold">Produk Saya</h2>
-        <p class="text-sm text-slate-500">
-          Daftar produk yang sudah dibuat dari alokasi ikan.
-        </p>
-      </div>
+      <div><h2 class="text-xl font-bold">Produk Saya</h2><p class="text-sm text-slate-500">Daftar produk yang sudah dibuat dari alokasi ikan.</p></div>
       <button class="primary" onclick="loadMyProducts()">Muat Ulang</button>
     </div>
-
     <div class="overflow-x-auto">
       <table class="w-full text-sm text-left">
-        <thead>
-          <tr>
-            <th>Nama Ikan</th>
-            <th>Ukuran</th>
-            <th>Kondisi</th>
-            <th>Harga/kg</th>
-            <th>Stok</th>
-            <th>Status</th>
-          </tr>
-        </thead>
+        <thead><tr><th>Nama Ikan</th><th>Ukuran</th><th>Kondisi</th><th>Harga/kg</th><th>Stok</th><th>Status</th></tr></thead>
         <tbody id="productRows"></tbody>
       </table>
     </div>
@@ -428,60 +199,19 @@ tbody tr{border-bottom:1px solid #e9eef3}
   <div class="panel max-w-2xl">
     <h2 class="text-xl font-bold mb-2">Jadikan Produk</h2>
     <p id="productAllocationInfo" class="text-sm text-slate-500 mb-5"></p>
-
     <form id="productForm" class="space-y-4">
       <input type="hidden" id="productAllocationId">
-
-      <div>
-        <label class="font-medium">Nama hasil tangkapan</label>
-        <input id="productFish" readonly>
-      </div>
-
-      <div>
-        <label class="font-medium">Ukuran</label>
-        <select id="productCategory" required>
-          <option value="">Pilih ukuran</option>
-          <option value="Kecil">Kecil</option>
-          <option value="Sedang">Sedang</option>
-          <option value="Besar">Besar</option>
-          <option value="Sangat Besar">Sangat Besar</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="font-medium">Harga per kg (Rp)</label>
-        <input id="productPrice" type="number" min="1" step="1" required>
-      </div>
-
-      <div>
-        <label class="font-medium">Kondisi hasil tangkapan</label>
-        <select id="productCondition" required>
-          <option value="">Pilih kondisi</option>
-          <option value="Segar">Segar</option>
-          <option value="Beku">Beku</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="font-medium">Deskripsi produk</label>
-        <textarea id="productDescription" rows="3"></textarea>
-      </div>
-
-      <div>
-        <label class="font-medium">Foto produk</label>
-        <input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-        <p class="text-xs text-slate-500 mt-1">
-          Format JPG, PNG, WEBP. Maksimal 20 MB.
-        </p>
-      </div>
-
-      <div class="rounded-lg bg-blue-50 p-4">
-        <p class="text-sm text-blue-800">
-          Stok awal produk otomatis mengikuti jumlah alokasi.
-        </p>
-        <p id="productStockInfo" class="font-bold text-blue-800 mt-2"></p>
-      </div>
-
+      <div><label class="font-medium">Nama hasil tangkapan</label><input id="productFish" readonly></div>
+      <div><label class="font-medium">Ukuran</label><select id="productCategory" required>
+        <option value="">Pilih ukuran</option><option value="Kecil">Kecil</option><option value="Sedang">Sedang</option><option value="Besar">Besar</option><option value="Sangat Besar">Sangat Besar</option>
+      </select></div>
+      <div><label class="font-medium">Harga per kg (Rp)</label><input id="productPrice" type="number" min="1" step="1" required></div>
+      <div><label class="font-medium">Kondisi hasil tangkapan</label><select id="productCondition" required>
+        <option value="">Pilih kondisi</option><option value="Segar">Segar</option><option value="Beku">Beku</option>
+      </select></div>
+      <div><label class="font-medium">Deskripsi produk</label><textarea id="productDescription" rows="3"></textarea></div>
+      <div><label class="font-medium">Foto produk</label><input id="productPhoto" type="file" accept="image/jpeg,image/png,image/webp"><p class="text-xs text-slate-500 mt-1">Format JPG, PNG, WEBP. Maksimal 20 MB.</p></div>
+      <div class="rounded-lg bg-blue-50 p-4"><p class="text-sm text-blue-800">Stok awal produk otomatis mengikuti jumlah alokasi.</p><p id="productStockInfo" class="font-bold text-blue-800 mt-2"></p></div>
       <div class="flex flex-wrap gap-3">
         <button class="primary" type="submit" id="saveProductBtn">Simpan Produk</button>
         <button class="secondary" type="button" onclick="cancelProductForm()">Batal</button>
@@ -494,93 +224,52 @@ tbody tr{border-bottom:1px solid #e9eef3}
 </div>
 
 <script>
+/* KONFIGURASI SUPABASE */
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
 
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXMiLCJyZWYiOiJtYXNwcWNkbXduYXF1cHRuZGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
 
 const BUCKET_NAME = "hasil foto tangkapan";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY,
-  {
-    auth:{
-      persistSession:true,
-      autoRefreshToken:true,
-      detectSessionInUrl:true
-    }
-  }
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
+  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
 
-let currentUser = null;
-let currentProfile = null;
-let selectedAllocation = null;
-let activeSection = "home";
+let currentUser=null;
+let currentProfile=null;
+let selectedAllocation=null;
+let activeSection="home";
 
-/* FORMAT TANGGAL TANPA TAHUN */
 function formatDateNoYear(value){
-  if(!value) return "-";
-
+  if(!value)return "-";
   let date;
-
-  if(typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)){
-    const parts = value.split("-");
-    date = new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
-  }else{
-    date = new Date(value);
-  }
-
-  if(Number.isNaN(date.getTime())) return "-";
-
-  return date.toLocaleDateString("id-ID",{
-    day:"numeric",
-    month:"long"
-  });
+  if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)){
+    const p=value.split("-");
+    date=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+  }else date=new Date(value);
+  if(Number.isNaN(date.getTime()))return "-";
+  return date.toLocaleDateString("id-ID",{day:"numeric",month:"long"});
 }
 
-/* FORMAT TANGGAL UNTUK INPUT */
 function getLocalDateValue(){
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth()+1).padStart(2,"0");
-  const day = String(now.getDate()).padStart(2,"0");
-  return `${year}-${month}-${day}`;
+  const now=new Date();
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 }
 
 function showNotice(message,type="success"){
   const box=document.getElementById("notice");
-
   box.textContent=message;
-
-  box.className="mb-5 p-4 rounded-xl "+
-    (type==="error"
-      ?"bg-red-100 text-red-700"
-      :"bg-blue-100 text-blue-800");
-
+  box.className="mb-5 p-4 rounded-xl "+(type==="error"?"bg-red-100 text-red-700":"bg-blue-100 text-blue-800");
   box.classList.remove("hidden");
 }
 
 function hideSections(){
-  [
-    "homeSection",
-    "landingSection",
-    "landingsSection",
-    "usersSection",
-    "traderSection",
-    "allocationsSection",
-    "productsSection",
-    "productFormSection"
-  ].forEach(id=>{
-    document.getElementById(id).classList.add("hidden");
-  });
+  ["homeSection","landingSection","landingsSection","usersSection","traderSection","allocationsSection","productsSection","productFormSection"].forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
 
-/* MENAMPILKAN MENU DAN MENCATAT MENU AKTIF */
 function showSection(name,title){
   hideSections();
-
   activeSection=name;
-
   document.getElementById(name+"Section").classList.remove("hidden");
   document.getElementById("pageTitle").textContent=title;
   document.getElementById("notice").classList.add("hidden");
@@ -588,95 +277,58 @@ function showSection(name,title){
 
 function addMenu(label,section,title,callback){
   const btn=document.createElement("button");
-
   btn.className="menu-btn";
   btn.textContent=label;
-
-  btn.onclick=()=>{
-    showSection(section,title);
-    if(callback) callback();
-  };
-
+  btn.onclick=()=>{showSection(section,title);if(callback)callback();};
   document.getElementById("navigation").appendChild(btn);
 }
 
 function roleLabel(role){
-  return {
-    admin:"Administrator",
-    tpi_staff:"Petugas TPI",
-    trader:"Pedagang"
-  }[role]||role;
+  return {admin:"Administrator",tpi_staff:"Petugas TPI",trader:"Pedagang"}[role]||role;
 }
 
-/* INISIALISASI DASHBOARD */
 async function initialize(){
   try{
     const {data,error}=await db.auth.getSession();
-
-    if(error) throw error;
-
-    if(!data.session){
-      window.location.replace("login.html");
-      return;
-    }
+    if(error)throw error;
+    if(!data.session){window.location.replace("login.html");return;}
 
     currentUser=data.session.user;
 
-    const {data:profile,error:profileError}=await db
-      .from("profiles")
+    const {data:profile,error:profileError}=await db.from("profiles")
       .select("id,full_name,role,is_approved")
-      .eq("id",currentUser.id)
-      .maybeSingle();
+      .eq("id",currentUser.id).maybeSingle();
 
-    if(profileError) throw profileError;
-
-    if(!profile){
-      showNotice("Profil akun tidak ditemukan. Hubungi Admin TPI.","error");
-      return;
-    }
+    if(profileError)throw profileError;
+    if(!profile){showNotice("Profil akun tidak ditemukan. Hubungi Admin TPI.","error");return;}
 
     currentProfile=profile;
 
     if(!["admin","tpi_staff","trader"].includes(profile.role)){
-      showNotice("Role akun tidak dikenali.","error");
-      return;
+      showNotice("Role akun tidak dikenali.","error");return;
     }
 
-    if(profile.role==="trader" && profile.is_approved!==true){
+    if(profile.role==="trader"&&profile.is_approved!==true){
       showNotice("Akun pedagang belum disetujui Admin.","error");
       await db.auth.signOut();
-
-      setTimeout(()=>{
-        window.location.replace("login.html");
-      },2500);
-
+      setTimeout(()=>window.location.replace("login.html"),2500);
       return;
     }
 
-    document.getElementById("userName").textContent=
-      profile.full_name||"Pengguna";
-
-    document.getElementById("userRole").textContent=
-      roleLabel(profile.role);
-
-    document.getElementById("roleCard").textContent=
-      roleLabel(profile.role);
-
-    document.getElementById("today").textContent=
-      formatDateNoYear(new Date());
+    document.getElementById("userName").textContent=profile.full_name||"Pengguna";
+    document.getElementById("userRole").textContent=roleLabel(profile.role);
+    document.getElementById("roleCard").textContent=roleLabel(profile.role);
+    document.getElementById("today").textContent=formatDateNoYear(new Date());
 
     setupNavigation(profile.role);
-
   }catch(err){
     showNotice("Terjadi kesalahan: "+err.message,"error");
   }
 }
 
-/* NAVIGASI SESUAI ROLE */
 function setupNavigation(role){
   const nav=document.getElementById("navigation");
   nav.innerHTML="";
-
   addMenu("Beranda","home","Dashboard");
 
   if(role==="admin"){
@@ -702,8 +354,7 @@ document.getElementById("landingForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
   if(!currentUser||!currentProfile||currentProfile.role!=="tpi_staff"){
-    showNotice("Hanya Petugas TPI yang dapat mencatat hasil tangkapan.","error");
-    return;
+    showNotice("Hanya Petugas TPI yang dapat mencatat hasil tangkapan.","error");return;
   }
 
   const record={
@@ -716,22 +367,16 @@ document.getElementById("landingForm").addEventListener("submit",async event=>{
   };
 
   const {error}=await db.from("landings").insert(record);
-
-  if(error){
-    showNotice("Gagal menyimpan data: "+error.message,"error");
-    return;
-  }
+  if(error){showNotice("Gagal menyimpan data: "+error.message,"error");return;}
 
   showNotice("Hasil tangkapan berhasil disimpan!");
-
   document.getElementById("landingForm").reset();
   document.getElementById("landingDate").value=getLocalDateValue();
 });
 
-/* DATA HASIL TANGKAPAN: BERAT AWAL, SUDAH DIAMBIL, DAN SISA */
+/* DATA HASIL TANGKAPAN */
 async function loadLandings(){
   const tbody=document.getElementById("landingRows");
-
   tbody.innerHTML='<tr><td colspan="6" class="p-4">Memuat data...</td></tr>';
 
   const {data,error}=await db.rpc("get_landings_allocation_summary");
@@ -748,7 +393,6 @@ async function loadLandings(){
   }
 
   tbody.innerHTML="";
-
   data.forEach(item=>{
     const tr=document.createElement("tr");
     tr.className="border-b";
@@ -766,24 +410,13 @@ async function loadLandings(){
       const td=document.createElement("td");
       td.className="p-3";
       td.textContent=value;
-
-      if(index===4){
-        td.classList.add("text-blue-700","font-semibold");
-      }
-
+      if(index===4)td.classList.add("text-blue-700","font-semibold");
       if(index===5){
         td.classList.add("font-bold");
-
-        if(Number(item.remaining_kg)<=0){
-          td.classList.add("text-red-600");
-        }else{
-          td.classList.add("text-blue-700");
-        }
+        td.classList.add(Number(item.remaining_kg)<=0?"text-red-600":"text-blue-700");
       }
-
       tr.appendChild(td);
     });
-
     tbody.appendChild(tr);
   });
 }
@@ -791,102 +424,70 @@ async function loadLandings(){
 /* PERSETUJUAN PEDAGANG */
 async function loadUsers(){
   const tbody=document.getElementById("userRows");
-
   tbody.innerHTML='<tr><td colspan="4" class="p-4">Memuat akun...</td></tr>';
 
   const {data,error}=await db.from("profiles")
     .select("id,full_name,whatsapp,role,is_approved")
-    .eq("role","trader")
-    .order("created_at",{ascending:false});
+    .eq("role","trader").order("created_at",{ascending:false});
 
   if(error){
     tbody.innerHTML='<tr><td colspan="4" class="p-4 text-red-600">Gagal memuat akun.</td></tr>';
-    showNotice(error.message,"error");
-    return;
+    showNotice(error.message,"error");return;
   }
 
   if(!data||!data.length){
-    tbody.innerHTML='<tr><td colspan="4" class="p-4">Belum ada pendaftaran pedagang.</td></tr>';
-    return;
+    tbody.innerHTML='<tr><td colspan="4" class="p-4">Belum ada pendaftaran pedagang.</td></tr>';return;
   }
 
   tbody.innerHTML="";
-
   data.forEach(profile=>{
     const tr=document.createElement("tr");
     tr.className="border-b";
 
-    [
-      profile.full_name||"-",
-      profile.whatsapp||"-",
-      profile.is_approved?"Disetujui":"Menunggu persetujuan"
-    ].forEach(value=>{
-      const td=document.createElement("td");
-      td.className="p-3";
-      td.textContent=value;
-      tr.appendChild(td);
+    [profile.full_name||"-",profile.whatsapp||"-",profile.is_approved?"Disetujui":"Menunggu persetujuan"].forEach(value=>{
+      const td=document.createElement("td");td.className="p-3";td.textContent=value;tr.appendChild(td);
     });
 
-    const action=document.createElement("td");
-    action.className="p-3";
-
+    const action=document.createElement("td");action.className="p-3";
     if(!profile.is_approved){
       const btn=document.createElement("button");
-      btn.className="primary text-sm";
-      btn.textContent="Setujui";
-      btn.onclick=()=>approveTrader(profile.id);
-      action.appendChild(btn);
-    }else{
-      action.textContent="Selesai";
-    }
+      btn.className="primary text-sm";btn.textContent="Setujui";
+      btn.onclick=()=>approveTrader(profile.id);action.appendChild(btn);
+    }else action.textContent="Selesai";
 
-    tr.appendChild(action);
-    tbody.appendChild(tr);
+    tr.appendChild(action);tbody.appendChild(tr);
   });
 }
 
 async function approveTrader(id){
-  if(!currentProfile||currentProfile.role!=="admin") return;
+  if(!currentProfile||currentProfile.role!=="admin")return;
+  if(!confirm("Setujui akun pedagang ini?"))return;
 
-  if(!confirm("Setujui akun pedagang ini?")) return;
-
-  const {error}=await db.from("profiles")
-    .update({is_approved:true})
-    .eq("id",id);
-
-  if(error){
-    showNotice("Gagal menyetujui akun: "+error.message,"error");
-    return;
-  }
-
+  const {error}=await db.from("profiles").update({is_approved:true}).eq("id",id);
+  if(error){showNotice("Gagal menyetujui akun: "+error.message,"error");return;}
   showNotice("Akun pedagang berhasil disetujui.");
   await loadUsers();
 }
 
-/* DAFTAR HASIL TANGKAPAN YANG TERSEDIA */
+/* HASIL TANGKAPAN TERSEDIA */
 async function loadAvailableLandings(){
   const tbody=document.getElementById("allocationRows");
-
   tbody.innerHTML='<tr><td colspan="8" class="p-4">Memuat data hasil tangkapan...</td></tr>';
 
   const {data,error}=await db.rpc("get_available_landings");
 
   if(error){
     tbody.innerHTML='<tr><td colspan="8" class="p-4 text-red-600">Gagal memuat data.</td></tr>';
-    showNotice("Gagal mengambil data alokasi: "+error.message,"error");
-    return;
+    showNotice("Gagal mengambil data alokasi: "+error.message,"error");return;
   }
 
   if(!data||!data.length){
-    tbody.innerHTML='<tr><td colspan="8" class="p-4">Belum ada hasil tangkapan yang tersedia.</td></tr>';
-    return;
+    tbody.innerHTML='<tr><td colspan="8" class="p-4">Belum ada hasil tangkapan yang tersedia.</td></tr>';return;
   }
 
   tbody.innerHTML="";
-
   data.forEach(item=>{
-    const tr=document.createElement("tr");
-    tr.className="border-b";
+    const tr=document.createElement("tr");tr.className="border-b";
 
     [
       formatDateNoYear(item.landing_date),
@@ -896,89 +497,56 @@ async function loadAvailableLandings(){
       Number(item.allocated_kg).toLocaleString("id-ID")+" kg",
       Number(item.remaining_kg).toLocaleString("id-ID")+" kg"
     ].forEach((value,index)=>{
-      const td=document.createElement("td");
-      td.className="p-3";
-      td.textContent=value;
-
-      if(index===5){
-        td.classList.add("font-bold","text-blue-700");
-      }
-
+      const td=document.createElement("td");td.className="p-3";td.textContent=value;
+      if(index===5)td.classList.add("font-bold","text-blue-700");
       tr.appendChild(td);
     });
 
-    const inputCell=document.createElement("td");
-    inputCell.className="p-3";
-
+    const inputCell=document.createElement("td");inputCell.className="p-3";
     const input=document.createElement("input");
-    input.type="number";
-    input.min="0.01";
-    input.max=item.remaining_kg;
-    input.step="0.01";
-    input.placeholder="Jumlah kg";
+    input.type="number";input.min="0.01";input.max=item.remaining_kg;input.step="0.01";input.placeholder="Jumlah kg";
+    inputCell.appendChild(input);tr.appendChild(inputCell);
 
-    inputCell.appendChild(input);
-    tr.appendChild(inputCell);
-
-    const actionCell=document.createElement("td");
-    actionCell.className="p-3";
-
+    const actionCell=document.createElement("td");actionCell.className="p-3";
     const button=document.createElement("button");
-    button.className="primary text-sm whitespace-nowrap";
-    button.textContent="Ambil Ikan";
+    button.className="primary text-sm whitespace-nowrap";button.textContent="Ambil Ikan";
     button.onclick=()=>allocateLanding(item,input,button);
-
-    actionCell.appendChild(button);
-    tr.appendChild(actionCell);
+    actionCell.appendChild(button);tr.appendChild(actionCell);
     tbody.appendChild(tr);
   });
 }
 
-/* PROSES ALOKASI IKAN */
 async function allocateLanding(item,input,button){
   const amount=Number(input.value);
 
   if(!Number.isFinite(amount)||amount<=0){
-    showNotice("Masukkan jumlah kilogram lebih dari 0.","error");
-    input.focus();
-    return;
+    showNotice("Masukkan jumlah kilogram lebih dari 0.","error");input.focus();return;
   }
 
   if(amount>Number(item.remaining_kg)){
-    showNotice("Jumlah yang diminta melebihi sisa ikan yang tersedia.","error");
-    input.focus();
-    return;
+    showNotice("Jumlah yang diminta melebihi sisa ikan yang tersedia.","error");input.focus();return;
   }
 
   if(!currentUser||!currentProfile||currentProfile.role!=="trader"){
-    showNotice("Fitur ini hanya untuk akun pedagang.","error");
-    return;
+    showNotice("Fitur ini hanya untuk akun pedagang.","error");return;
   }
 
-  if(!confirm("Anda akan mengambil "+amount+" kg "+item.fish_name+". Lanjutkan?")){
-    return;
-  }
+  if(!confirm("Anda akan mengambil "+amount+" kg "+item.fish_name+". Lanjutkan?"))return;
 
-  button.disabled=true;
-  button.textContent="Menyimpan...";
+  button.disabled=true;button.textContent="Menyimpan...";
 
   const {error}=await db.from("catch_allocations").insert({
-    landing_id:item.landing_id,
-    seller_id:currentUser.id,
-    allocated_kg:amount
+    landing_id:item.landing_id,seller_id:currentUser.id,allocated_kg:amount
   });
 
-  button.disabled=false;
-  button.textContent="Ambil Ikan";
+  button.disabled=false;button.textContent="Ambil Ikan";
 
   if(error){
     showNotice("Alokasi gagal: "+error.message,"error");
-    await loadAvailableLandings();
-    return;
+    await loadAvailableLandings();return;
   }
 
   showNotice("Berhasil mengambil "+amount+" kg "+item.fish_name+".");
-
   await loadAvailableLandings();
 }
 
@@ -991,26 +559,21 @@ async function loadTraderInfo(){
   tbody.innerHTML='<tr><td colspan="6" class="p-4">Memuat data alokasi...</td></tr>';
 
   if(!currentUser||!currentProfile||currentProfile.role!=="trader"){
-    showNotice("Informasi ini hanya tersedia untuk akun pedagang.","error");
-    return;
+    showNotice("Informasi ini hanya tersedia untuk akun pedagang.","error");return;
   }
 
   const {data,error}=await db.from("catch_allocations")
     .select("id,landing_id,allocated_kg,created_at")
-    .eq("seller_id",currentUser.id)
-    .order("created_at",{ascending:false});
+    .eq("seller_id",currentUser.id).order("created_at",{ascending:false});
 
   if(error){
     tbody.innerHTML='<tr><td colspan="6" class="p-4 text-red-600">Gagal memuat informasi alokasi.</td></tr>';
-    showNotice("Gagal membaca alokasi: "+error.message,"error");
-    return;
+    showNotice("Gagal membaca alokasi: "+error.message,"error");return;
   }
 
   if(!data||data.length===0){
-    totalElement.textContent="0 kg";
-    countElement.textContent="0";
-    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada ikan yang dialokasikan.</td></tr>';
-    return;
+    totalElement.textContent="0 kg";countElement.textContent="0";
+    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada ikan yang dialokasikan.</td></tr>';return;
   }
 
   const landingIds=[...new Set(data.map(item=>item.landing_id))];
@@ -1019,23 +582,16 @@ async function loadTraderInfo(){
     {data:landings,error:landingError},
     {data:listings,error:listingError}
   ]=await Promise.all([
-    db.from("landings")
-      .select("id,fish_name,boat_or_fisher,landing_date")
-      .in("id",landingIds),
-
-    db.from("listings")
-      .select("id,catch_allocation_id")
-      .eq("seller_id",currentUser.id)
+    db.from("landings").select("id,fish_name,boat_or_fisher,landing_date").in("id",landingIds),
+    db.from("listings").select("id,catch_allocation_id").eq("seller_id",currentUser.id)
   ]);
 
   if(landingError||listingError){
-    showNotice("Gagal membaca detail: "+(landingError||listingError).message,"error");
-    return;
+    showNotice("Gagal membaca detail: "+(landingError||listingError).message,"error");return;
   }
 
   const landingMap=new Map((landings||[]).map(item=>[item.id,item]));
   const productMap=new Map((listings||[]).map(item=>[item.catch_allocation_id,item]));
-
   const total=data.reduce((sum,item)=>sum+Number(item.allocated_kg||0),0);
 
   totalElement.textContent=total.toLocaleString("id-ID")+" kg";
@@ -1045,9 +601,7 @@ async function loadTraderInfo(){
   data.forEach(item=>{
     const landing=landingMap.get(item.landing_id)||{};
     const product=productMap.get(item.id);
-
-    const tr=document.createElement("tr");
-    tr.className="border-b";
+    const tr=document.createElement("tr");tr.className="border-b";
 
     [
       formatDateNoYear(item.created_at),
@@ -1056,55 +610,34 @@ async function loadTraderInfo(){
       Number(item.allocated_kg).toLocaleString("id-ID")+" kg",
       product?"Sudah menjadi produk":"Belum menjadi produk"
     ].forEach(value=>{
-      const td=document.createElement("td");
-      td.className="p-3";
-      td.textContent=value;
-      tr.appendChild(td);
+      const td=document.createElement("td");td.className="p-3";td.textContent=value;tr.appendChild(td);
     });
 
-    const action=document.createElement("td");
-    action.className="p-3";
+    const action=document.createElement("td");action.className="p-3";
 
     if(product){
-      const btn=document.createElement("button");
-      btn.className="secondary";
-      btn.textContent="Lihat Produk";
-
-      btn.onclick=()=>{
-        showSection("products","Produk Saya");
-        loadMyProducts();
-      };
-
+      const btn=document.createElement("button");btn.className="secondary";btn.textContent="Lihat Produk";
+      btn.onclick=()=>{showSection("products","Produk Saya");loadMyProducts();};
       action.appendChild(btn);
     }else{
-      const btn=document.createElement("button");
-      btn.className="primary text-sm whitespace-nowrap";
-      btn.textContent="Jadikan Produk";
-      btn.onclick=()=>openProductForm(item,landing);
+      const btn=document.createElement("button");btn.className="primary text-sm whitespace-nowrap";
+      btn.textContent="Jadikan Produk";btn.onclick=()=>openProductForm(item,landing);
       action.appendChild(btn);
     }
 
-    tr.appendChild(action);
-    tbody.appendChild(tr);
+    tr.appendChild(action);tbody.appendChild(tr);
   });
 }
 
 /* FORM JADIKAN PRODUK */
 function openProductForm(allocation,landing){
-  selectedAllocation={
-    ...allocation,
-    fish_name:landing.fish_name||"Hasil Tangkapan"
-  };
+  selectedAllocation={...allocation,fish_name:landing.fish_name||"Hasil Tangkapan"};
 
   document.getElementById("productForm").reset();
   document.getElementById("productAllocationId").value=allocation.id;
   document.getElementById("productFish").value=selectedAllocation.fish_name;
-
-  document.getElementById("productAllocationInfo").textContent=
-    "Alokasi: "+Number(allocation.allocated_kg).toLocaleString("id-ID")+" kg";
-
-  document.getElementById("productStockInfo").textContent=
-    "Stok produk: "+Number(allocation.allocated_kg).toLocaleString("id-ID")+" kg";
+  document.getElementById("productAllocationInfo").textContent="Alokasi: "+Number(allocation.allocated_kg).toLocaleString("id-ID")+" kg";
+  document.getElementById("productStockInfo").textContent="Stok produk: "+Number(allocation.allocated_kg).toLocaleString("id-ID")+" kg";
 
   showSection("productForm","Jadikan Produk");
 }
@@ -1121,38 +654,26 @@ document.getElementById("productForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
   if(!currentUser||!currentProfile||currentProfile.role!=="trader"||!selectedAllocation){
-    showNotice("Data alokasi tidak valid.","error");
-    return;
+    showNotice("Data alokasi tidak valid.","error");return;
   }
 
   const btn=document.getElementById("saveProductBtn");
-  btn.disabled=true;
-  btn.textContent="Memeriksa akun...";
-
+  btn.disabled=true;btn.textContent="Memeriksa akun...";
   let photoPath="";
 
   try{
     const {data:authData,error:authError}=await db.auth.getUser();
-
-    if(authError) throw authError;
-    if(!authData.user){
-      throw new Error("Sesi login tidak ditemukan. Silakan login ulang.");
-    }
+    if(authError)throw authError;
+    if(!authData.user)throw new Error("Sesi login tidak ditemukan. Silakan login ulang.");
 
     const loggedUser=authData.user;
 
     const {data:profile,error:profileError}=await db.from("profiles")
-      .select("id,role,is_approved")
-      .eq("id",loggedUser.id)
-      .single();
+      .select("id,role,is_approved").eq("id",loggedUser.id).single();
 
-    if(profileError) throw profileError;
+    if(profileError)throw profileError;
 
-    if(
-      profile.id!==loggedUser.id||
-      profile.role!=="trader"||
-      profile.is_approved!==true
-    ){
+    if(profile.id!==loggedUser.id||profile.role!=="trader"||profile.is_approved!==true){
       throw new Error("Akun bukan pedagang yang sudah disetujui.");
     }
 
@@ -1160,61 +681,40 @@ document.getElementById("productForm").addEventListener("submit",async event=>{
     const condition=document.getElementById("productCondition").value;
     const price=Number(document.getElementById("productPrice").value);
 
-    if(!["Kecil","Sedang","Besar","Sangat Besar"].includes(category)){
-      throw new Error("Silakan pilih ukuran produk.");
-    }
-
-    if(!["Segar","Beku"].includes(condition)){
-      throw new Error("Pilih kondisi Segar atau Beku.");
-    }
-
-    if(!Number.isFinite(price)||price<=0){
-      throw new Error("Harga produk harus lebih dari 0.");
-    }
+    if(!["Kecil","Sedang","Besar","Sangat Besar"].includes(category))throw new Error("Silakan pilih ukuran produk.");
+    if(!["Segar","Beku"].includes(condition))throw new Error("Pilih kondisi Segar atau Beku.");
+    if(!Number.isFinite(price)||price<=0)throw new Error("Harga produk harus lebih dari 0.");
 
     const {data:allocation,error:allocationError}=await db.from("catch_allocations")
       .select("id,seller_id,allocated_kg")
-      .eq("id",selectedAllocation.id)
-      .eq("seller_id",loggedUser.id)
-      .single();
+      .eq("id",selectedAllocation.id).eq("seller_id",loggedUser.id).single();
 
-    if(allocationError) throw allocationError;
+    if(allocationError)throw allocationError;
 
     const file=document.getElementById("productPhoto").files[0];
 
     if(file){
       btn.textContent="Mengunggah foto...";
-
-      if(file.size>20*1024*1024){
-        throw new Error("Ukuran foto maksimal 20 MB.");
-      }
-
-      if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-        throw new Error("Format foto harus JPG, PNG, atau WEBP.");
-      }
+      if(file.size>20*1024*1024)throw new Error("Ukuran foto maksimal 20 MB.");
+      if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw new Error("Format foto harus JPG, PNG, atau WEBP.");
 
       const ext=file.name.split(".").pop().toLowerCase();
       const path="trader/"+loggedUser.id+"/"+crypto.randomUUID()+"."+ext;
 
-      const {error:uploadError}=await db.storage
-        .from(BUCKET_NAME)
-        .upload(path,file,{
-          cacheControl:"3600",
-          upsert:false,
-          contentType:file.type
-        });
+      const {error:uploadError}=await db.storage.from(BUCKET_NAME).upload(path,file,{
+        cacheControl:"3600",upsert:false,contentType:file.type
+      });
 
-      if(uploadError) throw uploadError;
-
+      if(uploadError)throw uploadError;
       photoPath=path;
     }
 
     const product={
       seller_id:loggedUser.id,
       fish_name:selectedAllocation.fish_name,
-      category:category,
+      category,
       description:document.getElementById("productDescription").value.trim(),
-      condition:condition,
+      condition,
       price_per_kg:price,
       stock_kg:Number(allocation.allocated_kg),
       total_sold:0,
@@ -1225,91 +725,58 @@ document.getElementById("productForm").addEventListener("submit",async event=>{
 
     btn.textContent="Menyimpan produk...";
 
-    const {data:savedProduct,error:insertError}=await db.from("listings")
-      .insert(product)
-      .select()
-      .single();
+    const {error:insertError}=await db.from("listings").insert(product);
 
     if(insertError){
-      console.error("DETAIL INSERT PRODUK:",insertError);
-
-      if(photoPath){
-        await db.storage.from(BUCKET_NAME).remove([photoPath]);
-      }
-
+      if(photoPath)await db.storage.from(BUCKET_NAME).remove([photoPath]);
       throw insertError;
     }
 
-    showNotice(
-      "Produk berhasil dibuat! Stok "+
-      Number(allocation.allocated_kg).toLocaleString("id-ID")+" kg."
-    );
-
+    showNotice("Produk berhasil dibuat! Stok "+Number(allocation.allocated_kg).toLocaleString("id-ID")+" kg.");
     selectedAllocation=null;
     document.getElementById("productForm").reset();
-
     showSection("trader","Informasi Pedagang");
     await loadTraderInfo();
 
   }catch(err){
     console.error("KESALAHAN SIMPAN PRODUK:",err);
-
-    showNotice(
-      "Gagal membuat produk: "+(err.message||JSON.stringify(err)),
-      "error"
-    );
-
+    showNotice("Gagal membuat produk: "+(err.message||JSON.stringify(err)),"error");
   }finally{
-    btn.disabled=false;
-    btn.textContent="Simpan Produk";
+    btn.disabled=false;btn.textContent="Simpan Produk";
   }
 });
 
 /* PRODUK SAYA */
 async function loadMyProducts(){
   const tbody=document.getElementById("productRows");
-
   tbody.innerHTML='<tr><td colspan="6" class="p-4">Memuat produk...</td></tr>';
 
-  if(!currentUser){
-    showNotice("Sesi pengguna tidak ditemukan.","error");
-    return;
-  }
+  if(!currentUser){showNotice("Sesi pengguna tidak ditemukan.","error");return;}
 
   const {data,error}=await db.from("listings")
     .select("id,fish_name,category,condition,price_per_kg,stock_kg,status")
-    .eq("seller_id",currentUser.id)
-    .order("created_at",{ascending:false});
+    .eq("seller_id",currentUser.id).order("created_at",{ascending:false});
 
   if(error){
     tbody.innerHTML='<tr><td colspan="6" class="p-4 text-red-600">Gagal memuat produk.</td></tr>';
-    showNotice(error.message,"error");
-    return;
+    showNotice(error.message,"error");return;
   }
 
   if(!data||!data.length){
-    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada produk.</td></tr>';
-    return;
+    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada produk.</td></tr>';return;
   }
 
   tbody.innerHTML="";
-
   data.forEach(item=>{
-    const tr=document.createElement("tr");
-    tr.className="border-b";
+    const tr=document.createElement("tr");tr.className="border-b";
 
     [
-      item.fish_name,
-      item.category,
-      item.condition,
+      item.fish_name,item.category,item.condition,
       "Rp "+Number(item.price_per_kg).toLocaleString("id-ID"),
       Number(item.stock_kg).toLocaleString("id-ID")+" kg",
       item.status==="active"?"Aktif":"Nonaktif"
     ].forEach(value=>{
-      const td=document.createElement("td");
-      td.className="p-3";
-      td.textContent=value;
-      tr.appendChild(td);
+      const td=document.createElement("td");td.className="p-3";td.textContent=value;tr.appendChild(td);
     });
 
     tbody.appendChild(tr);
@@ -1322,20 +789,14 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{
   window.location.replace("login.html");
 });
 
-/* TANGGAL INPUT OTOMATIS */
+/* TANGGAL OTOMATIS */
 document.getElementById("landingDate").value=getLocalDateValue();
 
-/* PEMBARUAN DATA OTOMATIS SETIAP 10 DETIK */
+/* REFRESH OTOMATIS SETIAP 10 DETIK */
 setInterval(()=>{
-  if(document.hidden) return;
-
-  if(activeSection==="landings"){
-    loadLandings();
-  }
-
-  if(activeSection==="allocations"){
-    loadAvailableLandings();
-  }
+  if(document.hidden)return;
+  if(activeSection==="landings")loadLandings();
+  if(activeSection==="allocations")loadAvailableLandings();
 },10000);
 
 /* MULAI DASHBOARD */
