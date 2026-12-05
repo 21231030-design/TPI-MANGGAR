@@ -123,7 +123,6 @@ tbody tr{border-bottom:1px solid #e9eef3}
 
 .dashboard-heading p{color:#d7e7f4!important}
 
-/* Menghilangkan nuansa hijau */
 [class*="bg-green"],
 [class*="bg-emerald"],
 [class*="bg-lime"],
@@ -271,7 +270,12 @@ tbody tr{border-bottom:1px solid #e9eef3}
 <section id="landingsSection" class="hidden">
   <div class="panel">
     <div class="flex flex-wrap justify-between gap-3 mb-5">
-      <h2 class="text-xl font-bold">Data Hasil Tangkapan</h2>
+      <div>
+        <h2 class="text-xl font-bold">Data Hasil Tangkapan</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Ringkasan berat awal, jumlah alokasi, dan sisa hasil tangkapan.
+        </p>
+      </div>
       <button class="primary" onclick="loadLandings()">Muat Ulang</button>
     </div>
 
@@ -282,7 +286,9 @@ tbody tr{border-bottom:1px solid #e9eef3}
             <th>Tanggal</th>
             <th>Kapal / Nelayan</th>
             <th>Jenis Ikan</th>
-            <th>Berat (kg)</th>
+            <th>Berat Awal</th>
+            <th>Sudah Diambil</th>
+            <th>Sisa Tersedia</th>
           </tr>
         </thead>
         <tbody id="landingRows"></tbody>
@@ -490,7 +496,7 @@ tbody tr{border-bottom:1px solid #e9eef3}
 <script>
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
 
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXMiLCJyZWYiOiJtYXNwcWNkbXduYXF1cHRuZGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
 
 const BUCKET_NAME = "hasil foto tangkapan";
 
@@ -509,8 +515,9 @@ const db = window.supabase.createClient(
 let currentUser = null;
 let currentProfile = null;
 let selectedAllocation = null;
+let activeSection = "home";
 
-/* Format tanggal tanpa tahun */
+/* FORMAT TANGGAL TANPA TAHUN */
 function formatDateNoYear(value){
   if(!value) return "-";
 
@@ -531,7 +538,7 @@ function formatDateNoYear(value){
   });
 }
 
-/* Format tanggal untuk input date */
+/* FORMAT TANGGAL UNTUK INPUT */
 function getLocalDateValue(){
   const now = new Date();
   const year = now.getFullYear();
@@ -568,8 +575,11 @@ function hideSections(){
   });
 }
 
+/* MENAMPILKAN MENU DAN MENCATAT MENU AKTIF */
 function showSection(name,title){
   hideSections();
+
+  activeSection=name;
 
   document.getElementById(name+"Section").classList.remove("hidden");
   document.getElementById("pageTitle").textContent=title;
@@ -598,6 +608,7 @@ function roleLabel(role){
   }[role]||role;
 }
 
+/* INISIALISASI DASHBOARD */
 async function initialize(){
   try{
     const {data,error}=await db.auth.getSession();
@@ -634,9 +645,11 @@ async function initialize(){
     if(profile.role==="trader" && profile.is_approved!==true){
       showNotice("Akun pedagang belum disetujui Admin.","error");
       await db.auth.signOut();
+
       setTimeout(()=>{
         window.location.replace("login.html");
       },2500);
+
       return;
     }
 
@@ -659,6 +672,7 @@ async function initialize(){
   }
 }
 
+/* NAVIGASI SESUAI ROLE */
 function setupNavigation(role){
   const nav=document.getElementById("navigation");
   nav.innerHTML="";
@@ -709,28 +723,27 @@ document.getElementById("landingForm").addEventListener("submit",async event=>{
   }
 
   showNotice("Hasil tangkapan berhasil disimpan!");
+
   document.getElementById("landingForm").reset();
   document.getElementById("landingDate").value=getLocalDateValue();
 });
 
-/* DATA HASIL TANGKAPAN */
+/* DATA HASIL TANGKAPAN: BERAT AWAL, SUDAH DIAMBIL, DAN SISA */
 async function loadLandings(){
   const tbody=document.getElementById("landingRows");
 
-  tbody.innerHTML='<tr><td colspan="4" class="p-4">Memuat data...</td></tr>';
+  tbody.innerHTML='<tr><td colspan="6" class="p-4">Memuat data...</td></tr>';
 
-  const {data,error}=await db.from("landings")
-    .select("id,boat_or_fisher,fish_name,weight_kg,landing_date")
-    .order("landing_date",{ascending:false});
+  const {data,error}=await db.rpc("get_landings_allocation_summary");
 
   if(error){
-    tbody.innerHTML='<tr><td colspan="4" class="p-4 text-red-600">Gagal memuat data.</td></tr>';
-    showNotice(error.message,"error");
+    tbody.innerHTML='<tr><td colspan="6" class="p-4 text-red-600">Gagal memuat data.</td></tr>';
+    showNotice("Gagal mengambil ringkasan hasil tangkapan: "+error.message,"error");
     return;
   }
 
   if(!data||!data.length){
-    tbody.innerHTML='<tr><td colspan="4" class="p-4">Belum ada data hasil tangkapan.</td></tr>';
+    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada data hasil tangkapan.</td></tr>';
     return;
   }
 
@@ -740,15 +753,34 @@ async function loadLandings(){
     const tr=document.createElement("tr");
     tr.className="border-b";
 
-    [
+    const values=[
       formatDateNoYear(item.landing_date),
-      item.boat_or_fisher,
-      item.fish_name,
-      Number(item.weight_kg).toLocaleString("id-ID")+" kg"
-    ].forEach(value=>{
+      item.boat_or_fisher||"-",
+      item.fish_name||"-",
+      Number(item.weight_kg||0).toLocaleString("id-ID")+" kg",
+      Number(item.allocated_kg||0).toLocaleString("id-ID")+" kg",
+      Number(item.remaining_kg||0).toLocaleString("id-ID")+" kg"
+    ];
+
+    values.forEach((value,index)=>{
       const td=document.createElement("td");
       td.className="p-3";
       td.textContent=value;
+
+      if(index===4){
+        td.classList.add("text-blue-700","font-semibold");
+      }
+
+      if(index===5){
+        td.classList.add("font-bold");
+
+        if(Number(item.remaining_kg)<=0){
+          td.classList.add("text-red-600");
+        }else{
+          td.classList.add("text-blue-700");
+        }
+      }
+
       tr.appendChild(td);
     });
 
@@ -902,6 +934,7 @@ async function loadAvailableLandings(){
   });
 }
 
+/* PROSES ALOKASI IKAN */
 async function allocateLanding(item,input,button){
   const amount=Number(input.value);
 
@@ -945,6 +978,7 @@ async function allocateLanding(item,input,button){
   }
 
   showNotice("Berhasil mengambil "+amount+" kg "+item.fish_name+".");
+
   await loadAvailableLandings();
 }
 
@@ -1290,6 +1324,19 @@ document.getElementById("logoutBtn").addEventListener("click",async()=>{
 
 /* TANGGAL INPUT OTOMATIS */
 document.getElementById("landingDate").value=getLocalDateValue();
+
+/* PEMBARUAN DATA OTOMATIS SETIAP 10 DETIK */
+setInterval(()=>{
+  if(document.hidden) return;
+
+  if(activeSection==="landings"){
+    loadLandings();
+  }
+
+  if(activeSection==="allocations"){
+    loadAvailableLandings();
+  }
+},10000);
 
 /* MULAI DASHBOARD */
 initialize();
