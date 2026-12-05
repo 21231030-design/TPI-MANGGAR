@@ -275,15 +275,61 @@ main{padding:16px!important}
   </div>
 </section>
 
+<section id="salesHistorySection" class="hidden">
+  <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-5">
+    <div class="panel">
+      <p class="text-sm text-slate-500">Jumlah Transaksi</p>
+      <h2 id="historyTotalTransactions" class="text-3xl font-bold text-blue-700 mt-2">0</h2>
+    </div>
+    <div class="panel">
+      <p class="text-sm text-slate-500">Total Ikan Terjual</p>
+      <h2 id="historyTotalQuantity" class="text-3xl font-bold text-blue-700 mt-2">0 kg</h2>
+    </div>
+    <div class="panel">
+      <p class="text-sm text-slate-500">Total Nilai Penjualan</p>
+      <h2 id="historyTotalAmount" class="text-3xl font-bold text-blue-700 mt-2">Rp 0</h2>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+      <div>
+        <h2 class="text-xl font-bold">Riwayat Penjualan Seluruh Pedagang</h2>
+        <p class="text-sm text-slate-500 mt-1">Tanggal dan jam transaksi mengikuti waktu Balikpapan (WITA).</p>
+      </div>
+      <button class="primary" onclick="loadSalesHistory()">Muat Ulang</button>
+    </div>
+
+    <div class="mb-4">
+      <input id="salesHistorySearch" type="text" placeholder="Cari nama ikan atau nama pedagang..." oninput="renderSalesHistory()">
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm text-left">
+        <thead>
+          <tr>
+            <th>Tanggal dan Jam (WITA)</th>
+            <th>Nama Pedagang</th>
+            <th>Nama Ikan</th>
+            <th>Jumlah Terjual</th>
+            <th>Harga/kg</th>
+            <th>Total Penjualan</th>
+          </tr>
+        </thead>
+        <tbody id="salesHistoryRows">
+          <tr><td colspan="6" class="p-4">Belum memuat data.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
 </main>
 </div>
 
 <script>
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
-
-/* PUBLISHABLE KEY PROYEK SUPABASE */
 const SUPABASE_ANON_KEY = "sb_publishable_UcqSOYNfpYWjxU4a4ce-9w_-_85SirO";
-
 const BUCKET_NAME = "hasil foto tangkapan";
 
 const db = window.supabase.createClient(
@@ -303,6 +349,7 @@ let currentProfile=null;
 let selectedAllocation=null;
 let activeSection="home";
 let adminStockData=[];
+let salesHistoryData=[];
 
 function formatDateNoYear(value){
   if(!value)return "-";
@@ -315,9 +362,33 @@ function formatDateNoYear(value){
   return date.toLocaleDateString("id-ID",{day:"numeric",month:"long"});
 }
 
+function formatSalesDateWITA(value){
+  if(!value)return "-";
+  const date=new Date(value);
+  if(Number.isNaN(date.getTime()))return "-";
+
+  return new Intl.DateTimeFormat("id-ID",{
+    timeZone:"Asia/Makassar",
+    day:"2-digit",
+    month:"long",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:false
+  }).format(date)+" WITA";
+}
+
 function getLocalDateValue(){
-  const now=new Date();
-  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const parts=new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Asia/Makassar",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
+  }).formatToParts(new Date());
+
+  const part=type=>parts.find(item=>item.type===type)?.value;
+  return `${part("year")}-${part("month")}-${part("day")}`;
 }
 
 function showNotice(message,type="success"){
@@ -331,7 +402,7 @@ function hideSections(){
   [
     "homeSection","landingSection","landingsSection","usersSection",
     "traderSection","allocationsSection","productsSection",
-    "productFormSection","adminStockSection"
+    "productFormSection","adminStockSection","salesHistorySection"
   ].forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
 
@@ -396,7 +467,7 @@ async function initialize(){
     document.getElementById("userName").textContent=profile.full_name||"Pengguna";
     document.getElementById("userRole").textContent=roleLabel(profile.role);
     document.getElementById("roleCard").textContent=roleLabel(profile.role);
-    document.getElementById("today").textContent=formatDateNoYear(new Date());
+    document.getElementById("today").textContent=formatSalesDateWITA(new Date()).split(" pukul ")[0];
 
     setupNavigation(profile.role);
 
@@ -414,6 +485,7 @@ function setupNavigation(role){
     addMenu("Persetujuan Pedagang","users","Persetujuan Akun",loadUsers);
     addMenu("Data Hasil Tangkapan","landings","Data Hasil Tangkapan",loadLandings);
     addMenu("Monitoring Stok","adminStock","Monitoring Stok Pedagang",loadAdminStock);
+    addMenu("Riwayat Penjualan","salesHistory","Riwayat Penjualan",loadSalesHistory);
   }
 
   if(role==="tpi_staff"){
@@ -1032,7 +1104,6 @@ async function recordSale(item,button){
 
 /* MONITORING STOK SELURUH PEDAGANG - ADMIN */
 async function loadAdminStock(){
-
   if(!currentProfile||currentProfile.role!=="admin"){
     showNotice("Fitur ini hanya dapat diakses Admin.","error");
     return;
@@ -1043,27 +1114,16 @@ async function loadAdminStock(){
 
   try{
     const {data,error}=await db.rpc("get_admin_product_monitoring");
-
     if(error)throw error;
 
     adminStockData=data||[];
 
-    const totalStock=adminStockData.reduce(
-      (sum,item)=>sum+Number(item.stock_kg||0),0
-    );
+    const totalStock=adminStockData.reduce((sum,item)=>sum+Number(item.stock_kg||0),0);
+    const totalSold=adminStockData.reduce((sum,item)=>sum+Number(item.total_sold||0),0);
 
-    const totalSold=adminStockData.reduce(
-      (sum,item)=>sum+Number(item.total_sold||0),0
-    );
-
-    document.getElementById("adminTotalProducts").textContent=
-      adminStockData.length.toLocaleString("id-ID");
-
-    document.getElementById("adminTotalStock").textContent=
-      totalStock.toLocaleString("id-ID")+" kg";
-
-    document.getElementById("adminTotalSold").textContent=
-      totalSold.toLocaleString("id-ID")+" kg";
+    document.getElementById("adminTotalProducts").textContent=adminStockData.length.toLocaleString("id-ID");
+    document.getElementById("adminTotalStock").textContent=totalStock.toLocaleString("id-ID")+" kg";
+    document.getElementById("adminTotalSold").textContent=totalSold.toLocaleString("id-ID")+" kg";
 
     renderAdminStock();
 
@@ -1082,10 +1142,8 @@ async function loadAdminStock(){
 }
 
 function renderAdminStock(){
-
   const tbody=document.getElementById("adminStockRows");
   const searchInput=document.getElementById("adminStockSearch");
-
   const keyword=(searchInput.value||"").toLowerCase().trim();
 
   const filtered=adminStockData.filter(item=>
@@ -1103,7 +1161,6 @@ function renderAdminStock(){
   filtered.forEach(item=>{
     const stock=Number(item.stock_kg||0);
     const sold=Number(item.total_sold||0);
-
     const tr=document.createElement("tr");
     tr.className="border-b";
 
@@ -1140,13 +1197,110 @@ function renderAdminStock(){
   });
 }
 
+/* RIWAYAT PENJUALAN ADMIN */
+async function loadSalesHistory(){
+  if(!currentProfile||currentProfile.role!=="admin"){
+    showNotice("Fitur ini hanya dapat diakses Admin.","error");
+    return;
+  }
+
+  const tbody=document.getElementById("salesHistoryRows");
+  tbody.innerHTML='<tr><td colspan="6" class="p-4">Memuat riwayat penjualan...</td></tr>';
+
+  try{
+    const {data,error}=await db.from("sales_history")
+      .select("id,listing_id,seller_id,fish_name,quantity_kg,price_per_kg,total_amount,sold_at")
+      .order("sold_at",{ascending:false});
+
+    if(error)throw error;
+
+    const history=data||[];
+    const sellerIds=[...new Set(history.map(item=>item.seller_id).filter(Boolean))];
+
+    let profiles=[];
+
+    if(sellerIds.length){
+      const {data:profileData,error:profileError}=await db.from("profiles")
+        .select("id,full_name")
+        .in("id",sellerIds);
+
+      if(profileError)throw profileError;
+      profiles=profileData||[];
+    }
+
+    const sellerMap=new Map(profiles.map(profile=>[profile.id,profile.full_name]));
+
+    salesHistoryData=history.map(item=>({
+      ...item,
+      seller_name:sellerMap.get(item.seller_id)||"Pedagang"
+    }));
+
+    const totalQuantity=salesHistoryData.reduce((sum,item)=>sum+Number(item.quantity_kg||0),0);
+    const totalAmount=salesHistoryData.reduce((sum,item)=>sum+Number(item.total_amount||0),0);
+
+    document.getElementById("historyTotalTransactions").textContent=salesHistoryData.length.toLocaleString("id-ID");
+    document.getElementById("historyTotalQuantity").textContent=totalQuantity.toLocaleString("id-ID")+" kg";
+    document.getElementById("historyTotalAmount").textContent="Rp "+totalAmount.toLocaleString("id-ID");
+
+    renderSalesHistory();
+
+  }catch(err){
+    console.error("GAGAL MEMUAT RIWAYAT PENJUALAN:",err);
+    tbody.innerHTML='<tr><td colspan="6" class="p-4 text-red-600">Gagal memuat riwayat penjualan.</td></tr>';
+    showNotice("Gagal mengambil riwayat penjualan: "+err.message,"error");
+  }
+}
+
+function renderSalesHistory(){
+  const tbody=document.getElementById("salesHistoryRows");
+  const search=document.getElementById("salesHistorySearch");
+  const keyword=(search.value||"").toLowerCase().trim();
+
+  const filtered=salesHistoryData.filter(item=>
+    String(item.fish_name||"").toLowerCase().includes(keyword)||
+    String(item.seller_name||"").toLowerCase().includes(keyword)
+  );
+
+  if(!filtered.length){
+    tbody.innerHTML='<tr><td colspan="6" class="p-4">Belum ada riwayat penjualan yang ditemukan.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML="";
+
+  filtered.forEach(item=>{
+    const tr=document.createElement("tr");
+    tr.className="border-b";
+
+    const values=[
+      formatSalesDateWITA(item.sold_at),
+      item.seller_name||"-",
+      item.fish_name||"-",
+      Number(item.quantity_kg||0).toLocaleString("id-ID")+" kg",
+      "Rp "+Number(item.price_per_kg||0).toLocaleString("id-ID"),
+      "Rp "+Number(item.total_amount||0).toLocaleString("id-ID")
+    ];
+
+    values.forEach((value,index)=>{
+      const td=document.createElement("td");
+      td.className="p-3";
+      td.textContent=value;
+      if(index===0)td.classList.add("whitespace-nowrap");
+      if(index===5)td.classList.add("font-semibold","text-blue-700");
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
 /* KELUAR */
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
   await db.auth.signOut();
   window.location.replace("login.html");
 });
 
-/* TANGGAL OTOMATIS */
+/* TANGGAL OTOMATIS WITA */
 document.getElementById("landingDate").value=getLocalDateValue();
 
 /* REFRESH OTOMATIS SETIAP 10 DETIK */
@@ -1157,6 +1311,7 @@ setInterval(()=>{
   if(activeSection==="allocations")loadAvailableLandings();
   if(activeSection==="products")loadMyProducts();
   if(activeSection==="adminStock")loadAdminStock();
+  if(activeSection==="salesHistory")loadSalesHistory();
 },10000);
 
 /* MULAI DASHBOARD */
