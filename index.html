@@ -13,9 +13,8 @@
   <style>
     body { font-family: Inter, Arial, sans-serif; background:#f5f8f7; }
     .hero { background:linear-gradient(120deg,#063b35,#087f70); }
-    .product-card { background:white; border:1px solid #e5eeeb; border-radius:18px; overflow:hidden; }
+    .product-card { background:white; border:1px solid #e5eeeb; border-radius:18px; overflow:hidden; transition:all .2s ease; }
     .product-card:hover { transform:translateY(-3px); box-shadow:0 12px 25px #073b3512; }
-    .product-card { transition:all .2s ease; }
     .filter-input { width:100%; padding:12px; border:1px solid #dce6e2; border-radius:10px; background:white; }
     .whatsapp { background:#128c55; color:white; }
     .whatsapp:hover { background:#0c7043; }
@@ -55,7 +54,7 @@
 
       <p class="text-emerald-100 mt-5 leading-relaxed">
         Jelajahi berbagai pilihan ikan dan hasil laut dari pedagang TPI Manggar Baru, Balikpapan.
-        Lihat harga, stok, dan hubungi pedagang secara langsung.
+        Lihat harga, ukuran, stok, dan hubungi pedagang secara langsung.
       </p>
 
       <a href="#katalog" class="inline-block mt-7 bg-white text-emerald-900 px-6 py-3 rounded-xl font-bold hover:bg-emerald-50">
@@ -95,19 +94,23 @@
     <p class="text-slate-500 mt-2">Temukan produk yang sesuai dengan kebutuhanmu.</p>
   </div>
 
-  <!-- PENCARIAN -->
+  <!-- PENCARIAN DAN FILTER -->
   <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-7">
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
 
       <div>
         <label class="text-sm font-semibold text-slate-700">Cari produk</label>
-        <input id="searchInput" class="filter-input mt-2" placeholder="Cari nama ikan...">
+        <input id="searchInput" class="filter-input mt-2" placeholder="Cari nama ikan atau hasil laut...">
       </div>
 
       <div>
-        <label class="text-sm font-semibold text-slate-700">Kategori</label>
+        <label class="text-sm font-semibold text-slate-700">Ukuran</label>
         <select id="categoryFilter" class="filter-input mt-2">
-          <option value="">Semua kategori</option>
+          <option value="">Semua ukuran</option>
+          <option value="Kecil">Kecil</option>
+          <option value="Sedang">Sedang</option>
+          <option value="Besar">Besar</option>
+          <option value="Sangat Besar">Sangat Besar</option>
         </select>
       </div>
 
@@ -233,24 +236,12 @@ function whatsappURL(number, fishName) {
 }
 
 function updateFilterOptions() {
-  const categories = [...new Set(allProducts.map(p => p.category).filter(Boolean))];
   const sellers = [...new Set(allProducts.map(p => p.seller_name).filter(Boolean))];
 
-  const categorySelect = $("categoryFilter");
   const sellerSelect = $("sellerFilter");
-
-  const oldCategory = categorySelect.value;
   const oldSeller = sellerSelect.value;
 
-  categorySelect.innerHTML = '<option value="">Semua kategori</option>';
   sellerSelect.innerHTML = '<option value="">Semua pedagang</option>';
-
-  categories.sort().forEach(category => {
-    const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
-    categorySelect.appendChild(option);
-  });
 
   sellers.sort().forEach(seller => {
     const option = document.createElement("option");
@@ -259,13 +250,12 @@ function updateFilterOptions() {
     sellerSelect.appendChild(option);
   });
 
-  categorySelect.value = oldCategory;
   sellerSelect.value = oldSeller;
 }
 
 function renderProducts() {
   const keyword = $("searchInput").value.toLowerCase().trim();
-  const category = $("categoryFilter").value;
+  const size = $("categoryFilter").value;
   const seller = $("sellerFilter").value;
   const condition = $("conditionFilter").value;
   const sort = $("sortFilter").value;
@@ -279,7 +269,7 @@ function renderProducts() {
     ].join(" ").toLowerCase();
 
     return searchText.includes(keyword)
-      && (!category || p.category === category)
+      && (!size || p.category === size)
       && (!seller || p.seller_name === seller)
       && (!condition || p.condition === condition);
   });
@@ -330,7 +320,7 @@ function renderProducts() {
 
         <div class="p-5">
           <div class="text-xs text-emerald-700 font-semibold">
-            ${escapeHTML(p.category)}
+            Ukuran: ${escapeHTML(p.category || "Belum ditentukan")}
           </div>
 
           <h3 class="font-extrabold text-lg text-slate-900 mt-1">
