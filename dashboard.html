@@ -231,7 +231,6 @@ main{padding:16px!important}
 </section>
 
 <section id="adminStockSection" class="hidden">
-
   <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-5">
     <div class="panel">
       <p class="text-sm text-slate-500">Jumlah Produk Pedagang</p>
@@ -264,14 +263,8 @@ main{padding:16px!important}
       <table class="w-full text-sm text-left">
         <thead>
           <tr>
-            <th>Nama Pedagang</th>
-            <th>Nama Ikan</th>
-            <th>Ukuran</th>
-            <th>Kondisi</th>
-            <th>Harga/kg</th>
-            <th>Stok Tersisa</th>
-            <th>Total Terjual</th>
-            <th>Status</th>
+            <th>Nama Pedagang</th><th>Nama Ikan</th><th>Ukuran</th><th>Kondisi</th>
+            <th>Harga/kg</th><th>Stok Tersisa</th><th>Total Terjual</th><th>Status</th>
           </tr>
         </thead>
         <tbody id="adminStockRows">
@@ -288,13 +281,22 @@ main{padding:16px!important}
 <script>
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
 
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sIjoiYW5vbiIsImlhdCI6MTc5MjY2NTYzOCwiZXhwIjoyMTA4MjQxNjM4fQ.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
+/* PUBLISHABLE KEY PROYEK SUPABASE */
+const SUPABASE_ANON_KEY = "sb_publishable_UcqSOYNfpYWjxU4a4ce-9w_-_85SirO";
 
 const BUCKET_NAME = "hasil foto tangkapan";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{
-  auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
-});
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY,
+  {
+    auth:{
+      persistSession:true,
+      autoRefreshToken:true,
+      detectSessionInUrl:true
+    }
+  }
+);
 
 let currentUser=null;
 let currentProfile=null;
@@ -1040,8 +1042,6 @@ async function loadAdminStock(){
   tbody.innerHTML='<tr><td colspan="8" class="p-4">Memuat data stok seluruh pedagang...</td></tr>';
 
   try{
-    // Mengambil semua produk langsung dari tabel listings melalui RPC khusus Admin.
-    // Produk dengan stok 0 tetap ikut ditampilkan.
     const {data,error}=await db.rpc("get_admin_product_monitoring");
 
     if(error)throw error;
