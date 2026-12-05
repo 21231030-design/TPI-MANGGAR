@@ -156,7 +156,6 @@ const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
 let allProducts = [];
 let isLoading = false;
-let lastSuccessfulUpdate = null;
 
 const $ = id => document.getElementById(id);
 
@@ -202,7 +201,7 @@ option.value=seller;
 option.textContent=seller;
 sellerSelect.appendChild(option);
 });
-sellerSelect.value=oldSeller;
+sellerSelect.value=sellers.includes(oldSeller)?oldSeller:"";
 }
 
 function renderProducts(){
@@ -237,8 +236,8 @@ if(!products.length){
 grid.innerHTML=`
 <div class="col-span-full bg-white rounded-2xl p-12 text-center">
 <div class="text-5xl mb-4">🐟</div>
-<h3 class="font-bold text-lg text-slate-800">Produk tidak ditemukan</h3>
-<p class="text-slate-500 mt-2">Coba ubah kata pencarian atau filter produk.</p>
+<h3 class="font-bold text-lg text-slate-800">Belum ada produk tersedia</h3>
+<p class="text-slate-500 mt-2">Produk yang tersedia akan muncul di katalog ini.</p>
 </div>`;
 return;
 }
@@ -248,7 +247,6 @@ const photo=photoURL(p.photo_path);
 const contact=whatsappURL(p.seller_whatsapp,p.fish_name);
 const stock=Number(p.stock_kg||0);
 const sold=Number(p.total_sold||0);
-const available=stock>0;
 
 return `
 <article class="product-card">
@@ -262,7 +260,6 @@ onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
 <span class="absolute top-3 left-3 bg-white rounded-full px-3 py-1 text-xs font-bold text-blue-800 shadow">
 ${escapeHTML(p.condition||"Kondisi belum ditentukan")}
 </span>
-${!available?`<span class="absolute top-3 right-3 bg-red-600 text-white rounded-full px-3 py-1 text-xs font-bold shadow">STOK HABIS</span>`:""}
 </div>
 
 <div class="p-5">
@@ -278,7 +275,7 @@ ${!available?`<span class="absolute top-3 right-3 bg-red-600 text-white rounded-
 <div class="grid grid-cols-2 gap-2 mt-4 text-sm">
 <div class="bg-slate-50 p-3 rounded-lg">
 <div class="text-xs text-slate-500">Stok tersedia</div>
-<div class="font-bold ${available?"text-slate-800":"text-red-600"}">${stock.toLocaleString("id-ID")} kg</div>
+<div class="font-bold text-slate-800">${stock.toLocaleString("id-ID")} kg</div>
 </div>
 <div class="bg-slate-50 p-3 rounded-lg">
 <div class="text-xs text-slate-500">Terjual</div>
@@ -290,12 +287,12 @@ ${!available?`<span class="absolute top-3 right-3 bg-red-600 text-white rounded-
 <div class="text-xs text-slate-500">Pedagang</div>
 <div class="font-semibold text-slate-800 mt-1">${escapeHTML(p.seller_name||"Pedagang TPI")}</div>
 
-${contact&&available?`
+${contact?`
 <a href="${contact}" target="_blank" rel="noopener noreferrer"
 class="whatsapp block text-center rounded-xl p-3 mt-4 font-bold text-sm">Hubungi via WhatsApp</a>
 `:`
-<div class="block text-center rounded-xl p-3 mt-4 ${available?"bg-slate-200 text-slate-500":"bg-red-50 text-red-600"} text-sm font-semibold">
-${available?"Kontak belum tersedia":"Stok sedang habis"}
+<div class="block text-center rounded-xl p-3 mt-4 bg-slate-200 text-slate-500 text-sm font-semibold">
+Kontak belum tersedia
 </div>
 `}
 </div>
@@ -339,12 +336,13 @@ $("lastUpdated").textContent="Pembaruan gagal";
 return;
 }
 
-allProducts=data||[];
+/* HANYA PRODUK DENGAN STOK DI ATAS NOL YANG DITAMPILKAN */
+allProducts=(data||[]).filter(p=>Number(p.stock_kg)>0);
+
 updateFilterOptions();
 renderProducts();
 
-lastSuccessfulUpdate=new Date();
-$("lastUpdated").textContent="Diperbarui "+lastSuccessfulUpdate.toLocaleTimeString("id-ID");
+$("lastUpdated").textContent="Diperbarui "+new Date().toLocaleTimeString("id-ID");
 
 }catch(error){
 console.error(error);
