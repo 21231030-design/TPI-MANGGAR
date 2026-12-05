@@ -128,10 +128,7 @@ Akses informasi produk perikanan, pantau ketersediaan stok, dan temukan pedagang
 
 <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
 <p class="text-slate-600 text-sm">Menampilkan <strong id="productCount">0</strong> produk</p>
-<div class="flex items-center gap-3">
-<span id="lastUpdated" class="text-xs text-slate-500">Menunggu pembaruan...</span>
 <button id="refreshBtn" class="text-sm font-semibold text-blue-800 hover:underline">↻ Muat ulang</button>
-</div>
 </div>
 
 <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -332,21 +329,17 @@ $("productGrid").innerHTML=`
 <p class="text-sm mt-2">${escapeHTML(error.message)}</p>
 </div>`;
 }
-$("lastUpdated").textContent="Pembaruan gagal";
 return;
 }
 
-/* HANYA PRODUK DENGAN STOK DI ATAS NOL YANG DITAMPILKAN */
+/* PRODUK STOK NOL OTOMATIS DISEMBUNYIKAN */
 allProducts=(data||[]).filter(p=>Number(p.stock_kg)>0);
 
 updateFilterOptions();
 renderProducts();
 
-$("lastUpdated").textContent="Diperbarui "+new Date().toLocaleTimeString("id-ID");
-
 }catch(error){
-console.error(error);
-$("lastUpdated").textContent="Pembaruan gagal";
+console.error("Kesalahan:",error);
 }finally{
 isLoading=false;
 }
