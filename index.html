@@ -2,747 +2,389 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#102f50">
-  <title>TPI Manggar Baru | Pusat Informasi dan Perdagangan</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102f50">
+<title>TPI Manggar Baru | Pusat Informasi dan Perdagangan</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <style>
-    body {
-      font-family: Inter, Arial, sans-serif;
-      background: #f3f6fa;
-    }
-
-    .hero {
-      background: linear-gradient(120deg, #102f50 0%, #174d78 55%, #28658f 100%);
-    }
-
-    .product-card {
-      background: white;
-      border: 1px solid #e2eaf1;
-      border-radius: 16px;
-      overflow: hidden;
-      transition: all .2s ease;
-    }
-
-    .product-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(16, 47, 80, .10);
-    }
-
-    .filter-input {
-      width: 100%;
-      padding: 12px;
-      border: 1px solid #d8e2ec;
-      border-radius: 10px;
-      background: white;
-      outline: none;
-      color: #243b53;
-    }
-
-    .filter-input:focus {
-      border-color: #28658f;
-      box-shadow: 0 0 0 3px rgba(40, 101, 143, .10);
-    }
-
-    .primary-button {
-      background: #174d78;
-      color: white;
-      transition: .2s;
-    }
-
-    .primary-button:hover {
-      background: #102f50;
-    }
-
-    .whatsapp {
-      background: #174d78;
-      color: white;
-      transition: .2s;
-    }
-
-    .whatsapp:hover {
-      background: #102f50;
-    }
-
-    .section-label {
-      color: #28658f;
-    }
-
-    .footer {
-      background: #102f50;
-    }
-  </style>
+<style>
+body{font-family:Inter,Arial,sans-serif;background:#f3f6fa}
+.hero{background:linear-gradient(120deg,#102f50 0%,#174d78 55%,#28658f 100%)}
+.product-card{background:white;border:1px solid #e2eaf1;border-radius:16px;overflow:hidden;transition:all .2s ease}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 12px 25px rgba(16,47,80,.10)}
+.filter-input{width:100%;padding:12px;border:1px solid #d8e2ec;border-radius:10px;background:white;outline:none;color:#243b53}
+.filter-input:focus{border-color:#28658f;box-shadow:0 0 0 3px rgba(40,101,143,.10)}
+.primary-button,.whatsapp{background:#174d78;color:white;transition:.2s}
+.primary-button:hover,.whatsapp:hover{background:#102f50}
+.section-label{color:#28658f}
+.footer{background:#102f50}
+</style>
 </head>
 
 <body>
 
-<!-- NAVBAR -->
 <nav class="bg-white shadow-sm sticky top-0 z-30">
-  <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
-
-    <a href="index.html" class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-xl hero flex items-center justify-center text-2xl text-white">
-        🐟
-      </div>
-
-      <div>
-        <div class="font-extrabold text-lg text-slate-900">
-          TPI Manggar Baru
-        </div>
-        <div class="text-xs text-slate-500">
-          Balikpapan, Kalimantan Timur
-        </div>
-      </div>
-    </a>
-
-    <a href="login.html"
-       class="primary-button px-5 py-2.5 rounded-xl font-semibold text-sm">
-      Portal Pengelola
-    </a>
-
-  </div>
+<div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
+<a href="index.html" class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-xl hero flex items-center justify-center text-2xl text-white">🐟</div>
+<div>
+<div class="font-extrabold text-lg text-slate-900">TPI Manggar Baru</div>
+<div class="text-xs text-slate-500">Balikpapan, Kalimantan Timur</div>
+</div>
+</a>
+<a href="login.html" class="primary-button px-5 py-2.5 rounded-xl font-semibold text-sm">Portal Pengelola</a>
+</div>
 </nav>
 
-
-<!-- HERO -->
 <section class="hero text-white">
-  <div class="max-w-7xl mx-auto px-5 py-16 md:py-24">
-
-    <div class="max-w-3xl">
-
-      <span class="text-blue-100 text-sm font-semibold tracking-widest">
-        PUSAT INFORMASI DAN PERDAGANGAN
-      </span>
-
-      <h1 class="text-3xl md:text-5xl font-extrabold mt-4 leading-tight">
-        Pusat Informasi dan Perdagangan TPI Manggar Balikpapan
-      </h1>
-
-      <p class="text-blue-100 mt-5 leading-relaxed text-base md:text-lg">
-        Akses informasi produk perikanan, pantau ketersediaan stok,
-        dan temukan pedagang melalui satu platform digital TPI Manggar Balikpapan.
-      </p>
-
-      <a href="#katalog"
-         class="inline-block mt-8 bg-white text-blue-900 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition">
-        Lihat Katalog Produk
-      </a>
-
-    </div>
-
-  </div>
+<div class="max-w-7xl mx-auto px-5 py-16 md:py-24">
+<div class="max-w-3xl">
+<span class="text-blue-100 text-sm font-semibold tracking-widest">PUSAT INFORMASI DAN PERDAGANGAN</span>
+<h1 class="text-3xl md:text-5xl font-extrabold mt-4 leading-tight">Pusat Informasi dan Perdagangan TPI Manggar Balikpapan</h1>
+<p class="text-blue-100 mt-5 leading-relaxed text-base md:text-lg">
+Akses informasi produk perikanan, pantau ketersediaan stok, dan temukan pedagang melalui satu platform digital TPI Manggar Balikpapan.
+</p>
+<a href="#katalog" class="inline-block mt-8 bg-white text-blue-900 px-6 py-3 rounded-xl font-bold hover:bg-blue-50 transition">Lihat Katalog Produk</a>
+</div>
+</div>
 </section>
 
-
-<!-- INFORMASI UTAMA -->
 <section class="max-w-7xl mx-auto px-5 -mt-7 relative z-10">
-
-  <div class="bg-white rounded-2xl shadow-md grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
-
-    <div class="p-6 text-center">
-      <div class="text-3xl">🐠</div>
-      <div class="font-bold text-slate-800 mt-3">
-        Informasi Produk
-      </div>
-      <div class="text-sm text-slate-500 mt-1">
-        Jelajahi pilihan produk perikanan
-      </div>
-    </div>
-
-    <div class="p-6 text-center">
-      <div class="text-3xl">📦</div>
-      <div class="font-bold text-slate-800 mt-3">
-        Informasi Stok
-      </div>
-      <div class="text-sm text-slate-500 mt-1">
-        Lihat ketersediaan produk pedagang
-      </div>
-    </div>
-
-    <div class="p-6 text-center">
-      <div class="text-3xl">💬</div>
-      <div class="font-bold text-slate-800 mt-3">
-        Kontak Pedagang
-      </div>
-      <div class="text-sm text-slate-500 mt-1">
-        Hubungi pedagang secara langsung
-      </div>
-    </div>
-
-  </div>
+<div class="bg-white rounded-2xl shadow-md grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
+<div class="p-6 text-center">
+<div class="text-3xl">🐠</div>
+<div class="font-bold text-slate-800 mt-3">Informasi Produk</div>
+<div class="text-sm text-slate-500 mt-1">Jelajahi pilihan produk perikanan</div>
+</div>
+<div class="p-6 text-center">
+<div class="text-3xl">📦</div>
+<div class="font-bold text-slate-800 mt-3">Informasi Stok</div>
+<div class="text-sm text-slate-500 mt-1">Lihat ketersediaan produk pedagang</div>
+</div>
+<div class="p-6 text-center">
+<div class="text-3xl">💬</div>
+<div class="font-bold text-slate-800 mt-3">Kontak Pedagang</div>
+<div class="text-sm text-slate-500 mt-1">Hubungi pedagang secara langsung</div>
+</div>
+</div>
 </section>
 
-
-<!-- KATALOG -->
 <main id="katalog" class="max-w-7xl mx-auto px-5 py-14">
+<div class="mb-7">
+<p class="section-label font-bold text-sm tracking-wider">KATALOG PRODUK</p>
+<h2 class="text-3xl font-extrabold text-slate-900 mt-2">Produk Perikanan</h2>
+<p class="text-slate-500 mt-2">Temukan produk yang tersedia dan sesuai dengan kebutuhanmu.</p>
+</div>
 
-  <div class="mb-7">
-    <p class="section-label font-bold text-sm tracking-wider">
-      KATALOG PRODUK
-    </p>
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-7">
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+<div>
+<label class="text-sm font-semibold text-slate-700">Cari produk</label>
+<input id="searchInput" class="filter-input mt-2" placeholder="Cari nama ikan atau hasil perikanan...">
+</div>
+<div>
+<label class="text-sm font-semibold text-slate-700">Ukuran</label>
+<select id="categoryFilter" class="filter-input mt-2">
+<option value="">Semua ukuran</option>
+<option value="Kecil">Kecil</option>
+<option value="Sedang">Sedang</option>
+<option value="Besar">Besar</option>
+<option value="Sangat Besar">Sangat Besar</option>
+</select>
+</div>
+<div>
+<label class="text-sm font-semibold text-slate-700">Pedagang</label>
+<select id="sellerFilter" class="filter-input mt-2">
+<option value="">Semua pedagang</option>
+</select>
+</div>
+<div>
+<label class="text-sm font-semibold text-slate-700">Kondisi</label>
+<select id="conditionFilter" class="filter-input mt-2">
+<option value="">Semua kondisi</option>
+<option value="Segar">Segar</option>
+<option value="Beku">Beku</option>
+</select>
+</div>
+</div>
 
-    <h2 class="text-3xl font-extrabold text-slate-900 mt-2">
-      Produk Perikanan
-    </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+<div>
+<label class="text-sm font-semibold text-slate-700">Urutkan produk</label>
+<select id="sortFilter" class="filter-input mt-2">
+<option value="newest">Produk terbaru</option>
+<option value="popular">Paling banyak terjual</option>
+<option value="low">Harga terendah</option>
+<option value="high">Harga tertinggi</option>
+</select>
+</div>
+<div class="flex items-end">
+<button id="resetFilter" class="w-full border border-slate-300 rounded-xl p-3 font-semibold text-slate-600 hover:bg-slate-50 transition">Reset Filter</button>
+</div>
+</div>
+</div>
 
-    <p class="text-slate-500 mt-2">
-      Temukan produk yang tersedia dan sesuai dengan kebutuhanmu.
-    </p>
-  </div>
+<div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+<p class="text-slate-600 text-sm">Menampilkan <strong id="productCount">0</strong> produk</p>
+<div class="flex items-center gap-3">
+<span id="lastUpdated" class="text-xs text-slate-500">Menunggu pembaruan...</span>
+<button id="refreshBtn" class="text-sm font-semibold text-blue-800 hover:underline">↻ Muat ulang</button>
+</div>
+</div>
 
-
-  <!-- FILTER -->
-  <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 mb-7">
-
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-
-      <div>
-        <label class="text-sm font-semibold text-slate-700">
-          Cari produk
-        </label>
-
-        <input
-          id="searchInput"
-          class="filter-input mt-2"
-          placeholder="Cari nama ikan atau hasil perikanan..."
-        >
-      </div>
-
-
-      <div>
-        <label class="text-sm font-semibold text-slate-700">
-          Ukuran
-        </label>
-
-        <select id="categoryFilter" class="filter-input mt-2">
-          <option value="">Semua ukuran</option>
-          <option value="Kecil">Kecil</option>
-          <option value="Sedang">Sedang</option>
-          <option value="Besar">Besar</option>
-          <option value="Sangat Besar">Sangat Besar</option>
-        </select>
-      </div>
-
-
-      <div>
-        <label class="text-sm font-semibold text-slate-700">
-          Pedagang
-        </label>
-
-        <select id="sellerFilter" class="filter-input mt-2">
-          <option value="">Semua pedagang</option>
-        </select>
-      </div>
-
-
-      <div>
-        <label class="text-sm font-semibold text-slate-700">
-          Kondisi
-        </label>
-
-        <select id="conditionFilter" class="filter-input mt-2">
-          <option value="">Semua kondisi</option>
-          <option value="Segar">Segar</option>
-          <option value="Beku">Beku</option>
-        </select>
-      </div>
-
-    </div>
-
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
-
-      <div>
-        <label class="text-sm font-semibold text-slate-700">
-          Urutkan produk
-        </label>
-
-        <select id="sortFilter" class="filter-input mt-2">
-          <option value="newest">Produk terbaru</option>
-          <option value="popular">Paling banyak terjual</option>
-          <option value="low">Harga terendah</option>
-          <option value="high">Harga tertinggi</option>
-        </select>
-      </div>
-
-
-      <div class="flex items-end">
-        <button
-          id="resetFilter"
-          class="w-full border border-slate-300 rounded-xl p-3 font-semibold text-slate-600 hover:bg-slate-50 transition">
-          Reset Filter
-        </button>
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <!-- JUMLAH PRODUK -->
-  <div class="flex justify-between items-center mb-5">
-
-    <p class="text-slate-600 text-sm">
-      Menampilkan
-      <strong id="productCount">0</strong>
-      produk
-    </p>
-
-    <button
-      id="refreshBtn"
-      class="text-sm font-semibold text-blue-800 hover:underline">
-      ↻ Muat ulang
-    </button>
-
-  </div>
-
-
-  <!-- DAFTAR PRODUK -->
-  <div
-    id="productGrid"
-    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-
-    <div class="col-span-full text-center bg-white rounded-2xl p-12 text-slate-500">
-      Memuat katalog produk...
-    </div>
-
-  </div>
-
+<div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+<div class="col-span-full text-center bg-white rounded-2xl p-12 text-slate-500">Memuat katalog produk...</div>
+</div>
 </main>
 
-
-<!-- FOOTER -->
 <footer class="footer text-white mt-12">
-
-  <div class="max-w-7xl mx-auto px-5 py-10">
-
-    <div class="text-xl font-extrabold">
-      TPI Manggar Baru
-    </div>
-
-    <p class="text-blue-100 text-sm mt-2 max-w-xl">
-      Pusat Informasi dan Perdagangan TPI Manggar Balikpapan.
-    </p>
-
-    <div class="border-t border-blue-800 mt-7 pt-5 text-xs text-blue-200">
-      TPI Manggar Baru · Balikpapan, Kalimantan Timur
-    </div>
-
-  </div>
-
+<div class="max-w-7xl mx-auto px-5 py-10">
+<div class="text-xl font-extrabold">TPI Manggar Baru</div>
+<p class="text-blue-100 text-sm mt-2 max-w-xl">Pusat Informasi dan Perdagangan TPI Manggar Balikpapan.</p>
+<div class="border-t border-blue-800 mt-7 pt-5 text-xs text-blue-200">TPI Manggar Baru · Balikpapan, Kalimantan Timur</div>
+</div>
 </footer>
-
 
 <script>
 const SUPABASE_URL = "https://maspqcdmwnaquptndxfs.supabase.co";
 
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1hc3BxY2Rtd25hcXVwdG5keGZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NjU2MzgsImV4cCI6MjEwODI0MTYzOH0.nxlYKmcJCk6KpPhaBBlkvGbCAxdw_XjJBegSjNKeQxU";
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
 let allProducts = [];
+let isLoading = false;
+let lastSuccessfulUpdate = null;
 
 const $ = id => document.getElementById(id);
 
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+})[char]);
 }
 
-
-function rupiah(value) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0
-  }).format(Number(value || 0));
+function rupiah(value){
+return new Intl.NumberFormat("id-ID",{
+style:"currency",currency:"IDR",maximumFractionDigits:0
+}).format(Number(value||0));
 }
 
-
-/* PEMANGGILAN FOTO SUPABASE */
-function photoURL(path) {
-  if (!path) return "";
-
-  path = String(path).trim();
-
-  if (
-    path.startsWith("http://") ||
-    path.startsWith("https://")
-  ) {
-    return path;
-  }
-
-  path = path.replace(/^\/+/, "");
-
-  const bucketPrefix = "hasil foto tangkapan/";
-
-  if (path.startsWith(bucketPrefix)) {
-    path = path.substring(bucketPrefix.length);
-  }
-
-  const { data } = db.storage
-    .from("hasil foto tangkapan")
-    .getPublicUrl(path);
-
-  return data?.publicUrl || "";
+function photoURL(path){
+if(!path)return "";
+path=String(path).trim();
+if(path.startsWith("http://")||path.startsWith("https://"))return path;
+path=path.replace(/^\/+/,"");
+const bucketPrefix="hasil foto tangkapan/";
+if(path.startsWith(bucketPrefix))path=path.substring(bucketPrefix.length);
+const {data}=db.storage.from("hasil foto tangkapan").getPublicUrl(path);
+return data?.publicUrl||"";
 }
 
-
-/* LINK WHATSAPP PEDAGANG */
-function whatsappURL(number, fishName) {
-  let phone = String(number || "").replace(/\D/g, "");
-
-  if (phone.startsWith("0")) {
-    phone = "62" + phone.slice(1);
-  }
-
-  if (!phone) return "";
-
-  const message =
-    `Halo, saya tertarik dengan produk ${fishName} yang tersedia di katalog TPI Manggar Baru. Apakah stoknya masih tersedia?`;
-
-  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+function whatsappURL(number,fishName){
+let phone=String(number||"").replace(/\D/g,"");
+if(phone.startsWith("0"))phone="62"+phone.slice(1);
+if(!phone)return "";
+const message=`Halo, saya tertarik dengan produk ${fishName} yang tersedia di katalog TPI Manggar Baru. Apakah stoknya masih tersedia?`;
+return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
-
-/* FILTER PEDAGANG */
-function updateFilterOptions() {
-  const sellers = [
-    ...new Set(
-      allProducts
-        .map(p => p.seller_name)
-        .filter(Boolean)
-    )
-  ];
-
-  const sellerSelect = $("sellerFilter");
-  const oldSeller = sellerSelect.value;
-
-  sellerSelect.innerHTML =
-    '<option value="">Semua pedagang</option>';
-
-  sellers.sort().forEach(seller => {
-    const option = document.createElement("option");
-
-    option.value = seller;
-    option.textContent = seller;
-
-    sellerSelect.appendChild(option);
-  });
-
-  sellerSelect.value = oldSeller;
+function updateFilterOptions(){
+const sellers=[...new Set(allProducts.map(p=>p.seller_name).filter(Boolean))];
+const sellerSelect=$("sellerFilter");
+const oldSeller=sellerSelect.value;
+sellerSelect.innerHTML='<option value="">Semua pedagang</option>';
+sellers.sort().forEach(seller=>{
+const option=document.createElement("option");
+option.value=seller;
+option.textContent=seller;
+sellerSelect.appendChild(option);
+});
+sellerSelect.value=oldSeller;
 }
 
-
-/* TAMPILKAN PRODUK */
-function renderProducts() {
-  const keyword = $("searchInput").value.toLowerCase().trim();
-  const size = $("categoryFilter").value;
-  const seller = $("sellerFilter").value;
-  const condition = $("conditionFilter").value;
-  const sort = $("sortFilter").value;
-
-  let products = allProducts.filter(p => {
-    const searchText = [
-      p.fish_name,
-      p.category,
-      p.seller_name,
-      p.description
-    ].join(" ").toLowerCase();
-
-    return searchText.includes(keyword)
-      && (!size || p.category === size)
-      && (!seller || p.seller_name === seller)
-      && (!condition || p.condition === condition);
-  });
-
-
-  /* PENGURUTAN PRODUK */
-  if (sort === "popular") {
-    products.sort(
-      (a, b) =>
-        Number(b.total_sold || 0) -
-        Number(a.total_sold || 0)
-    );
-
-  } else if (sort === "low") {
-    products.sort(
-      (a, b) =>
-        Number(a.price_per_kg) -
-        Number(b.price_per_kg)
-    );
-
-  } else if (sort === "high") {
-    products.sort(
-      (a, b) =>
-        Number(b.price_per_kg) -
-        Number(a.price_per_kg)
-    );
-
-  } else {
-    products.sort(
-      (a, b) =>
-        new Date(b.updated_at || 0) -
-        new Date(a.updated_at || 0)
-    );
-  }
-
-
-  $("productCount").textContent = products.length;
-
-  const grid = $("productGrid");
-
-
-  if (!products.length) {
-    grid.innerHTML = `
-      <div class="col-span-full bg-white rounded-2xl p-12 text-center">
-        <div class="text-5xl mb-4">🐟</div>
-
-        <h3 class="font-bold text-lg text-slate-800">
-          Produk tidak ditemukan
-        </h3>
-
-        <p class="text-slate-500 mt-2">
-          Coba ubah kata pencarian atau filter produk.
-        </p>
-      </div>
-    `;
-
-    return;
-  }
-
-
-  grid.innerHTML = products.map(p => {
-    const photo = photoURL(p.photo_path);
-    const contact = whatsappURL(
-      p.seller_whatsapp,
-      p.fish_name
-    );
-
-    return `
-      <article class="product-card">
-
-        <div class="relative bg-blue-50 h-52">
-
-          ${
-            photo
-            ? `
-              <img
-                src="${escapeHTML(photo)}"
-                alt="${escapeHTML(p.fish_name)}"
-                class="w-full h-full object-cover"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-
-              <div class="hidden w-full h-full items-center justify-center text-6xl">
-                🐟
-              </div>
-            `
-            : `
-              <div class="w-full h-full flex items-center justify-center text-6xl">
-                🐟
-              </div>
-            `
-          }
-
-          <span class="absolute top-3 left-3 bg-white rounded-full px-3 py-1 text-xs font-bold text-blue-800 shadow">
-            ${escapeHTML(p.condition)}
-          </span>
-
-        </div>
-
-
-        <div class="p-5">
-
-          <div class="text-xs text-blue-700 font-semibold">
-            Ukuran: ${escapeHTML(p.category || "Belum ditentukan")}
-          </div>
-
-          <h3 class="font-extrabold text-lg text-slate-900 mt-1">
-            ${escapeHTML(p.fish_name)}
-          </h3>
-
-          <p class="text-sm text-slate-500 mt-2 line-clamp-2">
-            ${escapeHTML(p.description || "Produk hasil perikanan TPI Manggar Baru.")}
-          </p>
-
-
-          <div class="mt-4">
-
-            <div class="text-xs text-slate-500">
-              Harga per kilogram
-            </div>
-
-            <div class="text-xl font-extrabold text-blue-800">
-              ${rupiah(p.price_per_kg)}
-            </div>
-
-          </div>
-
-
-          <div class="grid grid-cols-2 gap-2 mt-4 text-sm">
-
-            <div class="bg-slate-50 p-3 rounded-lg">
-
-              <div class="text-xs text-slate-500">
-                Stok tersedia
-              </div>
-
-              <div class="font-bold text-slate-800">
-                ${Number(p.stock_kg || 0).toLocaleString("id-ID")} kg
-              </div>
-
-            </div>
-
-
-            <div class="bg-slate-50 p-3 rounded-lg">
-
-              <div class="text-xs text-slate-500">
-                Terjual
-              </div>
-
-              <div class="font-bold text-slate-800">
-                ${Number(p.total_sold || 0).toLocaleString("id-ID")} kg
-              </div>
-
-            </div>
-
-          </div>
-
-
-          <div class="border-t border-slate-100 mt-4 pt-4">
-
-            <div class="text-xs text-slate-500">
-              Pedagang
-            </div>
-
-            <div class="font-semibold text-slate-800 mt-1">
-              ${escapeHTML(p.seller_name || "Pedagang TPI")}
-            </div>
-
-
-            ${
-              contact
-              ? `
-                <a
-                  href="${contact}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="whatsapp block text-center rounded-xl p-3 mt-4 font-bold text-sm">
-
-                  Hubungi via WhatsApp
-
-                </a>
-              `
-              : `
-                <div class="block text-center rounded-xl p-3 mt-4 bg-slate-200 text-slate-500 text-sm">
-                  Kontak belum tersedia
-                </div>
-              `
-            }
-
-          </div>
-
-        </div>
-
-      </article>
-    `;
-
-  }).join("");
-}
-
-
-/* AMBIL DATA PRODUK DARI SUPABASE */
-async function loadProducts() {
-  $("productGrid").innerHTML = `
-    <div class="col-span-full text-center bg-white rounded-2xl p-12 text-slate-500">
-      Memuat katalog produk...
-    </div>
-  `;
-
-  const { data, error } = await db
-    .from("listings_public")
-    .select(`
-      id,
-      fish_name,
-      category,
-      description,
-      condition,
-      price_per_kg,
-      stock_kg,
-      total_sold,
-      updated_at,
-      seller_name,
-      seller_whatsapp,
-      photo_path
-    `);
-
-  if (error) {
-    $("productGrid").innerHTML = `
-      <div class="col-span-full bg-red-50 text-red-700 rounded-2xl p-7">
-        <strong>Katalog belum dapat dimuat.</strong>
-        <p class="text-sm mt-2">
-          ${escapeHTML(error.message)}
-        </p>
-      </div>
-    `;
-
-    return;
-  }
-
-  allProducts = data || [];
-
-  updateFilterOptions();
-  renderProducts();
-}
-
-
-/* EVENT FILTER */
-[
-  "searchInput",
-  "categoryFilter",
-  "sellerFilter",
-  "conditionFilter",
-  "sortFilter"
-].forEach(id => {
-  $(id).addEventListener(
-    id === "searchInput" ? "input" : "change",
-    renderProducts
-  );
+function renderProducts(){
+const keyword=$("searchInput").value.toLowerCase().trim();
+const size=$("categoryFilter").value;
+const seller=$("sellerFilter").value;
+const condition=$("conditionFilter").value;
+const sort=$("sortFilter").value;
+
+let products=allProducts.filter(p=>{
+const searchText=[p.fish_name,p.category,p.seller_name,p.description].join(" ").toLowerCase();
+return searchText.includes(keyword)
+&&(!size||p.category===size)
+&&(!seller||p.seller_name===seller)
+&&(!condition||p.condition===condition);
 });
 
+if(sort==="popular"){
+products.sort((a,b)=>Number(b.total_sold||0)-Number(a.total_sold||0));
+}else if(sort==="low"){
+products.sort((a,b)=>Number(a.price_per_kg)-Number(b.price_per_kg));
+}else if(sort==="high"){
+products.sort((a,b)=>Number(b.price_per_kg)-Number(a.price_per_kg));
+}else{
+products.sort((a,b)=>new Date(b.updated_at||0)-new Date(a.updated_at||0));
+}
 
-/* RESET FILTER */
-$("resetFilter").addEventListener("click", () => {
-  $("searchInput").value = "";
-  $("categoryFilter").value = "";
-  $("sellerFilter").value = "";
-  $("conditionFilter").value = "";
-  $("sortFilter").value = "newest";
+$("productCount").textContent=products.length;
+const grid=$("productGrid");
 
-  renderProducts();
+if(!products.length){
+grid.innerHTML=`
+<div class="col-span-full bg-white rounded-2xl p-12 text-center">
+<div class="text-5xl mb-4">🐟</div>
+<h3 class="font-bold text-lg text-slate-800">Produk tidak ditemukan</h3>
+<p class="text-slate-500 mt-2">Coba ubah kata pencarian atau filter produk.</p>
+</div>`;
+return;
+}
+
+grid.innerHTML=products.map(p=>{
+const photo=photoURL(p.photo_path);
+const contact=whatsappURL(p.seller_whatsapp,p.fish_name);
+const stock=Number(p.stock_kg||0);
+const sold=Number(p.total_sold||0);
+const available=stock>0;
+
+return `
+<article class="product-card">
+<div class="relative bg-blue-50 h-52">
+${photo?`
+<img src="${escapeHTML(photo)}" alt="${escapeHTML(p.fish_name)}" class="w-full h-full object-cover"
+onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+<div class="hidden w-full h-full items-center justify-center text-6xl">🐟</div>
+`:`<div class="w-full h-full flex items-center justify-center text-6xl">🐟</div>`}
+
+<span class="absolute top-3 left-3 bg-white rounded-full px-3 py-1 text-xs font-bold text-blue-800 shadow">
+${escapeHTML(p.condition||"Kondisi belum ditentukan")}
+</span>
+${!available?`<span class="absolute top-3 right-3 bg-red-600 text-white rounded-full px-3 py-1 text-xs font-bold shadow">STOK HABIS</span>`:""}
+</div>
+
+<div class="p-5">
+<div class="text-xs text-blue-700 font-semibold">Ukuran: ${escapeHTML(p.category||"Belum ditentukan")}</div>
+<h3 class="font-extrabold text-lg text-slate-900 mt-1">${escapeHTML(p.fish_name)}</h3>
+<p class="text-sm text-slate-500 mt-2 line-clamp-2">${escapeHTML(p.description||"Produk hasil perikanan TPI Manggar Baru.")}</p>
+
+<div class="mt-4">
+<div class="text-xs text-slate-500">Harga per kilogram</div>
+<div class="text-xl font-extrabold text-blue-800">${rupiah(p.price_per_kg)}</div>
+</div>
+
+<div class="grid grid-cols-2 gap-2 mt-4 text-sm">
+<div class="bg-slate-50 p-3 rounded-lg">
+<div class="text-xs text-slate-500">Stok tersedia</div>
+<div class="font-bold ${available?"text-slate-800":"text-red-600"}">${stock.toLocaleString("id-ID")} kg</div>
+</div>
+<div class="bg-slate-50 p-3 rounded-lg">
+<div class="text-xs text-slate-500">Terjual</div>
+<div class="font-bold text-slate-800">${sold.toLocaleString("id-ID")} kg</div>
+</div>
+</div>
+
+<div class="border-t border-slate-100 mt-4 pt-4">
+<div class="text-xs text-slate-500">Pedagang</div>
+<div class="font-semibold text-slate-800 mt-1">${escapeHTML(p.seller_name||"Pedagang TPI")}</div>
+
+${contact&&available?`
+<a href="${contact}" target="_blank" rel="noopener noreferrer"
+class="whatsapp block text-center rounded-xl p-3 mt-4 font-bold text-sm">Hubungi via WhatsApp</a>
+`:`
+<div class="block text-center rounded-xl p-3 mt-4 ${available?"bg-slate-200 text-slate-500":"bg-red-50 text-red-600"} text-sm font-semibold">
+${available?"Kontak belum tersedia":"Stok sedang habis"}
+</div>
+`}
+</div>
+</div>
+</article>`;
+}).join("");
+}
+
+async function loadProducts(){
+if(isLoading)return;
+isLoading=true;
+
+try{
+const {data,error}=await db
+.from("listings_public")
+.select(`
+id,
+fish_name,
+category,
+description,
+condition,
+price_per_kg,
+stock_kg,
+total_sold,
+updated_at,
+seller_name,
+seller_whatsapp,
+photo_path
+`);
+
+if(error){
+console.error("Kesalahan katalog:",error);
+if(!allProducts.length){
+$("productGrid").innerHTML=`
+<div class="col-span-full bg-red-50 text-red-700 rounded-2xl p-7">
+<strong>Katalog belum dapat dimuat.</strong>
+<p class="text-sm mt-2">${escapeHTML(error.message)}</p>
+</div>`;
+}
+$("lastUpdated").textContent="Pembaruan gagal";
+return;
+}
+
+allProducts=data||[];
+updateFilterOptions();
+renderProducts();
+
+lastSuccessfulUpdate=new Date();
+$("lastUpdated").textContent="Diperbarui "+lastSuccessfulUpdate.toLocaleTimeString("id-ID");
+
+}catch(error){
+console.error(error);
+$("lastUpdated").textContent="Pembaruan gagal";
+}finally{
+isLoading=false;
+}
+}
+
+/* FILTER */
+["searchInput","categoryFilter","sellerFilter","conditionFilter","sortFilter"].forEach(id=>{
+$(id).addEventListener(id==="searchInput"?"input":"change",renderProducts);
 });
 
+$("resetFilter").addEventListener("click",()=>{
+$("searchInput").value="";
+$("categoryFilter").value="";
+$("sellerFilter").value="";
+$("conditionFilter").value="";
+$("sortFilter").value="newest";
+renderProducts();
+});
 
-/* MUAT ULANG KATALOG */
-$("refreshBtn").addEventListener("click", loadProducts);
+$("refreshBtn").addEventListener("click",loadProducts);
 
-
-/* LOAD AWAL */
+/* PEMBARUAN OTOMATIS SETIAP 10 DETIK */
 loadProducts();
 
+setInterval(()=>{
+if(!document.hidden){
+loadProducts();
+}
+},10000);
+
+/* SAAT PELANGGAN KEMBALI MEMBUKA TAB */
+document.addEventListener("visibilitychange",()=>{
+if(!document.hidden){
+loadProducts();
+}
+});
 </script>
 
 </body>
